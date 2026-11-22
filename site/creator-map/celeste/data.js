@@ -39,7 +39,7 @@
 window.CREATOR_MAP = {
   brand: "Celeste Daily",
   updated: "October 2026",
-  filterPersonas: ["Momfluencer", "Dadfluencer", "Social runner", "Lifestyle runner", "Fitness coach"],
+  filterPersonas: ["Beauty creator", "Momfluencer", "Comedy creator"],
   creators: [
     {
       name: "Heshani Liyadipita",
