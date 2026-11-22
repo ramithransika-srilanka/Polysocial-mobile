@@ -52,7 +52,7 @@ window.CREATOR_MAP = {
       community: "Sri Lankans at home and abroad following a California-based Sri Lankan creator's makeup try-ons, get-ready routines, fashion looks and US travel",
       age: null,
       lifestyle: null,
-      location: "Diaspora",
+      location: "California",
       gender: null,
       language: null
     },
@@ -69,7 +69,7 @@ window.CREATOR_MAP = {
       community: "Parents and the Sri Lankan diaspora following a Los Angeles mom-and-daughter Mommy & Me account: kids' outfits, school gear, toy hauls and kid-friendly beauty",
       age: null,
       lifestyle: null,
-      location: "Diaspora",
+      location: "California",
       gender: null,
       language: null
     },
@@ -104,7 +104,7 @@ window.CREATOR_MAP = {
       community: "Sri Lankans abroad and second-generation Sri Lankan Americans who relate to her skits about Sri Lankan parents, family food and life as a Duke medical student in North Carolina",
       age: null,
       lifestyle: null,
-      location: "Diaspora",
+      location: "North Carolina",
       gender: null,
       language: null
     }
