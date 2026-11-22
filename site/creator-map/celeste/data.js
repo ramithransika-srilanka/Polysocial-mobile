@@ -8,7 +8,9 @@
  * `name` is what the page shows; `handle` (the Instagram username, with or
  * without @) appears next to it as a link to their Instagram page.
  * `facebook` (optional) is the full URL of their Facebook page, linked as
- * "Facebook" beside the handle.
+ * "Facebook" beside the handle. `tiktok` (optional) is the full URL of their
+ * TikTok profile and `tiktokFollowers` its follower count; the map's tiers and
+ * totals still count Instagram `followers` only.
  *
  * `cost` is the price a brand pays for one Instagram reel from the creator,
  * in Rs., inclusive of the Polysocial fees.
@@ -111,6 +113,8 @@ window.CREATOR_MAP = {
     {
       name: "Dshani Bernard",
       handle: "dshanibernard",
+      tiktok: "https://www.tiktok.com/@dshanibernard",
+      tiktokFollowers: 127000,
       photo: "avatars/dshani-bernard.webp",
       platform: "Instagram",
       followers: 38000,
