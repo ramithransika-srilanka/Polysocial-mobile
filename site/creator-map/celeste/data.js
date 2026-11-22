@@ -98,13 +98,13 @@ window.CREATOR_MAP = {
       platform: "Instagram",
       followers: null,
       cost: 302400,
-      personas: null,
-      reels: null,
+      personas: ["Comedy creator", "Lifestyle UGC creator", "Homecook", "Medfluencer", "Restaurant reviewer", "Consumer UGC creator"],
+      reels: "reels/sasvi.md",
       styles: null,
-      community: null,
+      community: "Sri Lankans abroad and second-generation Sri Lankan Americans who relate to her skits about Sri Lankan parents, family food and life as a Duke medical student in North Carolina",
       age: null,
       lifestyle: null,
-      location: null,
+      location: "Diaspora",
       gender: null,
       language: null
     }
