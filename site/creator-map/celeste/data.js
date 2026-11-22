@@ -90,6 +90,23 @@ window.CREATOR_MAP = {
       location: null,
       gender: null,
       language: null
+    },
+    {
+      name: "Sasvi",
+      handle: "sasvithesrilankanprincess",
+      photo: "avatars/sasvi.webp",
+      platform: "Instagram",
+      followers: null,
+      cost: 302400,
+      personas: null,
+      reels: null,
+      styles: null,
+      community: null,
+      age: null,
+      lifestyle: null,
+      location: null,
+      gender: null,
+      language: null
     }
   ],
   // Off the map for now but kept for later. The page only reads `creators`;
