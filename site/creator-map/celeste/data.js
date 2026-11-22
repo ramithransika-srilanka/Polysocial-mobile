@@ -124,7 +124,7 @@ window.CREATOR_MAP = {
       styles: null,
       community: "New York parents and the Sri Lankan and Trinidadian diaspora following an NYC model and mom raising her toddler: baby milestones, toddler food and outfits, brand-event hauls and a first trip to Sri Lanka",
       age: null,
-      lifestyle: null,
+      lifestyle: "Upper-middle",
       location: "New York",
       gender: null,
       language: null
