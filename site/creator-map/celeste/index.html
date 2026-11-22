@@ -370,7 +370,7 @@
         <div class="tip" id="tip"></div>
         <div class="legend">
           <span><span class="sw creator" style="background:var(--core)"></span>Creator</span>
-          <span><span class="sw ramp"></span>Reach: the creator&#39;s age range, fading out past it (further for bigger tiers)</span>
+          <span><span class="sw ramp"></span>Reach: fades from the creator across their age range, further for bigger tiers</span>
           <span><span class="sw" style="background:var(--h3)"></span>Overlap: reached by several creators</span>
           <span><span class="sw none"></span>Not reached yet</span>
         </div>
@@ -928,17 +928,16 @@
     for (var k = 0; k < N; k++) who.push([]);
     list.forEach(function (c) {
       var r = tierOf(c.followers).r * SCALE, cols = ageCols(c);
+      // Light shades that fade away from the creator's dot across their age
+      // range: bigger tiers start a little stronger and fade out further. The
+      // rest of the range keeps the palest tint, and colour never leaves the
+      // creator's own band or age range. Overlapping creators add up.
+      var peak = 0.9 + 0.1 * TIERS.indexOf(tierOf(c.followers)), reach = r * 1.5;
       owner[c._y * COLS + c._x] = c;
-      // Colour covers the creator's whole age range on their row, then fades
-      // out from it (further for bigger tiers).
-      for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
-        // Full colour across the age range within the creator's own band(s),
-        // fading out sideways past it (further for bigger tiers). It never
-        // spills into other bands, so each band shows only its own creators.
-        if (y < c._r0 || y >= c._r1) continue;
-        var dx = x < cols[0] ? cols[0] - x : x >= cols[1] ? x - cols[1] + 1 : 0;
-        var d = x === c._x && y === c._y ? 0 : Math.max(dx, 0.5);
-        if (d <= r) { var i = y * COLS + x; heat[i] += d === 0 ? 0 : 1.5 * (r - d + 1) / r; who[i].push(c); }
+      for (var y = c._r0; y < c._r1; y++) for (var x = cols[0]; x < cols[1]; x++) {
+        if (x === c._x && y === c._y) continue;
+        var i = y * COLS + x, d = Math.hypot(x - c._x, y - c._y);
+        heat[i] += Math.max(peak * (1 - d / (reach + 1)), 0.25); who[i].push(c);
       }
     });
 
@@ -954,7 +953,7 @@
       html += '<div class="' + cls + '" data-i="' + i + '" style="grid-column:' + (x + 2) + ';grid-row:' + (y + 1) + ';' + (bg ? 'background:' + bg : '') + '"' + (owner[i] ? ' role="button" tabindex="0" aria-label="' + esc(nameOf(owner[i])) + '">' : '>') + '</div>';
     }
     OPT.age.forEach(function (a, k) { html += '<div class="xlab" style="grid-column:' + (k * AGE_W + 2) + '/span ' + AGE_W + ';grid-row:' + (ROWS + 1) + '">' + a + '</div>'; });
-    $("mapSub").textContent = "Where each creator's audience sits by age and " + (axis === "lifestyle" ? "lifestyle" : "location") + ". Colour covers each creator's age range and fades out further for bigger tiers.";
+    $("mapSub").textContent = "Where each creator's audience sits by age and " + (axis === "lifestyle" ? "lifestyle" : "location") + ". Colour fades out from each creator across their age range, further for bigger tiers.";
     html += '<div class="axis" style="grid-column:2/-1;grid-row:' + (ROWS + 2) + ';text-align:center;padding-top:8px">Audience age</div>';
     html += '<div class="axis" style="grid-column:1;grid-row:' + (ROWS + 1) + ';text-align:right;padding-right:6px;padding-top:6px">' + (axis === "lifestyle" ? "Lifestyle" : "Location") + ' &uarr;</div>';
     mapEl.innerHTML = html;
