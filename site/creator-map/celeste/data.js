@@ -7,6 +7,10 @@
  *
  * `name` is what the page shows; `handle` (the Instagram username, with or
  * without @) appears next to it as a link to their Instagram page.
+ * `facebook` (optional) is the full URL of their Facebook page, linked as
+ * "Facebook" beside the handle. `tiktok` (optional) is the full URL of their
+ * TikTok profile and `tiktokFollowers` its follower count; the map's tiers and
+ * totals still count Instagram `followers` only.
  *
  * `cost` is the price a brand pays for one Instagram reel from the creator,
  * in Rs., inclusive of the Polysocial fees.
@@ -35,8 +39,100 @@
 window.CREATOR_MAP = {
   brand: "Celeste Daily",
   updated: "October 2026",
-  filterPersonas: ["Momfluencer", "Dadfluencer", "Social runner", "Lifestyle runner", "Fitness coach"],
+  filterPersonas: ["Beauty creator", "Momfluencer", "Comedy creator"],
   creators: [
+    {
+      name: "Heshani Liyadipita",
+      handle: "heshaniliyadipita",
+      photo: "avatars/heshani-liyadipita.webp",
+      platform: "Instagram",
+      followers: 410000,
+      cost: 276706,
+      personas: ["Beauty creator", "Fashion creator", "Travel Influencer", "Consumer UGC creator", "Lifestyle UGC creator", "Self-love creator"],
+      reels: "reels/heshani-liyadipita.md",
+      styles: null,
+      community: "Sri Lankans at home and abroad following a California-based Sri Lankan creator's makeup try-ons, get-ready routines, fashion looks and US travel",
+      age: null,
+      lifestyle: "Upper-middle",
+      location: "California",
+      gender: null,
+      language: null
+    },
+    {
+      name: "Elizabeth",
+      handle: "dolly.ootd",
+      photo: "avatars/dolly.webp",
+      platform: "Instagram",
+      followers: 18000,
+      cost: 177882,
+      personas: ["Momfluencer", "Consumer UGC creator", "Beauty creator", "Fashion creator", "Lifestyle UGC creator"],
+      reels: "reels/dolly.md",
+      styles: null,
+      community: "Parents and the Sri Lankan diaspora following a Los Angeles mom-and-daughter Mommy & Me account: kids' outfits, school gear, toy hauls and kid-friendly beauty",
+      age: null,
+      lifestyle: "Middle-income",
+      location: "California",
+      gender: null,
+      language: null
+    },
+    {
+      name: "Lahiru Wahumpurage",
+      handle: "letsgo_dt",
+      facebook: "https://www.facebook.com/LetsGoDTReels",
+      photo: "avatars/letsgo-dt.webp",
+      platform: "Instagram",
+      followers: 8400,
+      cost: 235294,
+      personas: ["Comedy creator", "Homecook", "Lifestyle UGC creator"],
+      reels: "reels/lahiru-wahumpurage.md",
+      styles: null,
+      community: "Sinhala-speaking Sri Lankan families at home and abroad who follow a US-based family's comedy skits about mothers-in-law, boarding aunties and everyday household life",
+      age: null,
+      lifestyle: "Middle-income",
+      location: "Maryland",
+      gender: null,
+      language: null
+    },
+    {
+      name: "Sasvi",
+      handle: "sasvithesrilankanprincess",
+      photo: "avatars/sasvi.webp",
+      platform: "Instagram",
+      followers: 32000,
+      cost: 355765,
+      personas: ["Comedy creator", "Lifestyle UGC creator", "Homecook", "Medfluencer", "Restaurant reviewer", "Consumer UGC creator"],
+      reels: "reels/sasvi.md",
+      styles: null,
+      community: "Sri Lankans abroad and second-generation Sri Lankan Americans who relate to her skits about Sri Lankan parents, family food and life as a Duke medical student in North Carolina",
+      age: null,
+      lifestyle: "Middle-income",
+      location: "North Carolina",
+      gender: null,
+      language: null
+    },
+    {
+      name: "Dshani Bernard",
+      handle: "dshanibernard",
+      tiktok: "https://www.tiktok.com/@dshanibernard",
+      tiktokFollowers: 127000,
+      photo: "avatars/dshani-bernard.webp",
+      platform: "Instagram",
+      followers: 38000,
+      cost: 1502118,
+      personas: ["Momfluencer", "Consumer UGC creator", "Lifestyle UGC creator", "Fashion creator"],
+      reels: "reels/dshani-bernard.md",
+      styles: null,
+      community: "New York parents and the Sri Lankan and Trinidadian diaspora following an NYC model and mom raising her toddler: baby milestones, toddler food and outfits, brand-event hauls and a first trip to Sri Lanka",
+      age: null,
+      lifestyle: "Upper-middle",
+      location: "New York",
+      gender: null,
+      language: null
+    }
+  ],
+  // Off the map for now but kept for later. The page only reads `creators`;
+  // to bring someone back, move their entry into that list.
+  parked: [
     {
       name: "Radeesha De Silva",
       handle: "radeeshaa",
@@ -311,8 +407,5 @@ window.CREATOR_MAP = {
       gender: "Mostly women",
       language: "English"
     }
-  ],
-  // Off the map for now but kept for later. The page only reads `creators`;
-  // to bring someone back, move their entry into that list.
-  parked: []
+  ]
 };

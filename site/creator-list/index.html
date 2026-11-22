@@ -358,6 +358,10 @@
   function dots(parts) { return parts.filter(function (v) { return v; }).map(esc).join(" &middot; "); }
   function nameOf(c) { return c.name || c.handle; }
   function handleOf(c) { return String(c.handle || "").trim().replace(/^@/, ""); }
+  // The creator's Facebook page (`facebook` in data.js), if they have one.
+  // The creator's TikTok profile (`tiktok` in data.js) and its follower count (`tiktokFollowers`), if any.
+  function ttUrl(c) { var u = String(c.tiktok || "").trim(); return /^https:\/\/(www\.)?tiktok\.com\/@/i.test(u) ? u : ""; }
+  function fbUrl(c) { var u = String(c.facebook || "").trim(); return /^https:\/\/(www\.)?facebook\.com\//i.test(u) ? u : ""; }
   function personasOf(c) { return c.personas || (c.persona ? [c.persona] : []); }
   function bandText(v, lean) { return Array.isArray(v) ? v.join(" to ") + (lean ? ", closer to " + lean : "") : v; }
   function fmtK(n) {
@@ -439,10 +443,12 @@
   };
 
   function card(c) {
-    var h = handleOf(c), on = ROSTER.onMap(c);
+    var h = handleOf(c), fb = fbUrl(c), tt = ttUrl(c), on = ROSTER.onMap(c);
     return '<article class="card' + (on ? '' : ' off') + '">'
       + '<div class="who">' + avatar(c) + '<div><p class="h">' + esc(nameOf(c)) + '</p><p class="t">'
       + (h ? '<a href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener noreferrer">@' + esc(h) + '</a> &middot; ' : '')
+      + (fb ? '<a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook</a> &middot; ' : '')
+      + (tt ? '<a href="' + esc(tt) + '" target="_blank" rel="noopener noreferrer">TikTok' + (c.tiktokFollowers ? ' ' + fmtK(c.tiktokFollowers) : '') + '</a> &middot; ' : '')
       + dots([tierOf(c.followers).name + ' tier', c.platform]) + '</p></div>'
       + '<span class="status' + (on ? ' on' : '') + '">' + (on ? 'On the map' : 'Not on the map') + '</span></div>'
       + '<div class="stats"><div><b>' + fmtK(c.followers) + '</b><span>Followers</span></div><div><b>' + (c.cost > 0 ? "Rs. " + fmtK(rateOf(c)) : "–") + '</b><span>Rate per reel</span></div></div>'

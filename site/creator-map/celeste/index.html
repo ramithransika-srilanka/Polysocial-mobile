@@ -458,8 +458,8 @@
     platform: ["Instagram"],
     language: ["Sinhala","Tamil","English","Singlish","Mixed"],
     age: ["18–24","25–34","35–44","45+"],
-    location: ["Colombo city","Colombo suburbs","Outside Colombo","Diaspora"],
-    lifestyle: ["Premium","Middle-income","Budget-conscious"]
+    location: ["California","Maryland","New York","North Carolina"],
+    lifestyle: ["Premium","Upper-middle","Middle-income","Budget-conscious"]
   };
   var TIERS = [
     {name:"Emerging",max:5000,r:1.2},
@@ -664,9 +664,15 @@
   function nameOf(c) { return c.name || c.handle; }
   // The creator's @handle as a link to their Instagram page (shown next to the name).
   function handleOf(c) { return String(c.handle || "").trim().replace(/^@/, ""); }
+  // The creator's Facebook page (`facebook` in data.js), if they have one.
+  // The creator's TikTok profile (`tiktok` in data.js) and its follower count (`tiktokFollowers`), if any.
+  function ttUrl(c) { var u = String(c.tiktok || "").trim(); return /^https:\/\/(www\.)?tiktok\.com\/@/i.test(u) ? u : ""; }
+  function fbUrl(c) { var u = String(c.facebook || "").trim(); return /^https:\/\/(www\.)?facebook\.com\//i.test(u) ? u : ""; }
   function igLink(c) {
-    var h = handleOf(c);
-    return h && c.name ? '<a class="ig" href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener noreferrer">@' + esc(h) + '</a>' : '';
+    var h = handleOf(c), fb = fbUrl(c), tt = ttUrl(c);
+    return (h && c.name ? '<a class="ig" href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener noreferrer">@' + esc(h) + '</a>' : '')
+      + (fb ? '<a class="ig" href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook</a>' : '')
+      + (tt ? '<a class="ig" href="' + esc(tt) + '" target="_blank" rel="noopener noreferrer">TikTok</a>' : '');
   }
   // Follower counts read as 7.2K, 20K, 210K, 1.2M.
   function fmtK(n) {
@@ -808,7 +814,7 @@
     ];
     p.creators.forEach(function (c, k) {
       var h = handleOf(c);
-      lines.push((k + 1) + ". " + nameOf(c) + (h ? " (@" + h + ", instagram.com/" + h + ")" : "") + " — " + tierOf(c.followers).name + ", " + fmtK(c.followers) + " followers, " + (c.cost > 0 ? fmtRs(c.cost) + " per reel" : "no cost listed"));
+      lines.push((k + 1) + ". " + nameOf(c) + (h ? " (@" + h + ", instagram.com/" + h + ")" : "") + (fbUrl(c) ? " (" + fbUrl(c).replace(/^https:\/\/(www\.)?/i, "") + ")" : "") + (ttUrl(c) ? " (" + ttUrl(c).replace(/^https:\/\/(www\.)?/i, "") + (c.tiktokFollowers ? ", " + fmtK(c.tiktokFollowers) + " TikTok followers" : "") + ")" : "") + " — " + tierOf(c.followers).name + ", " + fmtK(c.followers) + " followers, " + (c.cost > 0 ? fmtRs(c.cost) + " per reel" : "no cost listed"));
     });
     lines.push("", "TOTALS",
       "Creators: " + p.creators.length,
@@ -1014,10 +1020,12 @@
   // The selected creator's profile, shown in the drawer that slides in from the right.
   function renderProfile(s) {
     if (!s) return; // keep the last profile in place while the drawer slides out
-    var h = handleOf(s);
+    var h = handleOf(s), fb = fbUrl(s), tt = ttUrl(s);
     $("profile").innerHTML = '<div class="who">' + avatar(s, "xl") + '<p class="h">' + esc(nameOf(s)) + '</p><p class="t">' + dots([tierOf(s.followers).name + ' tier', s.platform]) + '</p></div>'
       + '<div class="sec"><h3>Social profiles</h3><p class="social">' + IG_ICON + '<b>' + fmtK(s.followers) + '</b> Followers'
-      + (h ? ' &middot; <a href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener noreferrer">@' + esc(h) + '</a>' : '') + '</p></div>'
+      + (h ? ' &middot; <a href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener noreferrer">@' + esc(h) + '</a>' : '')
+      + (fb ? ' &middot; <a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook</a>' : '') + '</p>'
+      + (tt ? '<p class="social"><b>' + (s.tiktokFollowers ? fmtK(s.tiktokFollowers) : '–') + '</b> Followers &middot; <a href="' + esc(tt) + '" target="_blank" rel="noopener noreferrer">TikTok</a></p>' : '') + '</div>'
       + '<div class="sec stats"><div><b>' + (s.cost > 0 ? "Rs. " + fmtK(s.cost) : "–") + '</b><span>Cost per reel</span></div><div><b>' + esc(s.age) + '</b><span>Audience age</span></div></div>'
       + '<div class="sec"><h3>Audience</h3><dl>'
       + '<dt>Personas</dt><dd>' + tagList(personasOf(s)) + '</dd>'
