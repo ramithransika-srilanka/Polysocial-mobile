@@ -38,6 +38,27 @@ window.CREATOR_MAP = {
   filterPersonas: ["Momfluencer", "Dadfluencer", "Social runner", "Lifestyle runner", "Fitness coach"],
   creators: [
     {
+      name: "Heshani Liyadipita",
+      handle: "heshaniliyadipita",
+      photo: "avatars/heshani-liyadipita.webp",
+      platform: "Instagram",
+      followers: null,
+      cost: 235200,
+      personas: null,
+      reels: null,
+      styles: null,
+      community: null,
+      age: null,
+      lifestyle: null,
+      location: null,
+      gender: null,
+      language: null
+    }
+  ],
+  // Off the map for now but kept for later. The page only reads `creators`;
+  // to bring someone back, move their entry into that list.
+  parked: [
+    {
       name: "Radeesha De Silva",
       handle: "radeeshaa",
       photo: "avatars/radeesha-de-silva.webp",
@@ -311,8 +332,5 @@ window.CREATOR_MAP = {
       gender: "Mostly women",
       language: "English"
     }
-  ],
-  // Off the map for now but kept for later. The page only reads `creators`;
-  // to bring someone back, move their entry into that list.
-  parked: []
+  ]
 };
