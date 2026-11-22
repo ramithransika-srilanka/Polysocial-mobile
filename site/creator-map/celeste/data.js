@@ -69,7 +69,7 @@ window.CREATOR_MAP = {
       community: "Parents and the Sri Lankan diaspora following a Los Angeles mom-and-daughter Mommy & Me account: kids' outfits, school gear, toy hauls and kid-friendly beauty",
       age: null,
       lifestyle: "Middle-income",
-      location: "Los Angeles",
+      location: "California",
       gender: null,
       language: null
     },
@@ -105,6 +105,23 @@ window.CREATOR_MAP = {
       age: null,
       lifestyle: "Middle-income",
       location: "North Carolina",
+      gender: null,
+      language: null
+    },
+    {
+      name: "Dshani Bernard",
+      handle: "dshanibernard",
+      photo: null,
+      platform: "Instagram",
+      followers: null,
+      cost: 1276800,
+      personas: ["Momfluencer", "Consumer UGC creator", "Lifestyle UGC creator", "Fashion creator"],
+      reels: "reels/dshani-bernard.md",
+      styles: null,
+      community: "New York parents and the Sri Lankan and Trinidadian diaspora following an NYC model and mom raising her toddler: baby milestones, toddler food and outfits, brand-event hauls and a first trip to Sri Lanka",
+      age: null,
+      lifestyle: null,
+      location: "New York",
       gender: null,
       language: null
     }
