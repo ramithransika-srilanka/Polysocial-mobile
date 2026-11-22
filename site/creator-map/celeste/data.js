@@ -24,6 +24,9 @@
  * audience sits between them, e.g. ["Middle-income", "Premium"]; `lean` then
  * names the band they are closer to.
  *
+ * `language` is one language or a list, e.g. ["English", "Sinhala"]; the page
+ * shows a list as "English and Sinhala" and each language's filter finds it.
+ *
  * Each value in age / gender / location / lifestyle / personas / language /
  * tone must match one of the options listed in index.html (OPT), otherwise
  * the creator is placed in the first band. *
@@ -56,7 +59,7 @@ window.CREATOR_MAP = {
       lifestyle: "Upper-middle",
       location: "California",
       gender: "Mostly women",
-      language: "Mixed"
+      language: ["English", "Sinhala"]
     },
     {
       name: "Elizabeth",
@@ -108,7 +111,7 @@ window.CREATOR_MAP = {
       lifestyle: "Middle-income",
       location: "North Carolina",
       gender: "Mostly women",
-      language: "Mixed"
+      language: ["English", "Sinhala"]
     },
     {
       name: "Dshani Bernard",

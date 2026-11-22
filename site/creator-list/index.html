@@ -361,6 +361,9 @@
   // The creator's Facebook page (`facebook` in data.js), if they have one.
   // The creator's TikTok profile (`tiktok` in data.js) and its follower count (`tiktokFollowers`), if any.
   function ttUrl(c) { var u = String(c.tiktok || "").trim(); return /^https:\/\/(www\.)?tiktok\.com\/@/i.test(u) ? u : ""; }
+  // A creator's language is one name or a list of them, e.g. ["English", "Sinhala"].
+  function langs(c) { return Array.isArray(c.language) ? c.language : c.language ? [c.language] : []; }
+  function langText(c) { return langs(c).join(" and "); }
   function fbUrl(c) { var u = String(c.facebook || "").trim(); return /^https:\/\/(www\.)?facebook\.com\//i.test(u) ? u : ""; }
   function personasOf(c) { return c.personas || (c.persona ? [c.persona] : []); }
   function bandText(v, lean) { return Array.isArray(v) ? v.join(" to ") + (lean ? ", closer to " + lean : "") : v; }
@@ -390,7 +393,7 @@
   $("clSub").textContent = "Every " + (DATA.brand || "") + " creator, with their reach, cost per reel and audience. Add or remove them from the creator map." + (DATA.updated ? " Updated " + DATA.updated + "." : "");
 
   $("fLang").innerHTML = '<option value="">Language: All</option>' + LANGS.filter(function (v) {
-    return creators.some(function (c) { return c.language === v; });
+    return creators.some(function (c) { return langs(c).indexOf(v) !== -1; });
   }).map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join("");
 
   // Tag rows: pick any number of tags per row; none picked means all. Each row
@@ -429,7 +432,7 @@
     return creators.filter(function (c) {
       var text = [c.name, handleOf(c)].join(" ").toLowerCase();
       return (!mapFilter || ROSTER.onMap(c) === (mapFilter === "on"))
-        && (!q || text.indexOf(q) !== -1) && (!l || c.language === l)
+        && (!q || text.indexOf(q) !== -1) && (!l || langs(c).indexOf(l) !== -1)
         && anyOf(personasOf(c), picked.persona)
         && (!picked.tier.length || picked.tier.indexOf(tierOf(c.followers).name) !== -1);
     });
@@ -458,7 +461,7 @@
       + '<dt>Gender</dt><dd>' + esc(c.gender || "–") + '</dd>'
       + '<dt>Location</dt><dd>' + esc(bandText(c.location, c.lean) || "–") + '</dd>'
       + '<dt>Lifestyle</dt><dd>' + esc(bandText(c.lifestyle, c.lean) || "–") + '</dd>'
-      + '<dt>Language</dt><dd>' + esc(c.language || "–") + '</dd>'
+      + '<dt>Language</dt><dd>' + esc(langText(c) || "–") + '</dd>'
       + (c.styles && c.styles.length ? '<dt>Content style</dt><dd>' + esc(c.styles.join(", ")) + '</dd>' : '')
       + '</dl>'
       + '<div class="act' + (c.reels ? ' two' : '') + '">'
