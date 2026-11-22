@@ -833,7 +833,7 @@
     ];
     p.creators.forEach(function (c, k) {
       var h = handleOf(c);
-      lines.push((k + 1) + ". " + nameOf(c) + (h ? " (@" + h + ", instagram.com/" + h + ")" : "") + (fbUrl(c) ? " (" + fbUrl(c).replace(/^https:\/\/(www\.)?/i, "") + ")" : "") + (ttUrl(c) ? " (" + ttUrl(c).replace(/^https:\/\/(www\.)?/i, "") + (c.tiktokFollowers ? ", " + fmtK(c.tiktokFollowers) + " TikTok followers" : "") + ")" : "") + " — " + tierOf(c.followers).name + ", " + fmtK(c.followers) + " followers, " + (c.cost > 0 ? fmtRs(c.cost) + " per reel" : "no cost listed"));
+      lines.push((k + 1) + ". " + nameOf(c) + (h ? " (@" + h + ", instagram.com/" + h + ")" : "") + (fbUrl(c) ? " (" + fbUrl(c).replace(/^https:\/\/(www\.)?/i, "") + (c.facebookFollowers ? ", " + fmtK(c.facebookFollowers) + " Facebook followers" : "") + ")" : "") + (ttUrl(c) ? " (" + ttUrl(c).replace(/^https:\/\/(www\.)?/i, "") + (c.tiktokFollowers ? ", " + fmtK(c.tiktokFollowers) + " TikTok followers" : "") + ")" : "") + " — " + tierOf(c.followers).name + ", " + fmtK(c.followers) + " followers, " + (c.cost > 0 ? fmtRs(c.cost) + " per reel" : "no cost listed"));
     });
     lines.push("", "TOTALS",
       "Creators: " + p.creators.length,
@@ -1049,7 +1049,8 @@
     $("profile").innerHTML = '<div class="who">' + avatar(s, "xl") + '<p class="h">' + esc(nameOf(s)) + '</p><p class="t">' + dots([tierOf(s.followers).name + ' tier', s.platform]) + '</p></div>'
       + '<div class="sec"><h3>Social profiles</h3><p class="social">' + IG_ICON + '<b>' + fmtK(s.followers) + '</b> Followers'
       + (h ? ' &middot; <a href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener noreferrer">@' + esc(h) + '</a>' : '')
-      + (fb ? ' &middot; <a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook</a>' : '') + '</p>'
+      + (fb && !s.facebookFollowers ? ' &middot; <a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook</a>' : '') + '</p>'
+      + (fb && s.facebookFollowers ? '<p class="social"><b>' + fmtK(s.facebookFollowers) + '</b> Followers &middot; <a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook</a></p>' : '')
       + (tt ? '<p class="social"><b>' + (s.tiktokFollowers ? fmtK(s.tiktokFollowers) : '–') + '</b> Followers &middot; <a href="' + esc(tt) + '" target="_blank" rel="noopener noreferrer">TikTok</a></p>' : '') + '</div>'
       + '<div class="sec stats"><div><b>' + (s.cost > 0 ? "Rs. " + fmtK(s.cost) : "–") + '</b><span>Cost per reel</span></div><div><b>' + esc(s.age) + '</b><span>Audience age</span></div></div>'
       + '<div class="sec"><h3>Audience</h3><dl>'

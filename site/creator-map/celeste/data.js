@@ -8,7 +8,7 @@
  * `name` is what the page shows; `handle` (the Instagram username, with or
  * without @) appears next to it as a link to their Instagram page.
  * `facebook` (optional) is the full URL of their Facebook page, linked as
- * "Facebook" beside the handle. `tiktok` (optional) is the full URL of their
+ * "Facebook" beside the handle, with `facebookFollowers` its follower count. `tiktok` (optional) is the full URL of their
  * TikTok profile and `tiktokFollowers` its follower count; the map's tiers and
  * totals still count Instagram `followers` only.
  *
@@ -82,6 +82,7 @@ window.CREATOR_MAP = {
       name: "Lahiru Wahumpurage",
       handle: "letsgo_dt",
       facebook: "https://www.facebook.com/LetsGoDTReels",
+      facebookFollowers: 230000,
       photo: "avatars/letsgo-dt.webp",
       platform: "Instagram",
       followers: 8400,
