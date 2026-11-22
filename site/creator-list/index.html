@@ -450,7 +450,7 @@
     return '<article class="card' + (on ? '' : ' off') + '">'
       + '<div class="who">' + avatar(c) + '<div><p class="h">' + esc(nameOf(c)) + '</p><p class="t">'
       + (h ? '<a href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener noreferrer">@' + esc(h) + '</a> &middot; ' : '')
-      + (fb ? '<a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook</a> &middot; ' : '')
+      + (fb ? '<a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook' + (c.facebookFollowers ? ' ' + fmtK(c.facebookFollowers) : '') + '</a> &middot; ' : '')
       + (tt ? '<a href="' + esc(tt) + '" target="_blank" rel="noopener noreferrer">TikTok' + (c.tiktokFollowers ? ' ' + fmtK(c.tiktokFollowers) : '') + '</a> &middot; ' : '')
       + dots([tierOf(c.followers).name + ' tier', c.platform]) + '</p></div>'
       + '<span class="status' + (on ? ' on' : '') + '">' + (on ? 'On the map' : 'Not on the map') + '</span></div>'
