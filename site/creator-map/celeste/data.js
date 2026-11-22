@@ -111,7 +111,7 @@ window.CREATOR_MAP = {
     {
       name: "Dshani Bernard",
       handle: "dshanibernard",
-      photo: null,
+      photo: "avatars/dshani-bernard.webp",
       platform: "Instagram",
       followers: 38000,
       cost: 1502118,
