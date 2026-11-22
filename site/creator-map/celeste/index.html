@@ -344,8 +344,8 @@
 
     <section class="cmFilters" aria-label="Filters">
       <span class="seg" id="axisSeg" role="group" aria-label="Vertical axis">
-        <button type="button" data-axis="lifestyle" class="on">Lifestyle</button>
-        <button type="button" data-axis="location">Location</button>
+        <button type="button" data-axis="lifestyle">Lifestyle</button>
+        <button type="button" data-axis="location" class="on">Location</button>
       </span>
       <select class="pill" id="fLang" aria-label="Language"></select>
       <div class="tags" id="tGender" role="group" aria-label="Audience gender">
@@ -481,7 +481,7 @@
   }
   var creators = loadCreators();
 
-  var axis = "lifestyle", selected = null;
+  var axis = "location", selected = null;
   var AGE_W = 6, COLS = AGE_W * OPT.age.length, ROWS = 12, SCALE = 1;
 
   // The grid gets finer (2x, 3x, ...) once any age x band block is more than
