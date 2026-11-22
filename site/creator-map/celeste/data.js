@@ -7,6 +7,8 @@
  *
  * `name` is what the page shows; `handle` (the Instagram username, with or
  * without @) appears next to it as a link to their Instagram page.
+ * `facebook` (optional) is the full URL of their Facebook page, linked as
+ * "Facebook" beside the handle.
  *
  * `cost` is the price a brand pays for one Instagram reel from the creator,
  * in Rs., inclusive of the Polysocial fees.
@@ -72,8 +74,9 @@ window.CREATOR_MAP = {
       language: null
     },
     {
-      name: "Let's Go DT",
+      name: "Lahiru Wahumpurage",
       handle: "letsgo_dt",
+      facebook: "https://www.facebook.com/LetsGoDTReels",
       photo: "avatars/letsgo-dt.webp",
       platform: "Instagram",
       followers: null,
