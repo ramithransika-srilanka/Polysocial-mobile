@@ -52,11 +52,11 @@ window.CREATOR_MAP = {
       reels: "reels/heshani-liyadipita.md",
       styles: null,
       community: "Sri Lankans at home and abroad following a California-based Sri Lankan creator's makeup try-ons, get-ready routines, fashion looks and US travel",
-      age: null,
+      age: "16–44",
       lifestyle: "Upper-middle",
       location: "California",
-      gender: null,
-      language: null
+      gender: "Mostly women",
+      language: "Mixed"
     },
     {
       name: "Elizabeth",
@@ -69,11 +69,11 @@ window.CREATOR_MAP = {
       reels: "reels/dolly.md",
       styles: null,
       community: "Parents and the Sri Lankan diaspora following a Los Angeles mom-and-daughter Mommy & Me account: kids' outfits, school gear, toy hauls and kid-friendly beauty",
-      age: null,
+      age: "5–40",
       lifestyle: "Middle-income",
       location: "California",
-      gender: null,
-      language: null
+      gender: "Mostly women",
+      language: "English"
     },
     {
       name: "Lahiru Wahumpurage",
@@ -87,11 +87,11 @@ window.CREATOR_MAP = {
       reels: "reels/lahiru-wahumpurage.md",
       styles: null,
       community: "Sinhala-speaking Sri Lankan families at home and abroad who follow a US-based family's comedy skits about mothers-in-law, boarding aunties and everyday household life",
-      age: null,
+      age: "18–55+",
       lifestyle: "Middle-income",
       location: "Maryland",
-      gender: null,
-      language: null
+      gender: "Mixed",
+      language: "Sinhala"
     },
     {
       name: "Sasvi",
@@ -104,11 +104,11 @@ window.CREATOR_MAP = {
       reels: "reels/sasvi.md",
       styles: null,
       community: "Sri Lankans abroad and second-generation Sri Lankan Americans who relate to her skits about Sri Lankan parents, family food and life as a Duke medical student in North Carolina",
-      age: null,
+      age: "13–34",
       lifestyle: "Middle-income",
       location: "North Carolina",
-      gender: null,
-      language: null
+      gender: "Mostly women",
+      language: "Mixed"
     },
     {
       name: "Dshani Bernard",
@@ -123,11 +123,11 @@ window.CREATOR_MAP = {
       reels: "reels/dshani-bernard.md",
       styles: null,
       community: "New York parents and the Sri Lankan and Trinidadian diaspora following an NYC model and mom raising her toddler: baby milestones, toddler food and outfits, brand-event hauls and a first trip to Sri Lanka",
-      age: null,
+      age: "18–44",
       lifestyle: "Upper-middle",
       location: "New York",
-      gender: null,
-      language: null
+      gender: "Mostly women",
+      language: "English"
     }
   ],
   // Off the map for now but kept for later. The page only reads `creators`;
