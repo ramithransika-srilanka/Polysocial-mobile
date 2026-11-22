@@ -70,6 +70,23 @@ window.CREATOR_MAP = {
       location: null,
       gender: null,
       language: null
+    },
+    {
+      name: "Let's Go DT",
+      handle: "letsgo_dt",
+      photo: "avatars/letsgo-dt.webp",
+      platform: "Instagram",
+      followers: null,
+      cost: 200000,
+      personas: null,
+      reels: null,
+      styles: null,
+      community: null,
+      age: null,
+      lifestyle: null,
+      location: null,
+      gender: null,
+      language: null
     }
   ],
   // Off the map for now but kept for later. The page only reads `creators`;
