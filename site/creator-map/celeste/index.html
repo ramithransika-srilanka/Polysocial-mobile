@@ -180,7 +180,7 @@
   /* ================= SIDE PANEL ================= */
   .tiers .row { display: grid; grid-template-columns: 84px minmax(0,1fr) 24px 28px; gap: 10px; align-items: center; font-size: var(--fs-body); font-weight: 500; margin-bottom: 8px; }
   .tiers .row .n { text-align: right; color: var(--muted); font-size: var(--fs-sub); }
-  .tiers .row.off > span, .li.off > .av, .li.off > .m, .li.off > .r { opacity: 0.4; }
+  .tiers .row.off > span, .li.off > .av, .li.off > .m, .li.off > .c, .li.off > .r { opacity: 0.4; }
   .tiers .row.off .bar i { background: var(--soft); }
   .tiers .row small { display: block; font-size: var(--fs-tick); font-weight: 400; color: var(--muted); white-space: nowrap; }
   .bar { height: 6px; border-radius: 4px; background: var(--band); overflow: hidden; }
@@ -191,7 +191,8 @@
   .li:hover .h, .li.on .h { color: var(--blue); }
   .li .m { flex: 1; min-width: 0; }
   .li small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; font-size: var(--fs-meta); }
-  .li .r { text-align: right; flex: none; }
+  .li .r { text-align: right; flex: none; min-width: 64px; }
+  .li .c { flex: none; min-width: 96px; text-align: right; font-variant-numeric: tabular-nums; }
   .eye { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
   .eye:hover { background: var(--band); }
   .eye.off { color: var(--soft); }
@@ -344,8 +345,8 @@
 
     <section class="cmFilters" aria-label="Filters">
       <span class="seg" id="axisSeg" role="group" aria-label="Vertical axis">
-        <button type="button" data-axis="lifestyle" class="on">Lifestyle</button>
-        <button type="button" data-axis="location">Location</button>
+        <button type="button" data-axis="lifestyle">Lifestyle</button>
+        <button type="button" data-axis="location" class="on">Location</button>
       </span>
       <select class="pill" id="fLang" aria-label="Language"></select>
       <div class="tags" id="tGender" role="group" aria-label="Audience gender">
@@ -481,7 +482,7 @@
   }
   var creators = loadCreators();
 
-  var axis = "lifestyle", selected = null;
+  var axis = "location", selected = null;
   var AGE_W = 6, COLS = AGE_W * OPT.age.length, ROWS = 12, SCALE = 1;
 
   // The grid gets finer (2x, 3x, ...) once any age x band block is more than
@@ -991,7 +992,7 @@
     $("list").innerHTML = all.length ? all.slice().sort(function (a, b) { return b.followers - a.followers; }).map(function (c) {
       var why = hiddenWhy(c), tipTxt = why ? "Show " + nameOf(c) + (why === "Hidden" ? "" : " (" + why.toLowerCase() + ")") : "Hide " + nameOf(c);
       var eye = '<button type="button" class="eye' + (why ? ' off' : '') + '" data-eye="' + c.id + '" aria-pressed="' + !!why + '" aria-label="' + esc(tipTxt) + '" title="' + esc(tipTxt) + '">' + (why ? EYE_OFF : EYE) + '</button>';
-      return '<div role="button" tabindex="0" class="li' + (selected === c.id ? ' on' : '') + (why ? ' off' : '') + '" data-id="' + c.id + '">' + avatar(c) + '<span class="m"><span class="h">' + esc(nameOf(c)) + '</span>' + igLink(c) + '<small>' + dots([personasOf(c).join(", "), c.platform]) + '</small></span><span class="r">' + tierOf(c.followers).name + '<small>' + fmtK(c.followers) + '</small></span>' + eye + '</div>';
+      return '<div role="button" tabindex="0" class="li' + (selected === c.id ? ' on' : '') + (why ? ' off' : '') + '" data-id="' + c.id + '">' + avatar(c) + '<span class="m"><span class="h">' + esc(nameOf(c)) + '</span>' + igLink(c) + '<small>' + dots([personasOf(c).join(", "), c.platform]) + '</small></span><span class="c">' + (c.cost > 0 ? "Rs. " + fmtK(c.cost) : "–") + '</span><span class="r">' + tierOf(c.followers).name + '<small>' + fmtK(c.followers) + '</small></span>' + eye + '</div>';
     }).join("") : '<p class="empty" style="padding-top:10px">No creators match these filters.</p>';
     // Rows are divs (not buttons) so the Instagram link can sit inside them.
     $("list").querySelectorAll(".li").forEach(function (el) {
