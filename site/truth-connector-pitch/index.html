@@ -138,14 +138,16 @@
     bottom: max(48px, calc(env(safe-area-inset-bottom) + 32px));
     padding: 0 var(--space-xl);
     text-align: center;
-    color: #FFFFFF;
+    /* Same type as "More you reach / More you earn" on /creators (mobile):
+       Inter 600, 28px, line-height 1.08, -0.02em; grey line, then the strong
+       line (white here instead of #121212, as it sits on the photo). */
     font-weight: 600;
-    font-size: clamp(28px, calc(var(--w) * 0.085), 40px);
+    font-size: 28px;
     line-height: 1.08;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
   }
-  .slide-text > span { display: block; }
-  .slide-text .muted { color: rgba(255,255,255,0.6); }
+  .slide-text > span { display: block; color: #FFFFFF; }
+  .slide-text .muted { color: #ADADAD; }
 
   @media (prefers-reduced-motion: reduce) {
     h1 .reveal { animation: none; }
@@ -171,8 +173,8 @@
       <img src="/truth-connector-pitch/img/phone-in-hand.jpg" alt="" width="640" height="1080" decoding="async" loading="lazy">
     </picture>
     <h2 class="slide-text">
-      <span>Millions of brands</span>
-      <span class="muted">popping up every day</span>
+      <span class="muted">Millions of brands</span>
+      <span>popping up every day</span>
     </h2>
   </section>
 </main>
