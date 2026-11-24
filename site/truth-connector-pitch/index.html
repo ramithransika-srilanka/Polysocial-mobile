@@ -496,10 +496,15 @@
     margin-top: 5cqw; height: 11cqw; border-radius: 99px; background: var(--blue-500); color: #fff;
     display: grid; place-items: center; font-weight: 600; font-size: 3.8cqw;
   }
-  /* Commit bar for the hesitation: a lighter band that sweeps across while the
-     finger holds Pay, and snaps back when it lets go (driven by WAAPI). */
-  .pay-fill { position: absolute; inset: 0; background: rgba(255,255,255,0.28); clip-path: inset(0 100% 0 0); }
-  .pay-label { position: relative; }
+  .btn-pay { transition: background-color 320ms ease, transform 220ms var(--ease-out), box-shadow 220ms ease-out; }
+  .btn-pay span { grid-area: 1 / 1; transition: opacity 220ms ease, filter 220ms ease, transform 260ms var(--ease-out); }
+  .btn-pay .ask { opacity: 0; filter: blur(2px); transform: translateY(40%); }
+  /* The hesitation: with the finger hovering over Pay, the button lifts a
+     touch and darkens, and its label cross-fades (with a slight blur) to the
+     question the shopper is asking themselves. */
+  .screen.is-unsure .btn-pay { background: var(--ink); transform: scale(1.015); box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,0.18); }
+  .screen.is-unsure .btn-pay .pay { opacity: 0; filter: blur(2px); transform: translateY(-40%); }
+  .screen.is-unsure .btn-pay .ask { opacity: 1; filter: none; transform: none; transition-delay: 70ms; }
 
   /* --- the finger: a soft touch point that glides to each tap --- */
   .touch {
@@ -709,7 +714,7 @@
                 <div><span>Delivery</span><span>Rs. 350</span></div>
                 <div class="total"><span>Total</span><span>Rs. 4,940</span></div>
               </div>
-              <div class="btn-pay"><span class="pay-fill"></span><span class="pay-label">Pay Rs. 4,940</span></div>
+              <div class="btn-pay"><span class="pay">Pay Rs. 4,940</span><span class="ask">Are you sure?</span></div>
             </div>
           </div>
 
@@ -835,69 +840,40 @@
 
     // The hesitation, played once when the finger reaches Pay (WAAPI, so it
     // runs on its own clock whatever the scroll speed; scrolling back cancels
-    // it). Hold-to-confirm in reverse: the finger presses and holds, a commit
-    // bar sweeps slowly across the button (deliberate, linear)… and it lets go
-    // at ~60%, the bar snapping back fast (ease-out). It wavers, tries again,
-    // gives up sooner (~35%), then lifts away and fades. Nothing is bought.
-    var hes = [];
-    var payFill = section.querySelector('.pay-fill');
-    var overlay = section.querySelector('.uncertain');
+    // it). The finger hovers but never presses: the button lifts, darkens and
+    // asks "Are you sure?" (CSS, via .is-unsure), while the finger drifts in
+    // small, slow, eased movements, then lifts away and fades.
+    var hes = [], unsureTimer = 0;
     function hesitate(on) {
       if (on && !hes.length) {
-        var u = screen.clientWidth / 100;                            // 1cqw in px
-        var T = { duration: 4400, delay: 300, fill: 'forwards' };
+        // The button reacts only once the finger has settled on it.
+        unsureTimer = setTimeout(function () { screen.classList.add('is-unsure'); }, 500);
         if (reduce) {
-          hes = [touch.animate([{ opacity: 1 }, { opacity: 0.5 }], { duration: 400, delay: 1200, fill: 'forwards' })];
-          return;
+          hes = [touch.animate([{ opacity: 1 }, { opacity: 0.5 }], { duration: 400, delay: 2000, fill: 'forwards' })];
+        } else {
+          var u = screen.clientWidth / 100;                          // 1cqw in px
+          var t = function (x, y) { return 'translate(' + (x * u) + 'px, ' + (y * u) + 'px)'; };
+          var drift = 'cubic-bezier(0.45, 0, 0.55, 1)';              // gentle ease-in-out for hover drift
+          hes = [touch.animate([
+            { transform: t(0, 0), opacity: 1, offset: 0, easing: drift },
+            { transform: t(-0.7, -0.5), offset: 0.13, easing: drift },
+            { transform: t(0.8, 0.2), offset: 0.28, easing: drift },
+            { transform: t(-0.4, 0.6), offset: 0.42, easing: drift },
+            { transform: t(0.6, -0.4), offset: 0.56, easing: drift },
+            { transform: t(0, 0), offset: 0.68, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+            { transform: t(0, -10), opacity: 1, offset: 0.88 },
+            { transform: t(0, -10), opacity: 0.5, offset: 1 }
+          ], { duration: 3800, delay: 700, fill: 'forwards' })];
         }
-        var t = function (x, y, sc) { return 'translate(' + (x * u) + 'px, ' + (y * u) + 'px) scale(' + sc + ')'; };
-        var outE = 'cubic-bezier(0.23, 1, 0.32, 1)', inOut = 'cubic-bezier(0.77, 0, 0.175, 1)';
-        hes = [
-          touch.animate([
-            { transform: t(0, 0, 1), opacity: 1, offset: 0 },
-            { transform: t(-0.4, -0.3, 1), offset: 0.06, easing: 'ease-in-out' },
-            { transform: t(0, 0, 1), offset: 0.11, easing: outE },
-            { transform: t(0, 0, 0.86), offset: 0.14 },              // press and hold…
-            { transform: t(0, 0, 0.86), offset: 0.42, easing: outE },
-            { transform: t(0, 0, 1), offset: 0.46, easing: inOut },   // …let go
-            { transform: t(-1.2, -2.5, 1), offset: 0.52, easing: 'ease-in-out' },
-            { transform: t(0.6, -2, 1), offset: 0.58, easing: inOut },
-            { transform: t(0, 0, 1), offset: 0.63, easing: outE },
-            { transform: t(0, 0, 0.86), offset: 0.66 },              // try again…
-            { transform: t(0, 0, 0.86), offset: 0.78, easing: outE },
-            { transform: t(0, 0, 1), offset: 0.81, easing: 'ease-out' },   // …give up sooner
-            { transform: t(0, -10, 1), opacity: 1, offset: 0.92 },
-            { transform: t(0, -10, 1), opacity: 0.5, offset: 1 }
-          ], T),
-          payFill.animate([
-            { clipPath: 'inset(0 100% 0 0)', offset: 0 },
-            { clipPath: 'inset(0 100% 0 0)', offset: 0.14, easing: 'linear' },
-            { clipPath: 'inset(0 38% 0 0)', offset: 0.42, easing: outE },
-            { clipPath: 'inset(0 100% 0 0)', offset: 0.46 },
-            { clipPath: 'inset(0 100% 0 0)', offset: 0.66, easing: 'linear' },
-            { clipPath: 'inset(0 64% 0 0)', offset: 0.78, easing: outE },
-            { clipPath: 'inset(0 100% 0 0)', offset: 0.81 },
-            { clipPath: 'inset(0 100% 0 0)', offset: 1 }
-          ], T),
-          payBtn.animate([
-            { transform: 'none', offset: 0 },
-            { transform: 'none', offset: 0.11, easing: outE },
-            { transform: 'scale(0.97)', offset: 0.14 },
-            { transform: 'scale(0.97)', offset: 0.42, easing: outE },
-            { transform: 'none', offset: 0.46 },
-            { transform: 'none', offset: 0.63, easing: outE },
-            { transform: 'scale(0.97)', offset: 0.66 },
-            { transform: 'scale(0.97)', offset: 0.78, easing: outE },
-            { transform: 'none', offset: 0.81 },
-            { transform: 'none', offset: 1 }
-          ], T)
-        ];
         hes[0].onfinish = kick;
       } else if (!on && hes.length) {
         hes.forEach(function (a) { a.cancel(); });
         hes = [];
+        clearTimeout(unsureTimer);
+        screen.classList.remove('is-unsure');
       }
     }
+    var overlay = section.querySelector('.uncertain');
 
     var caps = section.querySelectorAll('.cap'), capStep = null;
     function setCaption(n) {
