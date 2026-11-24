@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Truth Connector — Polysocial</title>
+<meta name="description" content="Truth needs to be visible.">
+<link rel="canonical" href="https://polysocial.cc/truth-connector-pitch">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Truth needs to be visible | Polysocial">
+<meta property="og:description" content="The Truth Connector by Polysocial.">
+<meta property="og:url" content="https://polysocial.cc/truth-connector-pitch">
+<meta property="og:image" content="https://polysocial.cc/og-share.png">
+<meta name="theme-color" content="#F5F5F5">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/truth-connector-pitch/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/truth-connector-pitch/fonts/inter-latin-400.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(/truth-connector-pitch/fonts/inter-latin-500.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 600 700; font-display: swap; src: url(/truth-connector-pitch/fonts/inter-latin-600.woff2) format("woff2"); }
+
+  /* Tokens from the Polysocial design system (foundations in site/index.html). */
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --blue-500: #1548EB;
+    --orange-500: #FF6B4A;
+    --ink: #121212;
+    --ink-muted: #ADADAD;
+    --ink-soft: #6B6B6B;
+    --bg: #F5F5F5;
+    --surface: #FFFFFF;
+    --radius-pill: 999px;
+    --shadow-button: 2px 2px 12px 0px rgba(0,0,0,0.08);
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-xl: 24px;
+    --space-2xl: 32px;
+    --w: min(100vw, 480px);         /* mobile column width */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Hero (mobile first) ---------- */
+  .hero {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: max(20px, calc(env(safe-area-inset-top) + 16px)) var(--space-md) max(24px, calc(env(safe-area-inset-bottom) + 16px));
+    overflow: hidden;
+  }
+
+  .hero-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Headline: home-page hero treatment (Inter 600, tight tracking, ink + grey). */
+  h1 {
+    font-weight: 600;
+    font-size: clamp(44px, calc(var(--w) * 0.15), 68px);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+  h1 > span { display: block; }
+  h1 .muted { color: var(--ink-muted); }
+
+  /* "visible" starts blurred and comes into focus: the page's idea in one word. */
+  h1 .reveal {
+    display: inline-block;
+    padding: 0 0.04em;            /* keeps the blur from clipping at the edges */
+    animation: focus 1.6s cubic-bezier(.2,.7,.2,1) .35s both;
+  }
+  @keyframes focus {
+    from { filter: blur(14px); opacity: .25; transform: scale(1.04); }
+    to   { filter: blur(0);    opacity: 1;   transform: none; }
+  }
+
+  /* Hero stays pinned while the next slide scrolls up over it. */
+  .hero { position: sticky; top: 0; z-index: 0; }
+  .hero-body { transform-origin: 50% 50%; will-change: transform, opacity; }
+
+  /* ---------- Slide: rises from the bottom over the hero ----------
+     The section is three screens tall; its stage (photo + text) is pinned for
+     that stretch, and the text under the phone flips through three statements. */
+  .slide {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    height: 300vh;
+    height: 300svh;
+    background: #1a1712;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .slide-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+  /* The photo is pre-cropped (sides only) around the phone, full height kept;
+     cover then trims only more of the sides on taller screens. The screen is filled
+     white (it is transparent in src-assets/truth-connector-pitch/phone-in-hand.webp). */
+  .slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  /* Text over the bottom of the photo, under the phone. A gradient darkens the
+     hands behind it so the white text stays readable. */
+  .slide-stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 24%;
+    background: linear-gradient(to top, rgba(10,8,5,0.7) 0%, rgba(10,8,5,0.45) 55%, rgba(10,8,5,0) 100%);
+    pointer-events: none;
+  }
+  .slide-text {
+    position: absolute;
+    z-index: 1;
+    left: 0; right: 0;
+    bottom: max(48px, calc(env(safe-area-inset-bottom) + 32px));
+    padding: 0 var(--space-xl);
+    display: grid;                 /* every statement shares one cell */
+    perspective: 700px;
+    text-align: center;
+  }
+
+  /* ---------- Flipping statements ----------
+     Scroll position only picks which statement shows; the motion is CSS
+     transitions, so scrolling back and forth mid-flip retargets smoothly
+     instead of restarting. */
+  .statement {
+    grid-area: 1 / 1;
+    margin: 0;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    /* Same type as "More you reach / More you earn" on /creators (mobile):
+       Inter 600, 28px, line-height 1.08, -0.02em; one strong line, one grey line
+       (white here instead of #121212, as it sits on the photo). */
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .statement .line {
+    display: block;
+    color: #FFFFFF;
+    transform-origin: 50% 50% -0.6em;    /* rotate around a point behind the text: a card turning over */
+    backface-visibility: hidden;
+    /* Resting (hidden, waiting below): tipped back, faded, softly blurred. */
+    transform: rotateX(-88deg);
+    opacity: 0;
+    filter: blur(4px);
+    /* Exits are quicker than entrances. */
+    transition: transform 340ms var(--ease-out), opacity 220ms ease-out, filter 340ms ease-out;
+  }
+  .statement .line.muted { color: #ADADAD; }
+  .statement .line + .line { transition-delay: 50ms; }
+
+  /* Flipped away: rotates up and over, the opposite way it came in. */
+  .statement[data-state="out"] .line { transform: rotateX(88deg); }
+
+  /* Showing: flat, sharp. */
+  .statement[data-state="in"] .line {
+    transform: none;
+    opacity: 1;
+    filter: none;
+    transition: transform 620ms var(--ease-out), opacity 360ms ease-out, filter 420ms ease-out;
+    transition-delay: 90ms;                /* let the outgoing lines clear first */
+  }
+  .statement[data-state="in"] .line + .line { transition-delay: 150ms; }
+
+  /* ---------- Statement: Trust signals are not visible → Imagine this…
+     Text only on the light background, pinned for a stretch of scroll. The
+     first statement flips in as the section arrives, then flips over to
+     "Imagine this…". Same flip as the text under the phone. */
+  .trust {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    height: 260vh;
+    height: 260svh;
+    background: var(--bg);
+  }
+  .trust-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 0 var(--space-xl);
+    perspective: 700px;
+    text-align: center;
+  }
+  .trust .statement .line { color: var(--ink); }
+  .trust .statement .line.muted { color: var(--ink-muted); }
+  .trust .statement .line:nth-child(3) { transition-delay: 100ms; }
+  .trust .statement[data-state="in"] .line:nth-child(3) { transition-delay: 210ms; }
+  /* "Imagine this…" does not flip or slide away: it fades out in place (with a
+     touch of blur) before the stage unpins, so the empty background hands over
+     to the shop section without anything moving. */
+  .trust .statement:last-child[data-state="out"] .line { transform: none; filter: blur(3px); transition: opacity 450ms ease, filter 450ms ease; }
+
+
+  /* ---------- Shop: a phone, and a shopping trip inside it ----------
+     Only the top 4/5 of the phone shows: the stage's bottom
+     edge cuts it, as on /brands. The space above is kept for a heading.
+     The phone slides up with the iOS sheet curve as the section arrives, then
+     the stage pins and the visitor's scroll drives the trip inside the phone,
+     every beat inside the visible part of the screen: scroll the shop, find
+     the shirt, open it, read the details, back up, add to cart, open the cart,
+     pay. The two in-phone scrolls follow scroll position through a light lerp;
+     taps and page pushes are class toggles with CSS transitions, so scrubbing
+     back and forth retargets instead of jumping. */
+  .shop {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    height: 640vh;
+    height: 640svh;
+    background: var(--bg);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --show: 0.8;                                    /* share of the phone's height that is visible (4/5) */
+    --pw: min(84vw, 340px, calc(70svh / (2.044 * 0.8)));   /* visible part at most 70% of the screen, leaving room for the heading */
+  }
+  .shop-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+  }
+  /* Captions above the phone, one per part of the story. They share one grid
+     cell; the outgoing one leaves fast (fade, small rise, slight blur) and
+     the incoming one arrives a beat later the same way, line by line. */
+  .shop-copy {
+    flex: 1;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: max(16px, env(safe-area-inset-top)) var(--space-xl) 16px;
+    text-align: center;
+  }
+  .cap {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+  }
+  .cap > span {
+    display: block;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+    transition: opacity 180ms ease-out, transform 200ms var(--ease-out), filter 200ms ease-out;
+  }
+  .cap > span { text-wrap: balance; }
+  .cap > .muted { color: var(--ink-muted); }
+  .cap[data-state="out"] > span { transform: translateY(-6px); }
+  .cap[data-state="in"] > span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 360ms ease-out, transform 480ms var(--ease-out), filter 360ms ease-out;
+    transition-delay: 140ms;               /* let the outgoing caption clear first */
+  }
+  .cap[data-state="in"] > span + span { transition-delay: 190ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .cap > span, .cap[data-state] > span { transform: none; filter: none; }
+  }
+  .phone {
+    flex: none;
+    position: relative;
+    width: var(--pw);
+    aspect-ratio: 700 / 1431;
+    margin-bottom: calc(-1 * (1 - var(--show)) * var(--pw) * 1431 / 700);
+    filter: drop-shadow(0 24px 40px rgba(18,31,96,0.14));
+    transform: translateY(100%);
+    transition: transform 1.05s var(--ease-drawer);
+    will-change: transform;
+  }
+  .phone.up { transform: none; }
+  .phone > .frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+  /* Screen sits behind the frame's transparent glass (measured on /brands). */
+  .screen {
+    position: absolute;
+    left: 4.22%; top: 2.17%; width: 89.33%; height: 95%;
+    border-radius: 13.5% / 6.2%;
+    overflow: hidden;
+    background: #FFFFFF;
+    container-type: inline-size;
+    color: var(--ink);
+    font-size: 3.6cqw;
+    letter-spacing: -0.01em;
+  }
+
+  /* --- views: each new page pushes in from the right --- */
+  .view { position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF; }
+  .view-list, .view-pdp, .view-checkout { transition: transform 520ms var(--ease-drawer), filter 520ms ease; }
+  .view-pdp, .view-checkout { transform: translateX(100%); box-shadow: -2cqw 0 6cqw rgba(0,0,0,0.08); }
+  .screen.is-pdp .view-list { transform: translateX(-28%); filter: brightness(0.94); }
+  .screen.is-pdp .view-pdp { transform: none; }
+  .screen.is-checkout .view-pdp { transform: translateX(-28%); filter: brightness(0.94); }
+  .screen.is-checkout .view-checkout { transform: none; }
+
+  .bar {
+    flex: none;
+    display: flex; align-items: center; gap: 3cqw;
+    padding: 15cqw 5cqw 3cqw;
+    background: #FFFFFF;
+    position: relative; z-index: 2;
+  }
+  .bar .title { font-weight: 600; font-size: 6cqw; letter-spacing: -0.03em; flex: 1; }
+  .bar .title.small { font-size: 4.4cqw; text-align: center; }
+  .icon { width: 8cqw; height: 8cqw; display: grid; place-items: center; position: relative; flex: none; transition: transform 160ms var(--ease-out); }
+  .icon svg { width: 6cqw; height: 6cqw; }
+  .badge {
+    position: absolute; top: -0.5cqw; right: -1cqw;
+    min-width: 4.4cqw; height: 4.4cqw; padding: 0 1cqw;
+    border-radius: 99px; background: var(--orange-500); color: #fff;
+    font-size: 2.8cqw; font-weight: 600; line-height: 4.4cqw; text-align: center;
+    transform: scale(0.5); opacity: 0;
+    transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 180ms ease-out;
+  }
+  .screen.is-added .badge { transform: none; opacity: 1; }
+  .screen.is-cart-press .cart-btn { transform: scale(0.9); }
+  .search {
+    flex: none; margin: 0 5cqw 3cqw; height: 9.5cqw; border-radius: 99px;
+    background: #F2F2F2; color: #9A9A9A; display: flex; align-items: center; gap: 2cqw; padding: 0 3.5cqw;
+    font-size: 3.4cqw;
+  }
+  .search svg { width: 4cqw; height: 4cqw; }
+
+  .scroller { flex: 1; overflow: hidden; position: relative; }
+  .track { will-change: transform; }
+
+  /* --- product grid --- */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw 3cqw; padding: 1cqw 5cqw 8cqw; }
+  .card { transition: transform 160ms var(--ease-out), opacity 300ms ease-out; }
+  .card .thumb { border-radius: 3.5cqw; transition: box-shadow 300ms ease-out; }
+  .card .name { margin-top: 2cqw; font-size: 3.3cqw; font-weight: 500; line-height: 1.25; height: 2.5em; overflow: hidden; }
+  .card .meta { margin-top: 0.8cqw; display: flex; justify-content: space-between; font-size: 3.2cqw; }
+  .card .price { font-weight: 600; }
+  .card .rate { color: #8A8A8A; }
+  .screen.is-found .card.target .thumb { box-shadow: 0 0 0 0.8cqw var(--orange-500); }
+  .screen.is-found .card:not(.target) { opacity: 0.55; }
+  .screen.is-tap .card.target { transform: scale(0.97); }
+
+  /* Image placeholders: swap each .thumb for the real product photo later
+     (an <img> inside it with object-fit: cover fills it as is). */
+  .thumb { position: relative; display: block; aspect-ratio: 3 / 4; background: #ECECEC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B5B5B5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.8'/%3E%3Cpath d='m21 16-5.2-5.2a1.5 1.5 0 0 0-2.1 0L5 19.5'/%3E%3C/svg%3E") center / 22% no-repeat; overflow: hidden; }
+  .thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* --- product page --- */
+  .pdp { padding: 0 5cqw 10cqw; }
+  .pdp .hero-art { aspect-ratio: 2.3 / 1; border-radius: 5cqw; background-size: 12%; }
+  .pdp h3 { margin-top: 4cqw; font-size: 5.4cqw; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+  .pdp .row { margin-top: 2cqw; display: flex; align-items: center; justify-content: space-between; }
+  .pdp .big-price { font-size: 5cqw; font-weight: 600; }
+  .stars { color: #F5A524; letter-spacing: 0.05em; font-size: 3.4cqw; }
+  .stars small { color: #8A8A8A; letter-spacing: 0; font-size: 3.1cqw; }
+  .chips { margin-top: 3.5cqw; display: flex; gap: 2cqw; }
+  .chip { padding: 1.6cqw 3.6cqw; border-radius: 99px; border: 1px solid #E2E2E2; font-size: 3.2cqw; font-weight: 500; }
+  .chip.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .pdp h4 { margin-top: 5cqw; font-size: 3.6cqw; font-weight: 600; }
+  .pdp p { margin-top: 1.5cqw; font-size: 3.3cqw; line-height: 1.45; color: #5E5E5E; }
+  .pdp ul { margin-top: 1.5cqw; list-style: none; display: grid; gap: 1.6cqw; }
+  .pdp li { font-size: 3.3cqw; color: #5E5E5E; display: flex; gap: 2cqw; align-items: center; }
+  .pdp li::before { content: ""; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--orange-500); flex: none; }
+  .review { margin-top: 2.5cqw; padding: 3cqw; border-radius: 3.5cqw; background: #F6F6F6; }
+  .review b { font-size: 3.2cqw; font-weight: 600; }
+  .review p { margin-top: 1cqw; }
+
+  .btn-cart {
+    margin-top: 4cqw;
+    height: 11cqw; border-radius: 99px; background: var(--ink); color: #fff;
+    display: grid; place-items: center; font-weight: 600; font-size: 3.8cqw;
+    transition: transform 160ms var(--ease-out), background-color 300ms ease;
+  }
+  /* The label swap is a blurred cross-fade with a small vertical slide. */
+  .btn-cart span { grid-area: 1 / 1; transition: opacity 220ms ease, filter 220ms ease, transform 220ms var(--ease-out); }
+  .btn-cart .done { opacity: 0; filter: blur(2px); transform: translateY(40%); }
+  .screen.is-cta-press .btn-cart { transform: scale(0.97); }
+  .screen.is-added .btn-cart { background: #1F8A4C; }
+  .screen.is-added .btn-cart .idle { opacity: 0; filter: blur(2px); transform: translateY(-40%); }
+  .screen.is-added .btn-cart .done { opacity: 1; filter: none; transform: none; }
+
+  /* --- checkout page --- */
+  .checkout { padding: 1cqw 5cqw 8cqw; }
+  .line-item { display: flex; gap: 3cqw; align-items: center; }
+  .line-item .thumb { width: 15cqw; border-radius: 3cqw; flex: none; background-size: 40%; }
+  .line-item div { flex: 1; font-size: 3.3cqw; font-weight: 500; line-height: 1.3; }
+  .line-item small { display: block; color: #8A8A8A; font-weight: 400; }
+  .line-item b { font-size: 3.4cqw; font-weight: 600; }
+  .sum { margin-top: 4cqw; border-top: 1px solid #EEEEEE; padding-top: 3cqw; display: grid; gap: 1.6cqw; font-size: 3.3cqw; color: #5E5E5E; }
+  .sum div { display: flex; justify-content: space-between; }
+  .sum .total { color: var(--ink); font-weight: 600; font-size: 3.8cqw; margin-top: 1cqw; }
+  .btn-pay {
+    position: relative; overflow: hidden;
+    margin-top: 5cqw; height: 11cqw; border-radius: 99px; background: var(--blue-500); color: #fff;
+    display: grid; place-items: center; font-weight: 600; font-size: 3.8cqw;
+  }
+  /* Commit bar for the hesitation: a lighter band that sweeps across while the
+     finger holds Pay, and snaps back when it lets go (driven by WAAPI). */
+  .pay-fill { position: absolute; inset: 0; background: rgba(255,255,255,0.28); clip-path: inset(0 100% 0 0); }
+  .pay-label { position: relative; }
+
+  /* --- the finger: a soft touch point that glides to each tap --- */
+  .touch {
+    position: absolute; left: 0; top: 0; z-index: 6;
+    width: 11cqw; height: 11cqw; margin: -5.5cqw 0 0 -5.5cqw;
+    border-radius: 50%;
+    background: rgba(18,18,18,0.18);
+    box-shadow: 0 0 0 0.6cqw rgba(255,255,255,0.7), 0 1cqw 3cqw rgba(0,0,0,0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease-out, translate 480ms var(--ease-in-out), scale 160ms var(--ease-out);
+  }
+  .touch.show { opacity: 1; }
+  .touch.press { scale: 0.82; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .phone { transform: none; opacity: 0; transition: opacity 0.4s ease; }
+    .phone.up { opacity: 1; }
+    .view-list, .view-pdp, .view-checkout { transition: opacity 300ms ease; }
+    .view-pdp, .view-checkout { transform: none; opacity: 0; }
+    .screen.is-pdp .view-list, .screen.is-checkout .view-pdp { transform: none; }
+    .screen.is-pdp .view-pdp, .screen.is-checkout .view-checkout { opacity: 1; }
+    .touch { transition: opacity 200ms ease-out; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No movement: the statements just cross-fade. */
+    .statement .line, .statement[data-state] .line { transform: none; filter: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 .reveal { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-body">
+      <h1 id="hero-title">
+        <span>Truth</span>
+        <span class="muted">needs to be</span>
+        <span><span class="reveal">visible</span></span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Millions of brands popping up every day. Every brand is trying to be creative. Very few trying to be trustworthy.">
+    <div class="slide-stage">
+      <picture>
+        <source type="image/avif" srcset="/truth-connector-pitch/img/phone-in-hand.avif">
+        <source type="image/webp" srcset="/truth-connector-pitch/img/phone-in-hand.webp">
+        <img src="/truth-connector-pitch/img/phone-in-hand.jpg" alt="" width="640" height="1080" decoding="async" loading="lazy">
+      </picture>
+      <div class="slide-text">
+        <h2 class="statement" data-state="in">
+          <span class="line">Millions of brands</span>
+          <span class="line muted">popping up every day</span>
+        </h2>
+        <p class="statement" data-state="wait" aria-hidden="true">
+          <span class="line">Every brand is trying</span>
+          <span class="line muted">to be creative</span>
+        </p>
+        <p class="statement" data-state="wait" aria-hidden="true">
+          <span class="line">Very few trying</span>
+          <span class="line muted">to be trustworthy</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Trust signals are not visible for the shopper. Imagine this…">
+    <div class="trust-stage">
+      <h2 class="statement" data-state="wait">
+        <span class="line">Trust signals</span>
+        <span class="line">are not visible</span>
+        <span class="line muted">for the shopper</span>
+      </h2>
+      <p class="statement" data-state="wait" aria-hidden="true">
+        <span class="line">Imagine this…</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="shop" aria-label="After hours of scrolling, you finally found what you want. You checked all the product details. Right before the checkout, you hesitate.">
+    <div class="shop-stage">
+      <div class="shop-copy">
+        <p class="cap" data-state="wait"><span class="muted">After hours of scrolling.</span><span>You finally found what you want.</span></p>
+        <p class="cap" data-state="wait" aria-hidden="true"><span>Checked all the product details</span></p>
+        <p class="cap" data-state="wait" aria-hidden="true"><span class="muted">Right before the checkout.</span><span>You hesitate.</span></p>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="view view-list">
+            <div class="bar"><span class="title">Shop</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 12H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge">1</span></span></div>
+            <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search clothing</div>
+            <div class="scroller"><div class="track grid" data-track="list">
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Oversized Cotton Tee</div>
+              <div class="meta"><span class="price">Rs. 2,490</span><span class="rate">★ 4.4</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Wide Leg Denim</div>
+              <div class="meta"><span class="price">Rs. 6,950</span><span class="rate">★ 4.3</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Ribbed Knit Cardigan</div>
+              <div class="meta"><span class="price">Rs. 5,400</span><span class="rate">★ 4.5</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Pleated Midi Skirt</div>
+              <div class="meta"><span class="price">Rs. 4,800</span><span class="rate">★ 4.2</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Utility Cargo Pants</div>
+              <div class="meta"><span class="price">Rs. 5,900</span><span class="rate">★ 4.1</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Cropped Puffer Jacket</div>
+              <div class="meta"><span class="price">Rs. 12,500</span><span class="rate">★ 4.6</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Striped Polo Shirt</div>
+              <div class="meta"><span class="price">Rs. 3,450</span><span class="rate">★ 4.0</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Satin Slip Dress</div>
+              <div class="meta"><span class="price">Rs. 7,200</span><span class="rate">★ 4.4</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Classic Hoodie</div>
+              <div class="meta"><span class="price">Rs. 4,950</span><span class="rate">★ 4.5</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Tailored Blazer</div>
+              <div class="meta"><span class="price">Rs. 11,900</span><span class="rate">★ 4.3</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Chino Shorts</div>
+              <div class="meta"><span class="price">Rs. 3,200</span><span class="rate">★ 4.1</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Graphic Sweatshirt</div>
+              <div class="meta"><span class="price">Rs. 4,300</span><span class="rate">★ 4.2</span></div>
+            </div>
+            <div class="card target">
+              <div class="thumb"></div>
+              <div class="name">Linen Relaxed Shirt</div>
+              <div class="meta"><span class="price">Rs. 4,590</span><span class="rate">★ 4.8</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Knit Beanie</div>
+              <div class="meta"><span class="price">Rs. 1,450</span><span class="rate">★ 4.3</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Pleated Trousers</div>
+              <div class="meta"><span class="price">Rs. 6,200</span><span class="rate">★ 4.2</span></div>
+            </div>
+            <div class="card">
+              <div class="thumb"></div>
+              <div class="name">Denim Jacket</div>
+              <div class="meta"><span class="price">Rs. 8,900</span><span class="rate">★ 4.6</span></div>
+            </div>
+            </div></div>
+          </div>
+
+          <div class="view view-pdp">
+            <div class="bar"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span><span class="title"></span><span class="icon cart-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 12H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge">1</span></span></div>
+            <div class="scroller"><div class="track pdp" data-track="pdp">
+              <div class="thumb hero-art"></div>
+              <h3>Linen Relaxed Shirt</h3>
+              <div class="row"><span class="big-price">Rs. 4,590</span><span class="stars">★★★★★ <small>4.8 · 1,204</small></span></div>
+              <div class="chips"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span><span class="chip">XL</span></div>
+              <div class="btn-cart"><span class="idle">Add to cart</span><span class="done">✓ Added to cart</span></div>
+              <h4>About</h4>
+              <p>A breezy, relaxed-fit shirt in pure linen with a camp collar and a soft washed finish.</p>
+              <h4>Material &amp; care</h4>
+              <ul><li>100% European linen</li><li>Machine wash cold</li><li>Line dry, warm iron</li></ul>
+              <h4>Fit</h4>
+              <p>Relaxed through the body. Model is 180 cm and wears size M.</p>
+              <h4>Reviews</h4>
+              <div class="review"><span class="stars">★★★★★</span> <b>Perfect for summer</b><p>Light, soft and true to size.</p></div>
+              <div class="review"><span class="stars">★★★★☆</span> <b>Great fabric</b><p>Wrinkles a little, but that is linen.</p></div>
+            </div></div>
+          </div>
+
+          <div class="view view-checkout">
+            <div class="bar"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span><span class="title small">Checkout</span><span class="icon"></span></div>
+            <div class="checkout">
+              <div class="line-item"><span class="thumb"></span><div>Linen Relaxed Shirt<small>Size M · Qty 1</small></div><b>Rs. 4,590</b></div>
+              <div class="sum">
+                <div><span>Subtotal</span><span>Rs. 4,590</span></div>
+                <div><span>Delivery</span><span>Rs. 350</span></div>
+                <div class="total"><span>Total</span><span>Rs. 4,940</span></div>
+              </div>
+              <div class="btn-pay"><span class="pay-fill"></span><span class="pay-label">Pay Rs. 4,940</span></div>
+            </div>
+          </div>
+
+          <div class="touch"></div>
+        </div>
+        <img class="frame" src="/truth-connector-pitch/img/phone-frame.webp" width="700" height="1431" alt="" decoding="async">
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  // As the slide comes up, the headline behind it eases back (shrinks and fades).
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var body = document.querySelector('.hero-body');
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var p = Math.min(1, Math.max(0, scrollY / innerHeight));
+      body.style.transform = 'scale(' + (1 - 0.08 * p) + ')';
+      body.style.opacity = 1 - 0.6 * p;
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
+  // Flipping statements: in each pinned section, scroll position picks which
+  // statement shows. Earlier ones flip up and away, later ones wait tipped
+  // back below. `cuts` are the scroll fractions (0..1 through the pinned
+  // stretch) where the next statement takes over; with `arrive`, the first
+  // statement only flips in once the section is that far up the screen.
+  function flipper(section, cuts, arrive) {
+    var items = section.querySelectorAll('.statement');
+    var step = null, ticking = false;
+    function set(next) {
+      if (next === step) return;
+      step = next;
+      items.forEach(function (el, i) {
+        el.dataset.state = i < next ? 'out' : i === next ? 'in' : 'wait';
+        el.setAttribute('aria-hidden', i === next ? 'false' : 'true');
+      });
+    }
+    function update() {
+      ticking = false;
+      var r = section.getBoundingClientRect();
+      if (arrive != null && r.top > innerHeight * arrive) return set(-1);
+      var p = -r.top / (r.height - innerHeight);
+      var n = 0;
+      while (n < cuts.length && p >= cuts[n]) n++;
+      set(n);
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+  flipper(document.querySelector('.slide'), [0.25, 0.62]);
+  flipper(document.querySelector('.trust'), [0.4, 0.8], 0.35);
+  // Shop: the phone slides up as the section arrives, then the pinned scroll
+  // drives the shopping trip inside it.
+  (function () {
+    var section = document.querySelector('.shop');
+    var stage = section.querySelector('.shop-stage');
+    var phone = section.querySelector('.phone');
+    var screen = section.querySelector('.screen');
+    var list = section.querySelector('[data-track="list"]');
+    var pdp = section.querySelector('[data-track="pdp"]');
+    var touch = section.querySelector('.touch');
+    var target = list.querySelector('.target');
+    var cartBtn = section.querySelector('.btn-cart');
+    var cartIcon = section.querySelector('.cart-btn');
+    var payBtn = section.querySelector('.btn-pay');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Beats, as fractions (0..1) of the pinned stretch.
+    var B = { listFrom: 0.05, listTo: 0.30, found: 0.32, tap: 0.36, pdp: 0.39,
+              downFrom: 0.42, downTo: 0.58, upFrom: 0.61, upTo: 0.68,
+              cta: 0.70, ctaPress: 0.73, added: 0.745,
+              cart: 0.79, cartPress: 0.82, checkout: 0.835,
+              pay: 0.88, hesitate: 0.905 };
+
+    var cur = { list: 0, pdp: 0 }, goal = { list: 0, pdp: 0 };
+    var running = false;
+
+    function clamp(x) { return Math.max(0, Math.min(1, x)); }
+    function smooth(t) { return t * t * (3 - 2 * t); }               // eases in and out: settles on the find
+    function span(p, a, b) { return smooth(clamp((p - a) / (b - a))); }
+
+    // How much of a scroller is actually on screen: the stage's bottom edge
+    // cuts the phone, so measure up to whichever comes first.
+    function visibleHeight(scroller) {
+      var r = scroller.getBoundingClientRect();
+      var cut = stage.getBoundingClientRect().bottom;
+      return Math.max(1, Math.min(r.bottom, cut) - r.top);
+    }
+    function listMax() {
+      // Settle with the shirt card in the middle of the visible part of the list.
+      var vp = visibleHeight(list.parentNode);
+      return Math.max(0, target.offsetTop + target.offsetHeight / 2 - vp / 2);
+    }
+    function pdpMax() { return Math.max(0, pdp.scrollHeight - visibleHeight(pdp.parentNode)); }
+
+    function point(el) {
+      var a = el.getBoundingClientRect(), b = screen.getBoundingClientRect();
+      return [a.left - b.left + a.width / 2, a.top - b.top + a.height / 2];
+    }
+    // Re-measured every frame, so the finger stays on its target even while
+    // the page under it is still gliding to a stop.
+    function moveTouch(el) {
+      if (!el) { touch.classList.remove('show'); return; }
+      var xy = point(el);
+      if (!touch.classList.contains('show')) {
+        // Appear in place (no glide in from the last spot), rising slightly as it fades in.
+        touch.style.transition = 'none';
+        touch.style.translate = xy[0] + 'px ' + (xy[1] + 24) + 'px';
+        touch.offsetWidth;
+        touch.style.transition = '';
+      }
+      touch.style.translate = xy[0] + 'px ' + xy[1] + 'px';
+      touch.classList.add('show');
+    }
+
+    function flag(name, on) { screen.classList.toggle(name, on); }
+
+    // The hesitation, played once when the finger reaches Pay (WAAPI, so it
+    // runs on its own clock whatever the scroll speed; scrolling back cancels
+    // it). Hold-to-confirm in reverse: the finger presses and holds, a commit
+    // bar sweeps slowly across the button (deliberate, linear)… and it lets go
+    // at ~60%, the bar snapping back fast (ease-out). It wavers, tries again,
+    // gives up sooner (~35%), then lifts away and fades. Nothing is bought.
+    var hes = [];
+    var payFill = section.querySelector('.pay-fill');
+    function hesitate(on) {
+      if (on && !hes.length) {
+        var u = screen.clientWidth / 100;                            // 1cqw in px
+        var T = { duration: 4400, delay: 300, fill: 'forwards' };
+        if (reduce) {
+          hes = [touch.animate([{ opacity: 1 }, { opacity: 0.5 }], { duration: 400, delay: 1200, fill: 'forwards' })];
+          return;
+        }
+        var t = function (x, y, sc) { return 'translate(' + (x * u) + 'px, ' + (y * u) + 'px) scale(' + sc + ')'; };
+        var outE = 'cubic-bezier(0.23, 1, 0.32, 1)', inOut = 'cubic-bezier(0.77, 0, 0.175, 1)';
+        hes = [
+          touch.animate([
+            { transform: t(0, 0, 1), opacity: 1, offset: 0 },
+            { transform: t(-0.4, -0.3, 1), offset: 0.06, easing: 'ease-in-out' },
+            { transform: t(0, 0, 1), offset: 0.11, easing: outE },
+            { transform: t(0, 0, 0.86), offset: 0.14 },              // press and hold…
+            { transform: t(0, 0, 0.86), offset: 0.42, easing: outE },
+            { transform: t(0, 0, 1), offset: 0.46, easing: inOut },   // …let go
+            { transform: t(-1.2, -2.5, 1), offset: 0.52, easing: 'ease-in-out' },
+            { transform: t(0.6, -2, 1), offset: 0.58, easing: inOut },
+            { transform: t(0, 0, 1), offset: 0.63, easing: outE },
+            { transform: t(0, 0, 0.86), offset: 0.66 },              // try again…
+            { transform: t(0, 0, 0.86), offset: 0.78, easing: outE },
+            { transform: t(0, 0, 1), offset: 0.81, easing: 'ease-out' },   // …give up sooner
+            { transform: t(0, -10, 1), opacity: 1, offset: 0.92 },
+            { transform: t(0, -10, 1), opacity: 0.5, offset: 1 }
+          ], T),
+          payFill.animate([
+            { clipPath: 'inset(0 100% 0 0)', offset: 0 },
+            { clipPath: 'inset(0 100% 0 0)', offset: 0.14, easing: 'linear' },
+            { clipPath: 'inset(0 38% 0 0)', offset: 0.42, easing: outE },
+            { clipPath: 'inset(0 100% 0 0)', offset: 0.46 },
+            { clipPath: 'inset(0 100% 0 0)', offset: 0.66, easing: 'linear' },
+            { clipPath: 'inset(0 64% 0 0)', offset: 0.78, easing: outE },
+            { clipPath: 'inset(0 100% 0 0)', offset: 0.81 },
+            { clipPath: 'inset(0 100% 0 0)', offset: 1 }
+          ], T),
+          payBtn.animate([
+            { transform: 'none', offset: 0 },
+            { transform: 'none', offset: 0.11, easing: outE },
+            { transform: 'scale(0.97)', offset: 0.14 },
+            { transform: 'scale(0.97)', offset: 0.42, easing: outE },
+            { transform: 'none', offset: 0.46 },
+            { transform: 'none', offset: 0.63, easing: outE },
+            { transform: 'scale(0.97)', offset: 0.66 },
+            { transform: 'scale(0.97)', offset: 0.78, easing: outE },
+            { transform: 'none', offset: 0.81 },
+            { transform: 'none', offset: 1 }
+          ], T)
+        ];
+      } else if (!on && hes.length) {
+        hes.forEach(function (a) { a.cancel(); });
+        hes = [];
+      }
+    }
+
+    var caps = section.querySelectorAll('.cap'), capStep = null;
+    function setCaption(n) {
+      if (n === capStep) return;
+      capStep = n;
+      caps.forEach(function (el, i) {
+        el.dataset.state = i === n ? 'in' : i < n ? 'out' : 'wait';
+        el.setAttribute('aria-hidden', i === n ? 'false' : 'true');
+      });
+    }
+    function within(p, a, b) { return p >= a && p < b; }
+
+    function update() {
+      var r = section.getBoundingClientRect();
+      var h = innerHeight;
+      // Slide up once the section is most of the way up the screen; drop back
+      // below only after it has left again downwards (so it does not flicker).
+      if (r.top < h * 0.25) phone.classList.add('up');
+      else if (r.top > h * 0.9) phone.classList.remove('up');
+
+      var p = clamp(-r.top / (r.height - h));
+      // Captions: found it → read the details → hesitate at checkout.
+      // None until the phone is on its way up.
+      setCaption(!phone.classList.contains('up') ? -1 : p < B.pdp ? 0 : p < B.checkout ? 1 : 2);
+      goal.list = span(p, B.listFrom, B.listTo) * listMax();
+      goal.pdp = (span(p, B.downFrom, B.downTo) - span(p, B.upFrom, B.upTo)) * pdpMax();
+
+      flag('is-found', within(p, B.found, B.pdp));
+      flag('is-tap', within(p, B.tap, B.pdp));
+      flag('is-pdp', p >= B.pdp);
+      flag('is-cta-press', within(p, B.ctaPress, B.added));
+      flag('is-added', p >= B.added);
+      flag('is-cart-press', within(p, B.cartPress, B.checkout));
+      flag('is-checkout', p >= B.checkout);
+
+      touch.classList.toggle('press',
+        within(p, B.tap, B.pdp) || within(p, B.ctaPress, B.added + 0.015) ||
+        within(p, B.cartPress, B.checkout));
+
+      hesitate(p >= B.hesitate);
+
+      return p >= B.pay ? payBtn
+           : within(p, B.cart, B.checkout) ? cartIcon
+           : within(p, B.cta, B.added + 0.025) ? cartBtn
+           : within(p, B.found, B.pdp) ? target
+           : null;
+    }
+
+    function frame() {
+      var at = update();
+      var k = reduce ? 1 : 0.16;                                     // lerp: wheel jumps glide, touch scroll stays close to 1:1
+      cur.list += (goal.list - cur.list) * k;
+      cur.pdp += (goal.pdp - cur.pdp) * k;
+      list.style.transform = 'translateY(' + (-cur.list).toFixed(2) + 'px)';
+      pdp.style.transform = 'translateY(' + (-cur.pdp).toFixed(2) + 'px)';
+      moveTouch(at);
+      var moving = Math.abs(goal.list - cur.list) > 0.3 || Math.abs(goal.pdp - cur.pdp) > 0.3;
+      if (moving) requestAnimationFrame(frame); else running = false;
+    }
+    function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    // The phone's slide-up moves everything; keep re-measuring until it lands.
+    phone.addEventListener('transitionend', kick);
+    kick();
+  })();
+</script>
+</body>
+</html>
