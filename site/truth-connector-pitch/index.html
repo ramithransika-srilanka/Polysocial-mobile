@@ -341,8 +341,7 @@
   .shop.is-uncertain .phone { filter: drop-shadow(0 24px 40px rgba(18,31,96,0.14)) blur(10px) grayscale(1); opacity: 0.55; }
   .uncertain {
     position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: calc(var(--show) * var(--pw) * 1431 / 700);
+    inset: 0;                      /* centred in the viewport, not on the phone */
     display: grid;
     place-items: center;
     padding: 0 var(--space-xl);
@@ -370,7 +369,7 @@
     content: "";
     position: absolute;
     left: 50%; top: 50%;
-    width: 120%; height: 60%;
+    width: 120%; height: 34%;
     translate: -50% -50%;
     background: radial-gradient(closest-side, var(--bg) 35%, rgba(245,245,245,0));
     opacity: 0;
