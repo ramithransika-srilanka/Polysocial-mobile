@@ -121,6 +121,32 @@
     object-position: 50% 0;
   }
 
+  /* Text over the bottom of the photo, under the phone. A gradient darkens the
+     hands behind it so the white text stays readable. */
+  .slide::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 24%;
+    background: linear-gradient(to top, rgba(10,8,5,0.7) 0%, rgba(10,8,5,0.45) 55%, rgba(10,8,5,0) 100%);
+    pointer-events: none;
+  }
+  .slide-text {
+    position: absolute;
+    z-index: 1;
+    left: 0; right: 0;
+    bottom: max(48px, calc(env(safe-area-inset-bottom) + 32px));
+    padding: 0 var(--space-xl);
+    text-align: center;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: clamp(28px, calc(var(--w) * 0.085), 40px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+  .slide-text > span { display: block; }
+  .slide-text .muted { color: rgba(255,255,255,0.6); }
+
   @media (prefers-reduced-motion: reduce) {
     h1 .reveal { animation: none; }
   }
@@ -138,12 +164,16 @@
     </div>
   </section>
 
-  <section class="slide" aria-label="Someone looking at their phone">
+  <section class="slide" aria-label="Millions of brands popping up every day">
     <picture>
       <source type="image/avif" srcset="/truth-connector-pitch/img/phone-in-hand.avif">
       <source type="image/webp" srcset="/truth-connector-pitch/img/phone-in-hand.webp">
       <img src="/truth-connector-pitch/img/phone-in-hand.jpg" alt="" width="640" height="1080" decoding="async" loading="lazy">
     </picture>
+    <h2 class="slide-text">
+      <span>Millions of brands</span>
+      <span class="muted">popping up every day</span>
+    </h2>
   </section>
 </main>
 <script>
