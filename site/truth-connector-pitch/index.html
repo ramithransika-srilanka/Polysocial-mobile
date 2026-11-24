@@ -149,6 +149,75 @@
   .slide-text > span { display: block; color: #FFFFFF; }
   .slide-text .muted { color: #ADADAD; }
 
+  /* ---------- Flip statements ----------
+     Pinned for a stretch of scroll. Statement A flips in when the section
+     arrives, then flips over to statement B. Scroll position only picks the
+     state; the motion itself is CSS transitions, so scrolling back and forth
+     mid-flip retargets smoothly instead of restarting. */
+  .flip {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    height: 260vh;
+    height: 260svh;
+    background: var(--bg);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .flip-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 0 var(--space-xl);
+    perspective: 700px;
+  }
+  .flip-stage .statement {
+    grid-area: 1 / 1;              /* both statements share one cell */
+    margin: 0;
+    text-align: center;
+    /* Same type as the slide text ("More you reach" on /creators). */
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .statement .line {
+    display: block;
+    color: var(--ink);
+    transform-origin: 50% 50% -0.6em;    /* rotate around a point behind the text: a card turning over */
+    backface-visibility: hidden;
+    /* Resting (hidden, waiting below): tipped back, faded, softly blurred. */
+    transform: rotateX(-88deg);
+    opacity: 0;
+    filter: blur(4px);
+    /* Exits are quicker than entrances. */
+    transition: transform 340ms var(--ease-out), opacity 220ms ease-out, filter 340ms ease-out;
+  }
+  .statement .line.muted { color: var(--ink-muted); }
+  .statement .line + .line { transition-delay: 50ms; }
+
+  /* Flipped away: rotates up and over, the opposite way it came in. */
+  .statement[data-state="out"] .line { transform: rotateX(88deg); }
+
+  /* Showing: flat, sharp. */
+  .statement[data-state="in"] .line {
+    transform: none;
+    opacity: 1;
+    filter: none;
+    transition: transform 620ms var(--ease-out), opacity 360ms ease-out, filter 420ms ease-out;
+    transition-delay: 90ms;                /* let the outgoing lines clear first */
+  }
+  .statement[data-state="in"] .line + .line { transition-delay: 150ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No movement: the statements just cross-fade. */
+    .statement .line, .statement[data-state] .line { transform: none; filter: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     h1 .reveal { animation: none; }
   }
@@ -177,6 +246,19 @@
       <span class="muted">popping up every day</span>
     </h2>
   </section>
+
+  <section class="flip" aria-label="Every brand is trying to be creative. Very few trying to be trustworthy.">
+    <div class="flip-stage">
+      <p class="statement" data-state="wait">
+        <span class="line muted">Every brand is trying</span>
+        <span class="line">to be creative</span>
+      </p>
+      <p class="statement" data-state="wait" aria-hidden="true">
+        <span class="line muted">Very few trying</span>
+        <span class="line">to be trustworthy</span>
+      </p>
+    </div>
+  </section>
 </main>
 <script>
   // As the slide comes up, the headline behind it eases back (shrinks and fades).
@@ -191,6 +273,33 @@
       body.style.opacity = 1 - 0.6 * p;
     }
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
+  // Flip statements: scroll position picks which statement is showing.
+  (function () {
+    var section = document.querySelector('.flip');
+    var a = section.querySelectorAll('.statement')[0];
+    var b = section.querySelectorAll('.statement')[1];
+    var step = -1, ticking = false;
+    function set(next) {
+      if (next === step) return;
+      step = next;
+      // 0: waiting below; 1: A showing; 2: A flipped away, B showing.
+      a.dataset.state = next === 0 ? 'wait' : next === 1 ? 'in' : 'out';
+      b.dataset.state = next === 2 ? 'in' : 'wait';
+      a.setAttribute('aria-hidden', next === 2 ? 'true' : 'false');
+      b.setAttribute('aria-hidden', next === 2 ? 'false' : 'true');
+    }
+    function update() {
+      ticking = false;
+      var r = section.getBoundingClientRect();
+      var h = innerHeight;
+      if (r.top > h * 0.35) return set(0);                 // not far enough in yet
+      var p = -r.top / (r.height - h);                     // 0..1 through the pinned stretch
+      set(p < 0.45 ? 1 : 2);
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
     update();
   })();
 </script>
