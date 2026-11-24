@@ -261,8 +261,48 @@
     align-items: center;
     overflow: hidden;
   }
-  /* Kept free for the heading that will sit above the phone. */
-  .shop-copy { flex: 1; width: 100%; }
+  /* Captions above the phone, one per part of the story. They share one grid
+     cell; the outgoing one leaves fast (fade, small rise, slight blur) and
+     the incoming one arrives a beat later the same way, line by line. */
+  .shop-copy {
+    flex: 1;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: max(16px, env(safe-area-inset-top)) var(--space-xl) 16px;
+    text-align: center;
+  }
+  .cap {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+  }
+  .cap > span {
+    display: block;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+    transition: opacity 180ms ease-out, transform 200ms var(--ease-out), filter 200ms ease-out;
+  }
+  .cap > span { text-wrap: balance; }
+  .cap > .muted { color: var(--ink-muted); }
+  .cap[data-state="out"] > span { transform: translateY(-6px); }
+  .cap[data-state="in"] > span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 360ms ease-out, transform 480ms var(--ease-out), filter 360ms ease-out;
+    transition-delay: 140ms;               /* let the outgoing caption clear first */
+  }
+  .cap[data-state="in"] > span + span { transition-delay: 190ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .cap > span, .cap[data-state] > span { transform: none; filter: none; }
+  }
   .phone {
     flex: none;
     position: relative;
@@ -395,7 +435,6 @@
     display: grid; place-items: center; font-weight: 600; font-size: 3.8cqw;
     transition: transform 160ms var(--ease-out);
   }
-  .screen.is-pay .btn-pay { transform: scale(0.97); }
 
   /* --- the finger: a soft touch point that glides to each tap --- */
   .touch {
@@ -480,9 +519,13 @@
     </div>
   </section>
 
-  <section class="shop" aria-label="A shopper scrolls an online clothing store, finds a linen shirt, reads its details, adds it to the cart and checks out.">
+  <section class="shop" aria-label="After hours of scrolling, you finally found what you want. You checked all the product details. Right before the checkout, you hesitate.">
     <div class="shop-stage">
-      <div class="shop-copy"></div>
+      <div class="shop-copy">
+        <p class="cap" data-state="wait"><span class="muted">After hours of scrolling.</span><span>You finally found what you want.</span></p>
+        <p class="cap" data-state="wait" aria-hidden="true"><span>Checked all the product details</span></p>
+        <p class="cap" data-state="wait" aria-hidden="true"><span class="muted">Right before the checkout.</span><span>You hesitate.</span></p>
+      </div>
       <div class="phone" aria-hidden="true">
         <div class="screen">
           <div class="view view-list">
@@ -679,7 +722,7 @@
               downFrom: 0.42, downTo: 0.58, upFrom: 0.61, upTo: 0.68,
               cta: 0.70, ctaPress: 0.73, added: 0.745,
               cart: 0.79, cartPress: 0.82, checkout: 0.835,
-              pay: 0.89, payPress: 0.93 };
+              pay: 0.88, hesitate: 0.905 };
 
     var cur = { list: 0, pdp: 0 }, goal = { list: 0, pdp: 0 };
     var running = false;
@@ -723,6 +766,43 @@
     }
 
     function flag(name, on) { screen.classList.toggle(name, on); }
+
+    // The hesitation: once the finger reaches Pay it hovers and wavers, starts
+    // to press, lets go before committing (the button never reacts), then
+    // lifts away and fades to half strength. Played once as a timed sequence
+    // (WAAPI on transform/opacity, layered over the finger's translate/scale);
+    // scrolling back before it cancels it.
+    var hes = null;
+    function hesitate(on) {
+      if (on && !hes) {
+        var u = screen.clientWidth / 100;                            // 1cqw in px
+        hes = touch.animate(reduce ? [
+          { opacity: 1 }, { opacity: 0.5 }
+        ] : [
+          { transform: 'none', opacity: 1, offset: 0 },
+          { transform: 'translate(' + (-0.5 * u) + 'px, ' + (-0.4 * u) + 'px)', offset: 0.14, easing: 'ease-in-out' },
+          { transform: 'translate(' + (0.6 * u) + 'px, 0px)', offset: 0.28, easing: 'ease-in-out' },
+          { transform: 'translate(0px, 0px)', offset: 0.40, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+          { transform: 'scale(0.9)', offset: 0.48, easing: 'ease-in-out' },     // starts to press…
+          { transform: 'scale(1)', offset: 0.60, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' },   // …lets go
+          { transform: 'translate(0px, ' + (-9 * u) + 'px)', opacity: 1, offset: 0.86, easing: 'ease-out' },
+          { transform: 'translate(0px, ' + (-9 * u) + 'px)', opacity: 0.5, offset: 1 }
+        ], { duration: reduce ? 400 : 2600, delay: 350, fill: 'forwards' });
+      } else if (!on && hes) {
+        hes.cancel();
+        hes = null;
+      }
+    }
+
+    var caps = section.querySelectorAll('.cap'), capStep = null;
+    function setCaption(n) {
+      if (n === capStep) return;
+      capStep = n;
+      caps.forEach(function (el, i) {
+        el.dataset.state = i === n ? 'in' : i < n ? 'out' : 'wait';
+        el.setAttribute('aria-hidden', i === n ? 'false' : 'true');
+      });
+    }
     function within(p, a, b) { return p >= a && p < b; }
 
     function update() {
@@ -734,6 +814,9 @@
       else if (r.top > h * 0.9) phone.classList.remove('up');
 
       var p = clamp(-r.top / (r.height - h));
+      // Captions: found it → read the details → hesitate at checkout.
+      // None until the phone is on its way up.
+      setCaption(!phone.classList.contains('up') ? -1 : p < B.pdp ? 0 : p < B.checkout ? 1 : 2);
       goal.list = span(p, B.listFrom, B.listTo) * listMax();
       goal.pdp = (span(p, B.downFrom, B.downTo) - span(p, B.upFrom, B.upTo)) * pdpMax();
 
@@ -744,11 +827,12 @@
       flag('is-added', p >= B.added);
       flag('is-cart-press', within(p, B.cartPress, B.checkout));
       flag('is-checkout', p >= B.checkout);
-      flag('is-pay', p >= B.payPress);
 
       touch.classList.toggle('press',
         within(p, B.tap, B.pdp) || within(p, B.ctaPress, B.added + 0.015) ||
-        within(p, B.cartPress, B.checkout) || p >= B.payPress);
+        within(p, B.cartPress, B.checkout));
+
+      hesitate(p >= B.hesitate);
 
       return p >= B.pay ? payBtn
            : within(p, B.cart, B.checkout) ? cartIcon
