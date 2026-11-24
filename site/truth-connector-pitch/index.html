@@ -246,8 +246,8 @@
     width: 100%;
     max-width: 480px;
     margin: 0 auto;
-    height: 640vh;
-    height: 640svh;
+    height: 780vh;
+    height: 780svh;
     background: var(--bg);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -331,6 +331,63 @@
     color: var(--ink);
     font-size: 3.6cqw;
     letter-spacing: -0.01em;
+  }
+
+  /* The uncertainty: once the hesitation has played out, the phone drifts out
+     of focus and a line rises over it. Blur stays under 20px (cheap enough on
+     Safari); the line arrives a beat after the blur starts. */
+  .phone { transition: transform 1.05s var(--ease-drawer), filter 700ms ease-out, opacity 700ms ease-out; }
+  /* Grayscale too, so the blue Pay button doesn't bleed colour behind the line. */
+  .shop.is-uncertain .phone { filter: drop-shadow(0 24px 40px rgba(18,31,96,0.14)) blur(10px) grayscale(1); opacity: 0.55; }
+  .uncertain {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: calc(var(--show) * var(--pw) * 1431 / 700);
+    display: grid;
+    place-items: center;
+    padding: 0 var(--space-xl);
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .uncertain > span > span {
+    display: block;
+    color: var(--ink);
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+    transition: opacity 200ms ease-out, transform 220ms var(--ease-out), filter 220ms ease-out;
+  }
+  .uncertain .muted { color: var(--ink-muted); }
+  /* A soft wash of the page colour behind the line keeps it readable over the blur. */
+  .uncertain::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 120%; height: 60%;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, var(--bg) 35%, rgba(245,245,245,0));
+    opacity: 0;
+    transition: opacity 600ms ease-out;
+  }
+  .uncertain > span { position: relative; }
+  .shop.is-uncertain .uncertain::before { opacity: 0.9; }
+  .shop.is-uncertain .uncertain > span > span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 500ms ease-out, transform 700ms var(--ease-out), filter 500ms ease-out;
+    transition-delay: 280ms;
+  }
+  .shop.is-uncertain .uncertain > span > span + span { transition-delay: 350ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .uncertain > span > span { transform: none; }
   }
 
   /* --- views: each new page pushes in from the right --- */
@@ -527,7 +584,7 @@
     </div>
   </section>
 
-  <section class="shop" aria-label="After hours of scrolling, you finally found what you want. You checked all the product details. Right before the checkout, you hesitate.">
+  <section class="shop" aria-label="After hours of scrolling, you finally found what you want. You checked all the product details. Right before the checkout, you hesitate. That's the uncertainty about the product.">
     <div class="shop-stage">
       <div class="shop-copy">
         <p class="cap" data-state="wait"><span class="muted">After hours of scrolling.</span><span>You finally found what you want.</span></p>
@@ -660,6 +717,7 @@
         </div>
         <img class="frame" src="/truth-connector-pitch/img/phone-frame.webp" width="700" height="1431" alt="" decoding="async">
       </div>
+      <p class="uncertain" aria-hidden="true"><span><span class="muted">That’s the uncertainty</span><span>about the product</span></span></p>
     </div>
   </section>
 </main>
@@ -726,11 +784,11 @@
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Beats, as fractions (0..1) of the pinned stretch.
-    var B = { listFrom: 0.05, listTo: 0.30, found: 0.32, tap: 0.36, pdp: 0.39,
-              downFrom: 0.42, downTo: 0.58, upFrom: 0.61, upTo: 0.68,
-              cta: 0.70, ctaPress: 0.73, added: 0.745,
-              cart: 0.79, cartPress: 0.82, checkout: 0.835,
-              pay: 0.88, hesitate: 0.905 };
+    var B = { listFrom: 0.041, listTo: 0.246, found: 0.262, tap: 0.295, pdp: 0.32,
+              downFrom: 0.344, downTo: 0.476, upFrom: 0.5, upTo: 0.558,
+              cta: 0.574, ctaPress: 0.599, added: 0.611,
+              cart: 0.648, cartPress: 0.672, checkout: 0.685,
+              pay: 0.722, hesitate: 0.742, uncertain: 0.86 };
 
     var cur = { list: 0, pdp: 0 }, goal = { list: 0, pdp: 0 };
     var running = false;
@@ -783,6 +841,7 @@
     // gives up sooner (~35%), then lifts away and fades. Nothing is bought.
     var hes = [];
     var payFill = section.querySelector('.pay-fill');
+    var overlay = section.querySelector('.uncertain');
     function hesitate(on) {
       if (on && !hes.length) {
         var u = screen.clientWidth / 100;                            // 1cqw in px
@@ -833,6 +892,7 @@
             { transform: 'none', offset: 1 }
           ], T)
         ];
+        hes[0].onfinish = kick;
       } else if (!on && hes.length) {
         hes.forEach(function (a) { a.cancel(); });
         hes = [];
@@ -861,7 +921,12 @@
       var p = clamp(-r.top / (r.height - h));
       // Captions: found it → read the details → hesitate at checkout.
       // None until the phone is on its way up.
-      setCaption(!phone.classList.contains('up') ? -1 : p < B.pdp ? 0 : p < B.checkout ? 1 : 2);
+      // The uncertainty beat waits for the hesitation to finish playing.
+      var hesDone = reduce || (hes.length && hes[0].playState === 'finished');
+      var uncertain = p >= B.uncertain && hesDone;
+      section.classList.toggle('is-uncertain', uncertain);
+      overlay.setAttribute('aria-hidden', uncertain ? 'false' : 'true');
+      setCaption(!phone.classList.contains('up') ? -1 : p < B.pdp ? 0 : p < B.checkout ? 1 : uncertain ? 3 : 2);
       goal.list = span(p, B.listFrom, B.listTo) * listMax();
       goal.pdp = (span(p, B.downFrom, B.downTo) - span(p, B.upFrom, B.upTo)) * pdpMax();
 
