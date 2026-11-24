@@ -246,8 +246,8 @@
     width: 100%;
     max-width: 480px;
     margin: 0 auto;
-    height: 780vh;
-    height: 780svh;
+    height: 900vh;
+    height: 900svh;
     background: var(--bg);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -385,8 +385,47 @@
     transition-delay: 280ms;
   }
   .shop.is-uncertain .uncertain > span > span + span { transition-delay: 350ms; }
+  /* The opening: then everything fades away (phone, line, wash) and a new
+     line rises in the same place, a beat after the old one has gone. */
+  .shop.is-opening .phone { opacity: 0; filter: drop-shadow(0 24px 40px rgba(18,31,96,0)) blur(16px) grayscale(1); transition: filter 800ms ease-out, opacity 800ms ease-out; }
+  .shop.is-uncertain.is-opening .uncertain > span > span { opacity: 0; transform: translateY(-8px); filter: blur(3px); transition: opacity 300ms ease-out, transform 300ms var(--ease-out), filter 300ms ease-out; transition-delay: 0ms; }
+  .shop.is-uncertain.is-opening .uncertain::before { opacity: 0; }
+  .opening {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0 var(--space-xl);
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .opening > span > span {
+    display: block;
+    color: var(--ink);
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+    transition: opacity 200ms ease-out, transform 220ms var(--ease-out), filter 220ms ease-out;
+  }
+  .opening .muted { color: var(--ink-muted); }
+  .opening > span > span + span { margin-top: 0.15em; }
+  .shop.is-opening .opening > span > span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 500ms ease-out, transform 700ms var(--ease-out), filter 500ms ease-out;
+    transition-delay: 550ms;
+  }
+  .shop.is-opening .opening > span > span + span { transition-delay: 640ms; }
   @media (prefers-reduced-motion: reduce) {
-    .uncertain > span > span { transform: none; }
+    .uncertain > span > span, .opening > span > span, .shop.is-uncertain.is-opening .uncertain > span > span { transform: none; }
   }
 
   /* --- views: each new page pushes in from the right --- */
@@ -606,7 +645,7 @@
     </div>
   </section>
 
-  <section class="shop" aria-label="After hours of scrolling, you finally found what you want. You checked all the product details. Right before the checkout, you hesitate. That's the uncertainty about the product.">
+  <section class="shop" aria-label="After hours of scrolling, you finally found what you want. You checked all the product details. Right before the checkout, you hesitate. That's the uncertainty about the product. What if there is an opening before every checkout to check the truth about the product?">
     <div class="shop-stage">
       <div class="shop-copy">
         <p class="cap" data-state="wait"><span class="muted">After hours of scrolling.</span><span>You finally found what you want.</span></p>
@@ -740,6 +779,7 @@
         <img class="frame" src="/truth-connector-pitch/img/phone-frame.webp" width="700" height="1431" alt="" decoding="async">
       </div>
       <p class="uncertain" aria-hidden="true"><span><span class="muted">That’s the uncertainty</span><span>about the product</span></span></p>
+      <p class="opening" aria-hidden="true"><span><span class="muted">What if there is an opening before every checkout</span><span>to check the truth about the product?</span></span></p>
     </div>
   </section>
 </main>
@@ -806,11 +846,11 @@
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Beats, as fractions (0..1) of the pinned stretch.
-    var B = { listFrom: 0.041, listTo: 0.246, found: 0.262, tap: 0.295, pdp: 0.32,
-              downFrom: 0.344, downTo: 0.476, upFrom: 0.5, upTo: 0.558,
-              cta: 0.574, ctaPress: 0.599, added: 0.611,
-              cart: 0.648, cartPress: 0.672, checkout: 0.685,
-              pay: 0.722, hesitate: 0.742, uncertain: 0.86 };
+    var B = { listFrom: 0.036, listTo: 0.213, found: 0.227, tap: 0.256, pdp: 0.277,
+              downFrom: 0.298, downTo: 0.413, upFrom: 0.433, upTo: 0.484,
+              cta: 0.497, ctaPress: 0.519, added: 0.530,
+              cart: 0.562, cartPress: 0.582, checkout: 0.594,
+              pay: 0.626, hesitate: 0.643, uncertain: 0.745, opening: 0.88 };
 
     var cur = { list: 0, pdp: 0 }, goal = { list: 0, pdp: 0 };
     var running = false;
@@ -918,6 +958,8 @@
       }
     }
     var overlay = section.querySelector('.uncertain');
+    var openingEl = section.querySelector('.opening');
+    var uncertainSince = 0;
 
     var caps = section.querySelectorAll('.cap'), capStep = null;
     function setCaption(n) {
@@ -946,6 +988,14 @@
       var uncertain = p >= B.uncertain && hesDone;
       section.classList.toggle('is-uncertain', uncertain);
       overlay.setAttribute('aria-hidden', uncertain ? 'false' : 'true');
+      // The opening waits until the uncertainty line has been read (~1.5s).
+      if (uncertain && !uncertainSince) {
+        uncertainSince = Date.now();
+        setTimeout(kick, 1550);
+      } else if (!uncertain) uncertainSince = 0;
+      var opening = p >= B.opening && uncertain && Date.now() - uncertainSince >= 1500;
+      section.classList.toggle('is-opening', opening);
+      openingEl.setAttribute('aria-hidden', opening ? 'false' : 'true');
       setCaption(!phone.classList.contains('up') ? -1 : p < B.pdp ? 0 : p < B.checkout ? 1 : uncertain ? 3 : 2);
       goal.list = span(p, B.listFrom, B.listTo) * listMax();
       goal.pdp = (span(p, B.downFrom, B.downTo) - span(p, B.upFrom, B.upTo)) * pdpMax();
