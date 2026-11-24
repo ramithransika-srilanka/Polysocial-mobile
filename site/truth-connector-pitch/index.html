@@ -227,12 +227,12 @@
 
 
   /* ---------- Shop: a phone, and a shopping trip inside it ----------
-     Only the top of the phone (a little over half) shows: the stage's bottom
+     Only the top 3/5 of the phone shows: the stage's bottom
      edge cuts it, as on /brands. The space above is kept for a heading.
      The phone slides up with the iOS sheet curve as the section arrives, then
      the stage pins and the visitor's scroll drives the trip inside the phone,
      every beat inside the visible part of the screen: scroll the shop, find
-     the serum, open it, read the details, back up, add to cart, open the cart,
+     the shirt, open it, read the details, back up, add to cart, open the cart,
      pay. The two in-phone scrolls follow scroll position through a light lerp;
      taps and page pushes are class toggles with CSS transitions, so scrubbing
      back and forth retargets instead of jumping. */
@@ -248,8 +248,8 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-    --show: 0.58;                                   /* share of the phone's height that is visible */
-    --pw: min(84vw, 340px, calc(62svh / (2.044 * 0.58)));
+    --show: 0.6;                                    /* share of the phone's height that is visible (3/5) */
+    --pw: min(84vw, 340px, calc(64svh / (2.044 * 0.6)));
   }
   .shop-stage {
     position: sticky;
@@ -341,24 +341,14 @@
   .screen.is-found .card:not(.target) { opacity: 0.55; }
   .screen.is-tap .card.target { transform: scale(0.97); }
 
-  /* Product art, drawn in CSS: a tinted tile with a bottle, jar or tube. */
-  .thumb { position: relative; display: block; aspect-ratio: 1; background: var(--tile); overflow: hidden; }
-  .thumb::before, .thumb::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); }
-  .thumb::before { bottom: 16%; width: 26%; height: 50%; border-radius: 12% 12% 18% 18% / 8% 8% 10% 10%; background: var(--pack); box-shadow: inset -0.8cqw 0 0 rgba(0,0,0,0.06); }
-  .thumb::after { bottom: 66%; width: 13%; height: 12%; border-radius: 2px 2px 0 0; background: var(--cap, #2A2A2A); }
-  .thumb[data-shape="jar"]::before { width: 44%; height: 28%; border-radius: 10%; }
-  .thumb[data-shape="jar"]::after { bottom: 44%; width: 48%; height: 9%; border-radius: 3px; }
-  .thumb[data-shape="tube"]::before { width: 22%; height: 56%; border-radius: 30% 30% 6% 6% / 12% 12% 4% 4%; bottom: 22%; }
-  .thumb[data-shape="tube"]::after { bottom: 12%; width: 16%; height: 10%; border-radius: 0 0 3px 3px; }
-  .thumb .label { position: absolute; left: 50%; bottom: 30%; transform: translateX(-50%); width: 18%; height: 12%; border-radius: 1px; background: rgba(255,255,255,0.75); z-index: 1; }
-  .serum { --tile: #FFE9D6; --pack: #FF9A3C; --cap: #3A2A1E; }
+  /* Image placeholders: swap each .thumb for the real product photo later
+     (an <img> inside it with object-fit: cover fills it as is). */
+  .thumb { position: relative; display: block; aspect-ratio: 3 / 4; background: #ECECEC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B5B5B5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.8'/%3E%3Cpath d='m21 16-5.2-5.2a1.5 1.5 0 0 0-2.1 0L5 19.5'/%3E%3C/svg%3E") center / 22% no-repeat; overflow: hidden; }
+  .thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   /* --- product page --- */
   .pdp { padding: 0 5cqw 10cqw; }
-  .pdp .hero-art { aspect-ratio: 2.3 / 1; border-radius: 5cqw; }
-  .pdp .hero-art::before { width: 10%; height: 60%; bottom: 12%; }
-  .pdp .hero-art::after { width: 5%; bottom: 72%; }
-  .pdp .hero-art .label { width: 7%; bottom: 28%; }
+  .pdp .hero-art { aspect-ratio: 2.3 / 1; border-radius: 5cqw; background-size: 12%; }
   .pdp h3 { margin-top: 4cqw; font-size: 5.4cqw; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
   .pdp .row { margin-top: 2cqw; display: flex; align-items: center; justify-content: space-between; }
   .pdp .big-price { font-size: 5cqw; font-weight: 600; }
@@ -393,7 +383,7 @@
   /* --- checkout page --- */
   .checkout { padding: 1cqw 5cqw 8cqw; }
   .line-item { display: flex; gap: 3cqw; align-items: center; }
-  .line-item .thumb { width: 15cqw; border-radius: 3cqw; flex: none; }
+  .line-item .thumb { width: 15cqw; border-radius: 3cqw; flex: none; background-size: 40%; }
   .line-item div { flex: 1; font-size: 3.3cqw; font-weight: 500; line-height: 1.3; }
   .line-item small { display: block; color: #8A8A8A; font-weight: 400; }
   .line-item b { font-size: 3.4cqw; font-weight: 600; }
@@ -490,94 +480,94 @@
     </div>
   </section>
 
-  <section class="shop" aria-label="A shopper scrolls an online store, finds the Luna Glow Vitamin C Serum, reads its details, adds it to the cart and checks out.">
+  <section class="shop" aria-label="A shopper scrolls an online clothing store, finds a linen shirt, reads its details, adds it to the cart and checks out.">
     <div class="shop-stage">
       <div class="shop-copy"></div>
       <div class="phone" aria-hidden="true">
         <div class="screen">
           <div class="view view-list">
             <div class="bar"><span class="title">Shop</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 12H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge">1</span></span></div>
-            <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search skincare</div>
+            <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search clothing</div>
             <div class="scroller"><div class="track grid" data-track="list">
             <div class="card">
-              <div class="thumb" data-shape="bottle" style="--tile:#E4F1F8;--pack:#7DB8D9"></div>
-              <div class="name">Hydra Mist Toner</div>
-              <div class="meta"><span class="price">Rs. 1,850</span><span class="rate">★ 4.4</span></div>
+              <div class="thumb"></div>
+              <div class="name">Oversized Cotton Tee</div>
+              <div class="meta"><span class="price">Rs. 2,490</span><span class="rate">★ 4.4</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="jar" style="--tile:#F8E4E8;--pack:#D98A9A"></div>
-              <div class="name">Rose Clay Mask</div>
-              <div class="meta"><span class="price">Rs. 2,400</span><span class="rate">★ 4.2</span></div>
+              <div class="thumb"></div>
+              <div class="name">Wide Leg Denim</div>
+              <div class="meta"><span class="price">Rs. 6,950</span><span class="rate">★ 4.3</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="bottle" style="--tile:#ECE6F6;--pack:#6E5AA8"></div>
-              <div class="name">Night Repair Oil</div>
-              <div class="meta"><span class="price">Rs. 4,200</span><span class="rate">★ 4.6</span></div>
+              <div class="thumb"></div>
+              <div class="name">Ribbed Knit Cardigan</div>
+              <div class="meta"><span class="price">Rs. 5,400</span><span class="rate">★ 4.5</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="tube" style="--tile:#E6F4E4;--pack:#7FBF7A"></div>
-              <div class="name">Aloe Gel Cleanser</div>
-              <div class="meta"><span class="price">Rs. 1,450</span><span class="rate">★ 4.1</span></div>
+              <div class="thumb"></div>
+              <div class="name">Pleated Midi Skirt</div>
+              <div class="meta"><span class="price">Rs. 4,800</span><span class="rate">★ 4.2</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="tube" style="--tile:#FFF4D6;--pack:#F2C94C"></div>
-              <div class="name">SPF 50 Sun Fluid</div>
-              <div class="meta"><span class="price">Rs. 2,950</span><span class="rate">★ 4.5</span></div>
+              <div class="thumb"></div>
+              <div class="name">Utility Cargo Pants</div>
+              <div class="meta"><span class="price">Rs. 5,900</span><span class="rate">★ 4.1</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="jar" style="--tile:#EDEAF4;--pack:#4B4E8C"></div>
-              <div class="name">Retinol Night Cream</div>
-              <div class="meta"><span class="price">Rs. 3,600</span><span class="rate">★ 4.3</span></div>
+              <div class="thumb"></div>
+              <div class="name">Cropped Puffer Jacket</div>
+              <div class="meta"><span class="price">Rs. 12,500</span><span class="rate">★ 4.6</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="bottle" style="--tile:#EEF1F3;--pack:#B9C3CB"></div>
-              <div class="name">Niacinamide Serum</div>
-              <div class="meta"><span class="price">Rs. 2,750</span><span class="rate">★ 4.4</span></div>
+              <div class="thumb"></div>
+              <div class="name">Striped Polo Shirt</div>
+              <div class="meta"><span class="price">Rs. 3,450</span><span class="rate">★ 4.0</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="jar" style="--tile:#FBE7DF;--pack:#E07A5F"></div>
-              <div class="name">Lip Butter Balm</div>
-              <div class="meta"><span class="price">Rs. 950</span><span class="rate">★ 4.0</span></div>
+              <div class="thumb"></div>
+              <div class="name">Satin Slip Dress</div>
+              <div class="meta"><span class="price">Rs. 7,200</span><span class="rate">★ 4.4</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="bottle" style="--tile:#E7F2E9;--pack:#5E9C6B"></div>
-              <div class="name">Green Tea Essence</div>
-              <div class="meta"><span class="price">Rs. 2,200</span><span class="rate">★ 4.2</span></div>
+              <div class="thumb"></div>
+              <div class="name">Classic Hoodie</div>
+              <div class="meta"><span class="price">Rs. 4,950</span><span class="rate">★ 4.5</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="jar" style="--tile:#F3F0EA;--pack:#CDBFA6"></div>
-              <div class="name">Ceramide Moisturiser</div>
-              <div class="meta"><span class="price">Rs. 3,100</span><span class="rate">★ 4.5</span></div>
+              <div class="thumb"></div>
+              <div class="name">Tailored Blazer</div>
+              <div class="meta"><span class="price">Rs. 11,900</span><span class="rate">★ 4.3</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="tube" style="--tile:#F1ECF4;--pack:#A58BB8"></div>
-              <div class="name">Peptide Eye Cream</div>
-              <div class="meta"><span class="price">Rs. 3,800</span><span class="rate">★ 4.3</span></div>
+              <div class="thumb"></div>
+              <div class="name">Chino Shorts</div>
+              <div class="meta"><span class="price">Rs. 3,200</span><span class="rate">★ 4.1</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="tube" style="--tile:#ECECEC;--pack:#3E3E3E"></div>
-              <div class="name">Charcoal Scrub</div>
-              <div class="meta"><span class="price">Rs. 1,650</span><span class="rate">★ 3.9</span></div>
+              <div class="thumb"></div>
+              <div class="name">Graphic Sweatshirt</div>
+              <div class="meta"><span class="price">Rs. 4,300</span><span class="rate">★ 4.2</span></div>
             </div>
             <div class="card target">
-              <div class="thumb serum" data-shape="bottle"><span class="label"></span></div>
-              <div class="name">Luna Glow Vitamin C Serum</div>
-              <div class="meta"><span class="price">Rs. 3,900</span><span class="rate">★ 4.8</span></div>
+              <div class="thumb"></div>
+              <div class="name">Linen Relaxed Shirt</div>
+              <div class="meta"><span class="price">Rs. 4,590</span><span class="rate">★ 4.8</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="bottle" style="--tile:#E9F3EE;--pack:#8DC0A6"></div>
-              <div class="name">Calm Cica Toner</div>
-              <div class="meta"><span class="price">Rs. 2,100</span><span class="rate">★ 4.1</span></div>
+              <div class="thumb"></div>
+              <div class="name">Knit Beanie</div>
+              <div class="meta"><span class="price">Rs. 1,450</span><span class="rate">★ 4.3</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="tube" style="--tile:#F6F1E7;--pack:#D9C49B"></div>
-              <div class="name">Oat Body Lotion</div>
-              <div class="meta"><span class="price">Rs. 1,900</span><span class="rate">★ 4.2</span></div>
+              <div class="thumb"></div>
+              <div class="name">Pleated Trousers</div>
+              <div class="meta"><span class="price">Rs. 6,200</span><span class="rate">★ 4.2</span></div>
             </div>
             <div class="card">
-              <div class="thumb" data-shape="jar" style="--tile:#E6F0FB;--pack:#5B8DEF"></div>
-              <div class="name">Hyaluronic Gel</div>
-              <div class="meta"><span class="price">Rs. 2,600</span><span class="rate">★ 4.3</span></div>
+              <div class="thumb"></div>
+              <div class="name">Denim Jacket</div>
+              <div class="meta"><span class="price">Rs. 8,900</span><span class="rate">★ 4.6</span></div>
             </div>
             </div></div>
           </div>
@@ -585,33 +575,33 @@
           <div class="view view-pdp">
             <div class="bar"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span><span class="title"></span><span class="icon cart-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 12H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge">1</span></span></div>
             <div class="scroller"><div class="track pdp" data-track="pdp">
-              <div class="thumb serum hero-art" data-shape="bottle"><span class="label"></span></div>
-              <h3>Luna Glow Vitamin C Serum</h3>
-              <div class="row"><span class="big-price">Rs. 3,900</span><span class="stars">★★★★★ <small>4.8 · 1,204</small></span></div>
-              <div class="chips"><span class="chip">15 ml</span><span class="chip on">30 ml</span><span class="chip">50 ml</span></div>
+              <div class="thumb hero-art"></div>
+              <h3>Linen Relaxed Shirt</h3>
+              <div class="row"><span class="big-price">Rs. 4,590</span><span class="stars">★★★★★ <small>4.8 · 1,204</small></span></div>
+              <div class="chips"><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span><span class="chip">XL</span></div>
               <div class="btn-cart"><span class="idle">Add to cart</span><span class="done">✓ Added to cart</span></div>
               <h4>About</h4>
-              <p>A lightweight daily serum with 15% vitamin C that brightens dull skin and evens out tone in two weeks.</p>
-              <h4>Key ingredients</h4>
-              <ul><li>15% L-ascorbic acid</li><li>Vitamin E + ferulic acid</li><li>Hyaluronic acid</li></ul>
-              <h4>How to use</h4>
-              <p>Two drops every morning on clean skin, before moisturiser and sunscreen.</p>
+              <p>A breezy, relaxed-fit shirt in pure linen with a camp collar and a soft washed finish.</p>
+              <h4>Material &amp; care</h4>
+              <ul><li>100% European linen</li><li>Machine wash cold</li><li>Line dry, warm iron</li></ul>
+              <h4>Fit</h4>
+              <p>Relaxed through the body. Model is 180 cm and wears size M.</p>
               <h4>Reviews</h4>
-              <div class="review"><span class="stars">★★★★★</span> <b>Glow is real</b><p>Skin looks brighter after a week.</p></div>
-              <div class="review"><span class="stars">★★★★☆</span> <b>Nice texture</b><p>Absorbs fast, no sticky feel.</p></div>
+              <div class="review"><span class="stars">★★★★★</span> <b>Perfect for summer</b><p>Light, soft and true to size.</p></div>
+              <div class="review"><span class="stars">★★★★☆</span> <b>Great fabric</b><p>Wrinkles a little, but that is linen.</p></div>
             </div></div>
           </div>
 
           <div class="view view-checkout">
             <div class="bar"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span><span class="title small">Checkout</span><span class="icon"></span></div>
             <div class="checkout">
-              <div class="line-item"><span class="thumb serum" data-shape="bottle"><span class="label"></span></span><div>Luna Glow Vitamin C Serum<small>30 ml · Qty 1</small></div><b>Rs. 3,900</b></div>
+              <div class="line-item"><span class="thumb"></span><div>Linen Relaxed Shirt<small>Size M · Qty 1</small></div><b>Rs. 4,590</b></div>
               <div class="sum">
-                <div><span>Subtotal</span><span>Rs. 3,900</span></div>
+                <div><span>Subtotal</span><span>Rs. 4,590</span></div>
                 <div><span>Delivery</span><span>Rs. 350</span></div>
-                <div class="total"><span>Total</span><span>Rs. 4,250</span></div>
+                <div class="total"><span>Total</span><span>Rs. 4,940</span></div>
               </div>
-              <div class="btn-pay">Pay Rs. 4,250</div>
+              <div class="btn-pay">Pay Rs. 4,940</div>
             </div>
           </div>
 
@@ -706,7 +696,7 @@
       return Math.max(1, Math.min(r.bottom, cut) - r.top);
     }
     function listMax() {
-      // Settle with the serum card in the middle of the visible part of the list.
+      // Settle with the shirt card in the middle of the visible part of the list.
       var vp = visibleHeight(list.parentNode);
       return Math.max(0, target.offsetTop + target.offsetHeight / 2 - vp / 2);
     }
