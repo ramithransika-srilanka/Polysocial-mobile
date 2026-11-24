@@ -227,7 +227,7 @@
 
 
   /* ---------- Shop: a phone, and a shopping trip inside it ----------
-     Only the top 3/5 of the phone shows: the stage's bottom
+     Only the top 4/5 of the phone shows: the stage's bottom
      edge cuts it, as on /brands. The space above is kept for a heading.
      The phone slides up with the iOS sheet curve as the section arrives, then
      the stage pins and the visitor's scroll drives the trip inside the phone,
@@ -248,8 +248,8 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-    --show: 0.6;                                    /* share of the phone's height that is visible (3/5) */
-    --pw: min(84vw, 340px, calc(64svh / (2.044 * 0.6)));
+    --show: 0.8;                                    /* share of the phone's height that is visible (4/5) */
+    --pw: min(84vw, 340px, calc(70svh / (2.044 * 0.8)));   /* visible part at most 70% of the screen, leaving room for the heading */
   }
   .shop-stage {
     position: sticky;
