@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Truth Connector — Polysocial</title>
+<meta name="description" content="Truth needs to be visible.">
+<link rel="canonical" href="https://polysocial.cc/truth-connector-pitch">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Truth needs to be visible | Polysocial">
+<meta property="og:description" content="The Truth Connector by Polysocial.">
+<meta property="og:url" content="https://polysocial.cc/truth-connector-pitch">
+<meta property="og:image" content="https://polysocial.cc/og-share.png">
+<meta name="theme-color" content="#F5F5F5">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/truth-connector-pitch/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/truth-connector-pitch/fonts/inter-latin-400.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(/truth-connector-pitch/fonts/inter-latin-500.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 600 700; font-display: swap; src: url(/truth-connector-pitch/fonts/inter-latin-600.woff2) format("woff2"); }
+
+  /* Tokens from the Polysocial design system (foundations in site/index.html). */
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --blue-500: #1548EB;
+    --orange-500: #FF6B4A;
+    --ink: #121212;
+    --ink-muted: #ADADAD;
+    --ink-soft: #6B6B6B;
+    --bg: #F5F5F5;
+    --surface: #FFFFFF;
+    --radius-pill: 999px;
+    --shadow-button: 2px 2px 12px 0px rgba(0,0,0,0.08);
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-xl: 24px;
+    --space-2xl: 32px;
+    --w: min(100vw, 480px);         /* mobile column width */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Hero (mobile first) ---------- */
+  .hero {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: max(20px, calc(env(safe-area-inset-top) + 16px)) var(--space-md) max(24px, calc(env(safe-area-inset-bottom) + 16px));
+    overflow: hidden;
+  }
+
+  .brand {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+
+  .hero-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-xl);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    box-shadow: var(--shadow-button);
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange-500);
+    box-shadow: 0 0 0 4px rgba(255,107,74,0.16);
+  }
+
+  /* Headline: home-page hero treatment (Inter 600, tight tracking, ink + grey). */
+  h1 {
+    font-weight: 600;
+    font-size: clamp(44px, calc(var(--w) * 0.15), 68px);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+  h1 > span { display: block; }
+  h1 .muted { color: var(--ink-muted); }
+
+  /* "visible" starts blurred and comes into focus: the page's idea in one word. */
+  h1 .reveal {
+    display: inline-block;
+    padding: 0 0.04em;            /* keeps the blur from clipping at the edges */
+    animation: focus 1.6s cubic-bezier(.2,.7,.2,1) .35s both;
+  }
+  @keyframes focus {
+    from { filter: blur(14px); opacity: .25; transform: scale(1.04); }
+    to   { filter: blur(0);    opacity: 1;   transform: none; }
+  }
+
+  /* Underline that draws in once the word is sharp. */
+  h1 .reveal::after {
+    content: "";
+    display: block;
+    height: 0.07em;
+    margin-top: 0.04em;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--orange-500), var(--blue-500));
+    transform-origin: left;
+    animation: draw .9s cubic-bezier(.2,.7,.2,1) 1.6s both;
+  }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .scroll {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .scroll svg { width: 18px; height: 18px; animation: nudge 2.2s ease-in-out infinite 2.4s; }
+  @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+  .scroll:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 4px; border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 .reveal, h1 .reveal::after, .scroll svg { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="brand">Polysocial</div>
+
+    <div class="hero-body">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Truth Connector</span>
+      <h1 id="hero-title">
+        <span>Truth</span>
+        <span class="muted">needs to be</span>
+        <span><span class="reveal">visible</span></span>
+      </h1>
+    </div>
+
+    <a class="scroll" href="#next">
+      Scroll
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+  </section>
+  <div id="next"></div>
+</main>
+</body>
+</html>
