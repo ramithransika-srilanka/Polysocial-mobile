@@ -246,8 +246,8 @@
     width: 100%;
     max-width: 480px;
     margin: 0 auto;
-    height: 640vh;
-    height: 640svh;
+    height: 900vh;
+    height: 900svh;
     background: var(--bg);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -331,6 +331,101 @@
     color: var(--ink);
     font-size: 3.6cqw;
     letter-spacing: -0.01em;
+  }
+
+  /* The uncertainty: once the hesitation has played out, the phone drifts out
+     of focus and a line rises over it. Blur stays under 20px (cheap enough on
+     Safari); the line arrives a beat after the blur starts. */
+  .phone { transition: transform 1.05s var(--ease-drawer), filter 700ms ease-out, opacity 700ms ease-out; }
+  /* Grayscale too, so the blue Pay button doesn't bleed colour behind the line. */
+  .shop.is-uncertain .phone { filter: drop-shadow(0 24px 40px rgba(18,31,96,0.14)) blur(10px) grayscale(1); opacity: 0.55; }
+  .uncertain {
+    position: absolute;
+    inset: 0;                      /* centred in the viewport, not on the phone */
+    display: grid;
+    place-items: center;
+    padding: 0 var(--space-xl);
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .uncertain > span > span {
+    display: block;
+    color: var(--ink);
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+    transition: opacity 200ms ease-out, transform 220ms var(--ease-out), filter 220ms ease-out;
+  }
+  .uncertain .muted { color: var(--ink-muted); }
+  /* A soft wash of the page colour behind the line keeps it readable over the blur. */
+  .uncertain::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 120%; height: 34%;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, var(--bg) 35%, rgba(245,245,245,0));
+    opacity: 0;
+    transition: opacity 600ms ease-out;
+  }
+  .uncertain > span { position: relative; }
+  .shop.is-uncertain .uncertain::before { opacity: 0.9; }
+  .shop.is-uncertain .uncertain > span > span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 500ms ease-out, transform 700ms var(--ease-out), filter 500ms ease-out;
+    transition-delay: 280ms;
+  }
+  .shop.is-uncertain .uncertain > span > span + span { transition-delay: 350ms; }
+  /* The opening: then everything fades away (phone, line, wash) and a new
+     line rises in the same place, a beat after the old one has gone. */
+  .shop.is-opening .phone { opacity: 0; filter: drop-shadow(0 24px 40px rgba(18,31,96,0)) blur(16px) grayscale(1); transition: filter 800ms ease-out, opacity 800ms ease-out; }
+  .shop.is-uncertain.is-opening .uncertain > span > span { opacity: 0; transform: translateY(-8px); filter: blur(3px); transition: opacity 300ms ease-out, transform 300ms var(--ease-out), filter 300ms ease-out; transition-delay: 0ms; }
+  .shop.is-uncertain.is-opening .uncertain::before { opacity: 0; }
+  .opening {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0 var(--space-xl);
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .opening > span > span {
+    display: block;
+    color: var(--ink);
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+    transition: opacity 200ms ease-out, transform 220ms var(--ease-out), filter 220ms ease-out;
+  }
+  .opening .muted { color: var(--ink-muted); }
+  .opening > span > span + span { margin-top: 0.15em; }
+  .shop.is-opening .opening > span > span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 500ms ease-out, transform 700ms var(--ease-out), filter 500ms ease-out;
+    transition-delay: 550ms;
+  }
+  .shop.is-opening .opening > span > span + span { transition-delay: 640ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .uncertain > span > span, .opening > span > span, .shop.is-uncertain.is-opening .uncertain > span > span { transform: none; }
   }
 
   /* --- views: each new page pushes in from the right --- */
@@ -434,15 +529,38 @@
   .sum { margin-top: 4cqw; border-top: 1px solid #EEEEEE; padding-top: 3cqw; display: grid; gap: 1.6cqw; font-size: 3.3cqw; color: #5E5E5E; }
   .sum div { display: flex; justify-content: space-between; }
   .sum .total { color: var(--ink); font-weight: 600; font-size: 3.8cqw; margin-top: 1cqw; }
+  /* Pay: a blue pill with a white arrow disc on the left. When the finger
+     hovers, a dark fill floods out from the disc across the whole button
+     (clip-path circle, ease-out) and the label cross-fades with a slight blur
+     to "Are you sure?". When the finger leaves, the fill shrinks back into the
+     disc, faster than it spread. The magnetic pull and the wiggle are WAAPI
+     transforms in the shop script. */
   .btn-pay {
     position: relative; overflow: hidden;
     margin-top: 5cqw; height: 11cqw; border-radius: 99px; background: var(--blue-500); color: #fff;
-    display: grid; place-items: center; font-weight: 600; font-size: 3.8cqw;
+    display: grid; place-items: center; padding-left: 9cqw;
+    font-weight: 600; font-size: 3.8cqw;
   }
-  /* Commit bar for the hesitation: a lighter band that sweeps across while the
-     finger holds Pay, and snaps back when it lets go (driven by WAAPI). */
-  .pay-fill { position: absolute; inset: 0; background: rgba(255,255,255,0.28); clip-path: inset(0 100% 0 0); }
-  .pay-label { position: relative; }
+  .pay-fill {
+    position: absolute; inset: 0;
+    background: var(--ink);
+    clip-path: circle(0 at 5.5cqw 50%);
+    transition: clip-path 320ms var(--ease-out);
+  }
+  .pay-disc {
+    position: absolute; left: 1.2cqw; top: 1.2cqw;
+    width: 8.6cqw; height: 8.6cqw; border-radius: 50%;
+    background: #fff; color: var(--ink);
+    display: grid; place-items: center;
+  }
+  .pay-disc svg { width: 4.2cqw; height: 4.2cqw; }
+  .btn-pay .pay, .btn-pay .ask { grid-area: 1 / 1; position: relative; transition: opacity 220ms ease, filter 220ms ease, transform 260ms var(--ease-out); }
+  .btn-pay .ask { opacity: 0; filter: blur(2px); transform: translateY(40%); }
+  .screen.is-unsure .pay-fill { clip-path: circle(140% at 5.5cqw 50%); transition: clip-path 560ms var(--ease-out); }
+  .screen.is-unsure .btn-pay .pay { opacity: 0; filter: blur(2px); transform: translateY(-40%); }
+  .screen.is-unsure .btn-pay .ask { opacity: 1; filter: none; transform: none; transition-delay: 90ms; }
+  /* The finger grows a little while it is over the button. */
+  .touch.hovering { scale: 1.3; transition: opacity 200ms ease-out, translate 480ms var(--ease-in-out), scale 260ms var(--ease-out); }
 
   /* --- the finger: a soft touch point that glides to each tap --- */
   .touch {
@@ -527,7 +645,7 @@
     </div>
   </section>
 
-  <section class="shop" aria-label="After hours of scrolling, you finally found what you want. You checked all the product details. Right before the checkout, you hesitate.">
+  <section class="shop" aria-label="After hours of scrolling, you finally found what you want. You checked all the product details. Right before the checkout, you hesitate. That's the uncertainty about the product. What if there is an opening before every checkout to check the truth about the product?">
     <div class="shop-stage">
       <div class="shop-copy">
         <p class="cap" data-state="wait"><span class="muted">After hours of scrolling.</span><span>You finally found what you want.</span></p>
@@ -652,7 +770,7 @@
                 <div><span>Delivery</span><span>Rs. 350</span></div>
                 <div class="total"><span>Total</span><span>Rs. 4,940</span></div>
               </div>
-              <div class="btn-pay"><span class="pay-fill"></span><span class="pay-label">Pay Rs. 4,940</span></div>
+              <div class="btn-pay"><span class="pay-fill"></span><span class="pay-disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pay">Pay Rs. 4,940</span><span class="ask">Are you sure?</span></div>
             </div>
           </div>
 
@@ -660,6 +778,8 @@
         </div>
         <img class="frame" src="/truth-connector-pitch/img/phone-frame.webp" width="700" height="1431" alt="" decoding="async">
       </div>
+      <p class="uncertain" aria-hidden="true"><span><span class="muted">That’s the uncertainty</span><span>about the product</span></span></p>
+      <p class="opening" aria-hidden="true"><span><span class="muted">What if there is an opening before every checkout</span><span>to check the truth about the product?</span></span></p>
     </div>
   </section>
 </main>
@@ -707,8 +827,8 @@
     addEventListener('resize', update);
     update();
   }
-  flipper(document.querySelector('.slide'), [0.25, 0.62]);
-  flipper(document.querySelector('.trust'), [0.4, 0.8], 0.35);
+  flipper(document.querySelector('.slide'), [0.28, 0.58]);
+  flipper(document.querySelector('.trust'), [0.4, 0.88], 0.35);
   // Shop: the phone slides up as the section arrives, then the pinned scroll
   // drives the shopping trip inside it.
   (function () {
@@ -726,11 +846,11 @@
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Beats, as fractions (0..1) of the pinned stretch.
-    var B = { listFrom: 0.05, listTo: 0.30, found: 0.32, tap: 0.36, pdp: 0.39,
-              downFrom: 0.42, downTo: 0.58, upFrom: 0.61, upTo: 0.68,
-              cta: 0.70, ctaPress: 0.73, added: 0.745,
-              cart: 0.79, cartPress: 0.82, checkout: 0.835,
-              pay: 0.88, hesitate: 0.905 };
+    var B = { listFrom: 0.036, listTo: 0.213, found: 0.227, tap: 0.256, pdp: 0.277,
+              downFrom: 0.298, downTo: 0.413, upFrom: 0.433, upTo: 0.484,
+              cta: 0.497, ctaPress: 0.519, added: 0.530,
+              cart: 0.562, cartPress: 0.582, checkout: 0.594,
+              pay: 0.626, hesitate: 0.643, uncertain: 0.745, opening: 0.88 };
 
     var cur = { list: 0, pdp: 0 }, goal = { list: 0, pdp: 0 };
     var running = false;
@@ -775,69 +895,71 @@
 
     function flag(name, on) { screen.classList.toggle(name, on); }
 
-    // The hesitation, played once when the finger reaches Pay (WAAPI, so it
-    // runs on its own clock whatever the scroll speed; scrolling back cancels
-    // it). Hold-to-confirm in reverse: the finger presses and holds, a commit
-    // bar sweeps slowly across the button (deliberate, linear)… and it lets go
-    // at ~60%, the bar snapping back fast (ease-out). It wavers, tries again,
-    // gives up sooner (~35%), then lifts away and fades. Nothing is bought.
-    var hes = [];
-    var payFill = section.querySelector('.pay-fill');
+    // The hesitation, played once when the finger reaches Pay (its own clock,
+    // whatever the scroll speed; scrolling back cancels it). The finger hovers
+    // but never presses. On arrival it grows a little and the button floods
+    // dark and asks "Are you sure?" (CSS, via .is-unsure / .hovering). The
+    // finger drifts along the button and the button follows it slightly
+    // (magnetic pull, ~35%), gives a small fading wiggle (a "no" shake), then
+    // the finger leaves: the fill shrinks back, the button is blue "Pay"
+    // again, and the finger fades. Transforms run through WAAPI.
+    var hes = [], timers = [];
+    var HOVER = 4400, START = 700;                                   // ms
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function hesitate(on) {
       if (on && !hes.length) {
-        var u = screen.clientWidth / 100;                            // 1cqw in px
-        var T = { duration: 4400, delay: 300, fill: 'forwards' };
+        // The button reacts only once the finger has settled on it.
+        later(function () { screen.classList.add('is-unsure'); touch.classList.add('hovering'); }, 500);
+        // …and lets go when the finger lifts away.
+        later(function () { screen.classList.remove('is-unsure'); touch.classList.remove('hovering'); }, START + HOVER * 0.8);
         if (reduce) {
-          hes = [touch.animate([{ opacity: 1 }, { opacity: 0.5 }], { duration: 400, delay: 1200, fill: 'forwards' })];
-          return;
+          hes = [touch.animate([{ opacity: 1 }, { opacity: 0.5 }], { duration: 400, delay: START + HOVER * 0.8, fill: 'forwards' })];
+        } else {
+          var u = screen.clientWidth / 100;                          // 1cqw in px
+          var t = function (x, y) { return 'translate(' + (x * u) + 'px, ' + (y * u) + 'px)'; };
+          var b = function (x, y, r) { return 'translate(' + (x * u) + 'px, ' + (y * u) + 'px) rotate(' + (r || 0) + 'deg)'; };
+          var drift = 'cubic-bezier(0.45, 0, 0.55, 1)';              // gentle ease-in-out for hover drift
+          var T = { duration: HOVER, delay: START, fill: 'forwards' };
+          hes = [
+            touch.animate([
+              { transform: t(0, 0), opacity: 1, offset: 0, easing: drift },
+              { transform: t(-3, -0.5), offset: 0.14, easing: drift },
+              { transform: t(3, 0.4), offset: 0.30, easing: drift },
+              { transform: t(0, 0), offset: 0.40 },
+              { transform: t(0, 0), offset: 0.58, easing: drift },   // holds still while the button shakes
+              { transform: t(1.5, -0.3), offset: 0.68, easing: drift },
+              { transform: t(0, 0), offset: 0.76, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+              { transform: t(0, -12), opacity: 1, offset: 0.9 },
+              { transform: t(0, -12), opacity: 0.5, offset: 1 }
+            ], T),
+            payBtn.animate([
+              { transform: b(0, 0), offset: 0, easing: drift },
+              { transform: b(-1.05, -0.17), offset: 0.14, easing: drift },   // follows the finger…
+              { transform: b(1.05, 0.14), offset: 0.30, easing: drift },
+              { transform: b(0, 0), offset: 0.42, easing: 'ease-in-out' },
+              { transform: b(-1.1, 0, -1.6), offset: 0.45, easing: 'ease-in-out' },   // …small wiggle, fading out
+              { transform: b(1.0, 0, 1.4), offset: 0.48, easing: 'ease-in-out' },
+              { transform: b(-0.6, 0, -0.9), offset: 0.51, easing: 'ease-in-out' },
+              { transform: b(0.3, 0, 0.4), offset: 0.54, easing: 'ease-in-out' },
+              { transform: b(0, 0), offset: 0.58, easing: drift },
+              { transform: b(0.5, -0.1), offset: 0.68, easing: drift },
+              { transform: b(0, 0), offset: 0.76 },
+              { transform: b(0, 0), offset: 1 }
+            ], T)
+          ];
         }
-        var t = function (x, y, sc) { return 'translate(' + (x * u) + 'px, ' + (y * u) + 'px) scale(' + sc + ')'; };
-        var outE = 'cubic-bezier(0.23, 1, 0.32, 1)', inOut = 'cubic-bezier(0.77, 0, 0.175, 1)';
-        hes = [
-          touch.animate([
-            { transform: t(0, 0, 1), opacity: 1, offset: 0 },
-            { transform: t(-0.4, -0.3, 1), offset: 0.06, easing: 'ease-in-out' },
-            { transform: t(0, 0, 1), offset: 0.11, easing: outE },
-            { transform: t(0, 0, 0.86), offset: 0.14 },              // press and hold…
-            { transform: t(0, 0, 0.86), offset: 0.42, easing: outE },
-            { transform: t(0, 0, 1), offset: 0.46, easing: inOut },   // …let go
-            { transform: t(-1.2, -2.5, 1), offset: 0.52, easing: 'ease-in-out' },
-            { transform: t(0.6, -2, 1), offset: 0.58, easing: inOut },
-            { transform: t(0, 0, 1), offset: 0.63, easing: outE },
-            { transform: t(0, 0, 0.86), offset: 0.66 },              // try again…
-            { transform: t(0, 0, 0.86), offset: 0.78, easing: outE },
-            { transform: t(0, 0, 1), offset: 0.81, easing: 'ease-out' },   // …give up sooner
-            { transform: t(0, -10, 1), opacity: 1, offset: 0.92 },
-            { transform: t(0, -10, 1), opacity: 0.5, offset: 1 }
-          ], T),
-          payFill.animate([
-            { clipPath: 'inset(0 100% 0 0)', offset: 0 },
-            { clipPath: 'inset(0 100% 0 0)', offset: 0.14, easing: 'linear' },
-            { clipPath: 'inset(0 38% 0 0)', offset: 0.42, easing: outE },
-            { clipPath: 'inset(0 100% 0 0)', offset: 0.46 },
-            { clipPath: 'inset(0 100% 0 0)', offset: 0.66, easing: 'linear' },
-            { clipPath: 'inset(0 64% 0 0)', offset: 0.78, easing: outE },
-            { clipPath: 'inset(0 100% 0 0)', offset: 0.81 },
-            { clipPath: 'inset(0 100% 0 0)', offset: 1 }
-          ], T),
-          payBtn.animate([
-            { transform: 'none', offset: 0 },
-            { transform: 'none', offset: 0.11, easing: outE },
-            { transform: 'scale(0.97)', offset: 0.14 },
-            { transform: 'scale(0.97)', offset: 0.42, easing: outE },
-            { transform: 'none', offset: 0.46 },
-            { transform: 'none', offset: 0.63, easing: outE },
-            { transform: 'scale(0.97)', offset: 0.66 },
-            { transform: 'scale(0.97)', offset: 0.78, easing: outE },
-            { transform: 'none', offset: 0.81 },
-            { transform: 'none', offset: 1 }
-          ], T)
-        ];
+        hes[0].onfinish = kick;
       } else if (!on && hes.length) {
         hes.forEach(function (a) { a.cancel(); });
         hes = [];
+        timers.forEach(clearTimeout); timers = [];
+        screen.classList.remove('is-unsure');
+        touch.classList.remove('hovering');
       }
     }
+    var overlay = section.querySelector('.uncertain');
+    var openingEl = section.querySelector('.opening');
+    var uncertainSince = 0;
 
     var caps = section.querySelectorAll('.cap'), capStep = null;
     function setCaption(n) {
@@ -853,15 +975,29 @@
     function update() {
       var r = section.getBoundingClientRect();
       var h = innerHeight;
-      // Slide up once the section is most of the way up the screen; drop back
-      // below only after it has left again downwards (so it does not flicker).
-      if (r.top < h * 0.25) phone.classList.add('up');
-      else if (r.top > h * 0.9) phone.classList.remove('up');
+      // Slide up as soon as the section is coming onto the screen, right after
+      // "Imagine this…" has faded, so there is no empty stretch between them;
+      // drop back only once it has left again downwards (no flicker).
+      if (r.top < h * 0.85) phone.classList.add('up');
+      else if (r.top > h) phone.classList.remove('up');
 
       var p = clamp(-r.top / (r.height - h));
       // Captions: found it → read the details → hesitate at checkout.
       // None until the phone is on its way up.
-      setCaption(!phone.classList.contains('up') ? -1 : p < B.pdp ? 0 : p < B.checkout ? 1 : 2);
+      // The uncertainty beat waits for the hesitation to finish playing.
+      var hesDone = reduce || (hes.length && hes[0].playState === 'finished');
+      var uncertain = p >= B.uncertain && hesDone;
+      section.classList.toggle('is-uncertain', uncertain);
+      overlay.setAttribute('aria-hidden', uncertain ? 'false' : 'true');
+      // The opening waits until the uncertainty line has been read (~1.5s).
+      if (uncertain && !uncertainSince) {
+        uncertainSince = Date.now();
+        setTimeout(kick, 1550);
+      } else if (!uncertain) uncertainSince = 0;
+      var opening = p >= B.opening && uncertain && Date.now() - uncertainSince >= 1500;
+      section.classList.toggle('is-opening', opening);
+      openingEl.setAttribute('aria-hidden', opening ? 'false' : 'true');
+      setCaption(!phone.classList.contains('up') ? -1 : p < B.pdp ? 0 : p < B.checkout ? 1 : uncertain ? 3 : 2);
       goal.list = span(p, B.listFrom, B.listTo) * listMax();
       goal.pdp = (span(p, B.downFrom, B.downTo) - span(p, B.upFrom, B.upTo)) * pdpMax();
 
