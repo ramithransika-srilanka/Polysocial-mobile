@@ -205,8 +205,8 @@
     width: 100%;
     max-width: 480px;
     margin: 0 auto;
-    height: 220vh;
-    height: 220svh;
+    height: 260vh;
+    height: 260svh;
     background: var(--bg);
   }
   .trust-stage {
@@ -224,6 +224,10 @@
   .trust .statement .line.muted { color: var(--ink-muted); }
   .trust .statement .line:nth-child(3) { transition-delay: 100ms; }
   .trust .statement[data-state="in"] .line:nth-child(3) { transition-delay: 210ms; }
+  /* "Imagine this…" does not flip or slide away: it fades out in place (with a
+     touch of blur) before the stage unpins, so the empty background hands over
+     to the shop section without anything moving. */
+  .trust .statement:last-child[data-state="out"] .line { transform: none; filter: blur(3px); transition: opacity 450ms ease, filter 450ms ease; }
 
 
   /* ---------- Shop: a phone, and a shopping trip inside it ----------
@@ -700,7 +704,7 @@
     update();
   }
   flipper(document.querySelector('.slide'), [0.25, 0.62]);
-  flipper(document.querySelector('.trust'), [0.5], 0.35);
+  flipper(document.querySelector('.trust'), [0.4, 0.8], 0.35);
   // Shop: the phone slides up as the section arrives, then the pinned scroll
   // drives the shopping trip inside it.
   (function () {
