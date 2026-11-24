@@ -827,8 +827,8 @@
     addEventListener('resize', update);
     update();
   }
-  flipper(document.querySelector('.slide'), [0.25, 0.62]);
-  flipper(document.querySelector('.trust'), [0.4, 0.8], 0.35);
+  flipper(document.querySelector('.slide'), [0.28, 0.58]);
+  flipper(document.querySelector('.trust'), [0.4, 0.88], 0.35);
   // Shop: the phone slides up as the section arrives, then the pinned scroll
   // drives the shopping trip inside it.
   (function () {
@@ -975,10 +975,11 @@
     function update() {
       var r = section.getBoundingClientRect();
       var h = innerHeight;
-      // Slide up once the section is most of the way up the screen; drop back
-      // below only after it has left again downwards (so it does not flicker).
-      if (r.top < h * 0.25) phone.classList.add('up');
-      else if (r.top > h * 0.9) phone.classList.remove('up');
+      // Slide up as soon as the section is coming onto the screen, right after
+      // "Imagine this…" has faded, so there is no empty stretch between them;
+      // drop back only once it has left again downwards (no flicker).
+      if (r.top < h * 0.85) phone.classList.add('up');
+      else if (r.top > h) phone.classList.remove('up');
 
       var p = clamp(-r.top / (r.height - h));
       // Captions: found it → read the details → hesitate at checkout.
