@@ -64,13 +64,6 @@
     overflow: hidden;
   }
 
-  .brand {
-    font-weight: 600;
-    font-size: 15px;
-    letter-spacing: -0.01em;
-    text-align: center;
-  }
-
   .hero-body {
     flex: 1;
     display: flex;
@@ -78,27 +71,6 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: var(--space-xl);
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 30px;
-    padding: 0 14px;
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    box-shadow: var(--shadow-button);
-    font-weight: 500;
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
-  .eyebrow .dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--orange-500);
-    box-shadow: 0 0 0 4px rgba(255,107,74,0.16);
   }
 
   /* Headline: home-page hero treatment (Inter 600, tight tracking, ink + grey). */
@@ -122,46 +94,15 @@
     to   { filter: blur(0);    opacity: 1;   transform: none; }
   }
 
-  /* Underline that draws in once the word is sharp. */
-  h1 .reveal::after {
-    content: "";
-    display: block;
-    height: 0.07em;
-    margin-top: 0.04em;
-    border-radius: var(--radius-pill);
-    background: linear-gradient(90deg, var(--orange-500), var(--blue-500));
-    transform-origin: left;
-    animation: draw .9s cubic-bezier(.2,.7,.2,1) 1.6s both;
-  }
-  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-  .scroll {
-    align-self: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-muted);
-    text-decoration: none;
-  }
-  .scroll svg { width: 18px; height: 18px; animation: nudge 2.2s ease-in-out infinite 2.4s; }
-  @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-  .scroll:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 4px; border-radius: 6px; }
-
   @media (prefers-reduced-motion: reduce) {
-    h1 .reveal, h1 .reveal::after, .scroll svg { animation: none; }
+    h1 .reveal { animation: none; }
   }
 </style>
 </head>
 <body>
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="brand">Polysocial</div>
-
     <div class="hero-body">
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Truth Connector</span>
       <h1 id="hero-title">
         <span>Truth</span>
         <span class="muted">needs to be</span>
@@ -169,12 +110,7 @@
       </h1>
     </div>
 
-    <a class="scroll" href="#next">
-      Scroll
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-    </a>
   </section>
-  <div id="next"></div>
 </main>
 </body>
 </html>
