@@ -98,17 +98,26 @@
   .hero { position: sticky; top: 0; z-index: 0; }
   .hero-body { transform-origin: 50% 50%; will-change: transform, opacity; }
 
-  /* ---------- Slide: rises from the bottom over the hero ---------- */
+  /* ---------- Slide: rises from the bottom over the hero ----------
+     The section is three screens tall; its stage (photo + text) is pinned for
+     that stretch, and the text under the phone flips through three statements. */
   .slide {
     position: relative;
     z-index: 1;
     width: 100%;
     max-width: 480px;
     margin: 0 auto;
+    height: 300vh;
+    height: 300svh;
+    background: #1a1712;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .slide-stage {
+    position: sticky;
+    top: 0;
     height: 100vh;
     height: 100svh;
     overflow: hidden;
-    background: #1a1712;
   }
   /* The photo is pre-cropped (sides only) around the phone, full height kept;
      cover then trims only more of the sides on taller screens. The screen is filled
@@ -123,7 +132,7 @@
 
   /* Text over the bottom of the photo, under the phone. A gradient darkens the
      hands behind it so the white text stays readable. */
-  .slide::after {
+  .slide-stage::after {
     content: "";
     position: absolute;
     inset: auto 0 0 0;
@@ -137,49 +146,21 @@
     left: 0; right: 0;
     bottom: max(48px, calc(env(safe-area-inset-bottom) + 32px));
     padding: 0 var(--space-xl);
-    text-align: center;
-    /* Same type as "More you reach / More you earn" on /creators (mobile):
-       Inter 600, 28px, line-height 1.08, -0.02em; one grey line, one strong line
-       (white here instead of #121212, as it sits on the photo). */
-    font-weight: 600;
-    font-size: 28px;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-  }
-  .slide-text > span { display: block; color: #FFFFFF; }
-  .slide-text .muted { color: #ADADAD; }
-
-  /* ---------- Flip statements ----------
-     Pinned for a stretch of scroll. Statement A flips in when the section
-     arrives, then flips over to statement B. Scroll position only picks the
-     state; the motion itself is CSS transitions, so scrolling back and forth
-     mid-flip retargets smoothly instead of restarting. */
-  .flip {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 480px;
-    margin: 0 auto;
-    height: 260vh;
-    height: 260svh;
-    background: var(--bg);
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .flip-stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
-    display: grid;
-    place-items: center;
-    padding: 0 var(--space-xl);
+    display: grid;                 /* every statement shares one cell */
     perspective: 700px;
-  }
-  .flip-stage .statement {
-    grid-area: 1 / 1;              /* both statements share one cell */
-    margin: 0;
     text-align: center;
-    /* Same type as the slide text ("More you reach" on /creators). */
+  }
+
+  /* ---------- Flipping statements ----------
+     Scroll position only picks which statement shows; the motion is CSS
+     transitions, so scrolling back and forth mid-flip retargets smoothly
+     instead of restarting. */
+  .statement {
+    grid-area: 1 / 1;
+    margin: 0;
+    /* Same type as "More you reach / More you earn" on /creators (mobile):
+       Inter 600, 28px, line-height 1.08, -0.02em; one strong line, one grey line
+       (white here instead of #121212, as it sits on the photo). */
     font-weight: 600;
     font-size: 28px;
     line-height: 1.08;
@@ -187,7 +168,7 @@
   }
   .statement .line {
     display: block;
-    color: var(--ink);
+    color: #FFFFFF;
     transform-origin: 50% 50% -0.6em;    /* rotate around a point behind the text: a card turning over */
     backface-visibility: hidden;
     /* Resting (hidden, waiting below): tipped back, faded, softly blurred. */
@@ -197,7 +178,7 @@
     /* Exits are quicker than entrances. */
     transition: transform 340ms var(--ease-out), opacity 220ms ease-out, filter 340ms ease-out;
   }
-  .statement .line.muted { color: var(--ink-muted); }
+  .statement .line.muted { color: #ADADAD; }
   .statement .line + .line { transition-delay: 50ms; }
 
   /* Flipped away: rotates up and over, the opposite way it came in. */
@@ -235,28 +216,27 @@
     </div>
   </section>
 
-  <section class="slide" aria-label="Millions of brands popping up every day">
-    <picture>
-      <source type="image/avif" srcset="/truth-connector-pitch/img/phone-in-hand.avif">
-      <source type="image/webp" srcset="/truth-connector-pitch/img/phone-in-hand.webp">
-      <img src="/truth-connector-pitch/img/phone-in-hand.jpg" alt="" width="640" height="1080" decoding="async" loading="lazy">
-    </picture>
-    <h2 class="slide-text">
-      <span>Millions of brands</span>
-      <span class="muted">popping up every day</span>
-    </h2>
-  </section>
-
-  <section class="flip" aria-label="Every brand is trying to be creative. Very few trying to be trustworthy.">
-    <div class="flip-stage">
-      <p class="statement" data-state="wait">
-        <span class="line muted">Every brand is trying</span>
-        <span class="line">to be creative</span>
-      </p>
-      <p class="statement" data-state="wait" aria-hidden="true">
-        <span class="line muted">Very few trying</span>
-        <span class="line">to be trustworthy</span>
-      </p>
+  <section class="slide" aria-label="Millions of brands popping up every day. Every brand is trying to be creative. Very few trying to be trustworthy.">
+    <div class="slide-stage">
+      <picture>
+        <source type="image/avif" srcset="/truth-connector-pitch/img/phone-in-hand.avif">
+        <source type="image/webp" srcset="/truth-connector-pitch/img/phone-in-hand.webp">
+        <img src="/truth-connector-pitch/img/phone-in-hand.jpg" alt="" width="640" height="1080" decoding="async" loading="lazy">
+      </picture>
+      <div class="slide-text">
+        <h2 class="statement" data-state="in">
+          <span class="line">Millions of brands</span>
+          <span class="line muted">popping up every day</span>
+        </h2>
+        <p class="statement" data-state="wait" aria-hidden="true">
+          <span class="line">Every brand is trying</span>
+          <span class="line muted">to be creative</span>
+        </p>
+        <p class="statement" data-state="wait" aria-hidden="true">
+          <span class="line">Very few trying</span>
+          <span class="line muted">to be trustworthy</span>
+        </p>
+      </div>
     </div>
   </section>
 </main>
@@ -275,28 +255,25 @@
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();
   })();
-  // Flip statements: scroll position picks which statement is showing.
+  // Flipping statements under the phone: scroll position picks which one shows.
+  // Earlier statements flip up and away, later ones wait tipped back below.
   (function () {
-    var section = document.querySelector('.flip');
-    var a = section.querySelectorAll('.statement')[0];
-    var b = section.querySelectorAll('.statement')[1];
-    var step = -1, ticking = false;
+    var section = document.querySelector('.slide');
+    var items = section.querySelectorAll('.statement');
+    var step = 0, ticking = false;
     function set(next) {
       if (next === step) return;
       step = next;
-      // 0: waiting below; 1: A showing; 2: A flipped away, B showing.
-      a.dataset.state = next === 0 ? 'wait' : next === 1 ? 'in' : 'out';
-      b.dataset.state = next === 2 ? 'in' : 'wait';
-      a.setAttribute('aria-hidden', next === 2 ? 'true' : 'false');
-      b.setAttribute('aria-hidden', next === 2 ? 'false' : 'true');
+      items.forEach(function (el, i) {
+        el.dataset.state = i < next ? 'out' : i === next ? 'in' : 'wait';
+        el.setAttribute('aria-hidden', i === next ? 'false' : 'true');
+      });
     }
     function update() {
       ticking = false;
       var r = section.getBoundingClientRect();
-      var h = innerHeight;
-      if (r.top > h * 0.35) return set(0);                 // not far enough in yet
-      var p = -r.top / (r.height - h);                     // 0..1 through the pinned stretch
-      set(p < 0.45 ? 1 : 2);
+      var p = -r.top / (r.height - innerHeight);       // 0..1 while the stage is pinned
+      set(p < 0.25 ? 0 : p < 0.62 ? 1 : 2);
     }
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     addEventListener('resize', update);
