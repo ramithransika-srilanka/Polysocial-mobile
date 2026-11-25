@@ -1364,6 +1364,201 @@
         </script>
       </section>
 
+      <!-- Analytics: the main numbers from the brand web app's campaign Analytics view
+           (headline tiles + views per day), on white. The platform switch redraws both. -->
+      <section id="anSection" data-screen-label="Analytics" style="position: relative; padding: var(--sp-panel) 24px; background: #FFFFFF; overflow: hidden;">
+        <style>
+          #anSection { --an-out: cubic-bezier(0.23,1,0.32,1); --an-blue: #1548EB; --an-ink: #121212; --an-mute: #717171; --an-line: #E6E6E6; --an-good: #0A7D3E; }
+          #anSection .anGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 345px; margin: 0 auto; }
+          #anSection h2 { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.08; letter-spacing: -0.8px; color: var(--an-ink); text-align: center; text-wrap: balance; }
+          #anSection .anLede { margin: 14px auto 0; max-width: 300px; font-size: 15px; line-height: 1.5; font-weight: 500; color: #6C6C70; text-align: center; text-wrap: balance; }
+
+          /* Platform switch: one pill sliding under the chosen platform */
+          .anPlats { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; margin-top: 24px; border-radius: 100px; background: #F2F2F2; }
+          .anPlats button { position: relative; z-index: 1; height: 34px; padding: 0 6px; border: 0; border-radius: 100px; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--an-mute); cursor: pointer; transition: color 0.25s var(--an-out), transform 0.16s ease-out; -webkit-tap-highlight-color: transparent; }
+          .anPlats button[aria-pressed="true"] { color: #FFFFFF; }
+          .anPlats button:active { transform: scale(0.96); }
+          .anPlats button:focus-visible { outline: 2px solid var(--an-blue); outline-offset: 2px; }
+          .anThumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 100px; background: var(--an-blue); box-shadow: 0 4px 12px rgba(21,72,235,0.22); transition: transform 0.45s var(--an-out); }
+
+          /* Dashboard card, as in the app: white, hairline border, soft tinted shadow */
+          .anCard { padding: 18px; border: 1px solid var(--an-line); border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(18,18,18,0.04), 0 18px 40px -18px rgba(18,31,96,0.16); }
+          .anCardHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+          .anCardHead b { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--an-ink); }
+          .anCardHead span { font-size: 12px; font-weight: 500; color: var(--an-mute); }
+          .anLive { display: inline-flex; align-items: center; gap: 6px; }
+          .anLive i { position: relative; width: 6px; height: 6px; border-radius: 100px; background: var(--an-good); }
+          .anLive i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--an-good); animation: anPing 2s var(--an-out) infinite; }
+          @keyframes anPing { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+
+          .anTiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+          .anTile { display: flex; flex-direction: column; gap: 2px; padding: 14px; border: 1px solid var(--an-line); border-radius: 12px; text-align: left; }
+          .anTile .n { font-size: 22px; font-weight: 600; line-height: 28px; letter-spacing: -0.02em; color: var(--an-ink); font-variant-numeric: tabular-nums; }
+          .anTile .l { font-size: 13px; font-weight: 600; line-height: 18px; color: var(--an-ink); }
+          .anTile .d { margin-top: 2px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--an-mute); font-variant-numeric: tabular-nums; }
+          .anTile .up { color: var(--an-good); }
+
+          /* Views per day: line + soft fill; hover or tap a day for its value */
+          .anChart { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; margin-top: 18px; }
+          .anY { display: flex; flex-direction: column; justify-content: space-between; height: 160px; margin: -8px 0; font-size: 11px; line-height: 16px; color: var(--an-mute); text-align: right; font-variant-numeric: tabular-nums; }
+          .anPlot { position: relative; height: 160px; display: flex; border-bottom: 1px solid #B3B3B3; background: linear-gradient(#ECECEC 1px, transparent 1px) 0 0 / 100% 50%; }
+          .anLine { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; clip-path: inset(0 100% 0 0); }
+          #anSection.in .anLine { clip-path: inset(0 0 0 0); transition: clip-path 1.1s var(--an-out) 0.15s; }
+          .anLine path { vector-effect: non-scaling-stroke; transition: d 0.6s var(--an-out); }
+          .anLine .ln { fill: none; stroke: var(--an-blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+          .anLine .ar { fill: url(#anFill); }
+          .anCol { position: relative; z-index: 1; flex: 1; height: 100%; outline: 0; cursor: default; }
+          .anCol::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #B3B3B3; opacity: 0; transition: opacity 0.15s ease; }
+          .anCol i { position: absolute; left: 50%; bottom: var(--h); width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px; border-radius: 100px; background: var(--an-blue); box-shadow: 0 0 0 2px #FFFFFF; opacity: 0; transform: scale(0.6); transition: opacity 0.15s ease, transform 0.2s var(--an-out), bottom 0.6s var(--an-out); }
+          .anCol.r i { opacity: 1; transform: none; }
+          .anCol.r i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--an-blue); animation: anPing 2.4s var(--an-out) infinite; }
+          .anCol:hover::before, .anCol:focus-visible::before, .anCol.tap::before { opacity: 1; }
+          .anCol:hover i, .anCol:focus-visible i, .anCol.tap i { opacity: 1; transform: none; }
+          .anTip { position: absolute; bottom: calc(var(--h) + 12px); left: 50%; z-index: 2; transform: translate(-50%, 4px); padding: 6px 10px; border-radius: 8px; background: var(--an-ink); color: #FFFFFF; font-size: 12px; line-height: 16px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.2s var(--an-out); }
+          .anTip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+          .anCol.tl .anTip { left: 0; transform: translate(0, 4px); }
+          .anCol.tr .anTip { left: auto; right: 0; transform: translate(0, 4px); }
+          .anCol:hover .anTip, .anCol:focus-visible .anTip, .anCol.tap .anTip { opacity: 1; transform: translate(-50%, 0); }
+          .anCol.tl:hover .anTip, .anCol.tl:focus-visible .anTip, .anCol.tl.tap .anTip, .anCol.tr:hover .anTip, .anCol.tr:focus-visible .anTip, .anCol.tr.tap .anTip { transform: none; }
+          .anX { grid-column: 2; display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; line-height: 16px; color: var(--an-mute); }
+
+          /* Desktop: copy on the left, the dashboard on the right */
+          @media (min-width: 768px) {
+            #anSection { min-height: 100vh; box-sizing: border-box; display: flex; align-items: center; padding: calc(var(--nav-h, 58px) + 24px) var(--edge) 48px !important; }
+            #anSection .anGrid { width: 100%; max-width: 1024px; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: 48px; align-items: center; }
+            #anSection h2 { font-size: 42px; text-align: left; }
+            #anSection .anLede { margin-left: 0; max-width: 380px; font-size: 17px; text-align: left; }
+            .anPlats { max-width: 380px; }
+            .anCard { padding: 24px; border-radius: 24px; }
+            .anTiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+            .anTile { padding: 14px 12px; }
+            .anTile .n { font-size: 22px; }
+            .anY, .anPlot { height: 200px; }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .anLine, #anSection.in .anLine { clip-path: none; transition: none; }
+            .anLive i::after, .anCol.r i::after { animation: none; }
+            .anThumb, .anLine path, .anCol i { transition: none; }
+          }
+        </style>
+
+        <div class="anGrid">
+          <div class="ov-reveal">
+            <h2><span style="color: #ADADAD;">Know what every rupee</span> brings back</h2>
+            <p class="anLede">Views, reach and engagement from every live post, counted as they come in.</p>
+            <div class="anPlats" role="group" aria-label="Platform">
+              <span class="anThumb" aria-hidden="true"></span>
+              <button type="button" data-p="all" aria-pressed="true">All</button>
+              <button type="button" data-p="insta" aria-pressed="false">Instagram</button>
+              <button type="button" data-p="tiktok" aria-pressed="false">TikTok</button>
+              <button type="button" data-p="youtube" aria-pressed="false">YouTube</button>
+            </div>
+          </div>
+
+          <div class="anCard ov-reveal">
+            <div class="anCardHead"><b>Analytics</b><span class="anLive"><i aria-hidden="true"></i>Since the campaign started</span></div>
+            <div class="anTiles" aria-live="polite">
+              <div class="anTile"><span class="n" data-k="views">0</span><span class="l">Views</span><span class="d" data-d="views"></span></div>
+              <div class="anTile"><span class="n" data-k="reach">0</span><span class="l">Total reach</span><span class="d" data-d="reach"></span></div>
+              <div class="anTile"><span class="n" data-k="eng">0</span><span class="l">Engagement rate</span><span class="d" data-d="eng"></span></div>
+              <div class="anTile"><span class="n" data-k="posts">0</span><span class="l">Live posts</span><span class="d" data-d="posts"></span></div>
+            </div>
+
+            <div class="anCardHead" style="margin-top: 22px;"><b>Views per day</b><span>Last 14 days</span></div>
+            <div class="anChart">
+              <div class="anY" aria-hidden="true"><span data-y="2"></span><span data-y="1"></span><span>0</span></div>
+              <div class="anPlot" role="list" aria-label="Views per day">
+                <svg class="anLine" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="anFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1548EB" stop-opacity=".16"/><stop offset="1" stop-color="#1548EB" stop-opacity="0"/></linearGradient></defs>
+                  <path class="ar"/><path class="ln"/>
+                </svg>
+              </div>
+              <div class="anX" aria-hidden="true"><span data-x="0"></span><span data-x="7"></span><span>Today</span></div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+        /* Sample numbers for one campaign, per platform. Switching platform counts the
+           tiles to the new values and moves the line; nothing here is live data. */
+        (function(){
+          var sec=document.getElementById('anSection'); if(!sec) return;
+          var D={
+            all:    {views:1843270, reach:1126480, eng:6.4, posts:47, who:21, up:[32,18,0.8], days:[61240,74810,70330,88120,96450,91870,112640,108390,127510,139820,133260,158470,171930,186240]},
+            insta:  {views:912540,  reach:587310,  eng:7.1, posts:24, who:14, up:[27,15,1.1], days:[31820,36140,35290,42870,47310,44620,55180,52940,61730,66480,64120,75390,81260,87940]},
+            tiktok: {views:768310,  reach:452870,  eng:5.8, posts:18, who:11, up:[41,24,0.6], days:[22140,29360,26980,35110,38720,37240,46910,44830,53170,59640,56380,68210,75120,82460]},
+            youtube:{views:162420,  reach:86300,   eng:4.2, posts:5,  who:3,  up:[12,9,0.3],  days:[7280,9310,8060,10140,10420,10010,10550,10620,12610,13700,12760,14870,15550,15840]}
+          };
+          var cur=null, shown={views:0,reach:0,eng:0,posts:0}, raf=0;
+          var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var plot=sec.querySelector('.anPlot'), ln=sec.querySelector('.anLine .ln'), ar=sec.querySelector('.anLine .ar');
+          var thumb=sec.querySelector('.anThumb'), btns=[].slice.call(sec.querySelectorAll('.anPlats button'));
+          function fmtN(v){ return v>=1e6 ? (v/1e6).toFixed(2).replace(/\.?0+$/,'')+'M' : v>=1e3 ? (v/1e3).toFixed(1).replace(/\.0$/,'')+'K' : String(Math.round(v)); }
+          function fmt(k,v){ return k==='eng' ? v.toFixed(1)+'%' : k==='posts' ? String(Math.round(v)) : fmtN(v); }
+          function day(i){ var t=new Date(); t.setDate(t.getDate()-(13-i)); return t.toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+
+          /* 14 hit columns, built once; values change in place */
+          var cols=[];
+          for(var i=0;i<14;i++){
+            var c=document.createElement('div');
+            c.className='anCol'+(i===13?' r':'')+(i<3?' tl':i>10?' tr':'');
+            c.setAttribute('role','listitem'); c.tabIndex=0;
+            c.innerHTML='<i></i><span class="anTip"></span>';
+            plot.appendChild(c); cols.push(c);
+          }
+          sec.querySelector('[data-x="0"]').textContent=day(0);
+          sec.querySelector('[data-x="7"]').textContent=day(7);
+          /* Tap a day on touch screens to read it; tap elsewhere to clear */
+          plot.addEventListener('click',function(e){
+            var col=e.target.closest('.anCol'); cols.forEach(function(c){ c.classList.toggle('tap',c===col&&!c.classList.contains('tap')); });
+          });
+
+          function chart(d){
+            var max=Math.max.apply(null,d.days), top=max<1e4?Math.ceil(max/1e3)*1e3:Math.ceil(max/2e4)*2e4;
+            sec.querySelector('[data-y="2"]').textContent=fmtN(top);
+            sec.querySelector('[data-y="1"]').textContent=fmtN(top/2);
+            var pt=d.days.map(function(v,i){ return [((i+.5)/14*100).toFixed(2),(100-v/top*100).toFixed(2)]; });
+            var line='M'+pt.map(function(p){ return p.join(' '); }).join(' L');
+            ln.setAttribute('d',line); ar.setAttribute('d',line+' L'+pt[13][0]+' 100 L'+pt[0][0]+' 100Z');
+            d.days.forEach(function(v,i){
+              var col=cols[i]; col.style.setProperty('--h',(v/top*100).toFixed(1)+'%');
+              col.setAttribute('aria-label',day(i)+': '+v.toLocaleString('en-US')+' views');
+              col.querySelector('.anTip').innerHTML=day(i)+' &middot; <b>'+v.toLocaleString('en-US')+' views</b>';
+            });
+          }
+          function tiles(d){
+            sec.querySelector('[data-d="views"]').innerHTML='<span class="up">&#9650; '+d.up[0]+'%</span> this week';
+            sec.querySelector('[data-d="reach"]').innerHTML='<span class="up">&#9650; '+d.up[1]+'%</span> this week';
+            sec.querySelector('[data-d="eng"]').innerHTML='<span class="up">&#9650; '+d.up[2]+' pts</span> this week';
+            sec.querySelector('[data-d="posts"]').textContent=d.who+' creator'+(d.who===1?'':'s');
+            var from={views:shown.views,reach:shown.reach,eng:shown.eng,posts:shown.posts}, to={views:d.views,reach:d.reach,eng:d.eng,posts:d.posts};
+            var els={}; ['views','reach','eng','posts'].forEach(function(k){ els[k]=sec.querySelector('[data-k="'+k+'"]'); });
+            cancelAnimationFrame(raf);
+            var t0=performance.now(), dur=reduce?0:900;
+            (function step(now){
+              var p=dur?Math.min(1,(now-t0)/dur):1, e=1-Math.pow(1-p,4);
+              for(var k in to){ shown[k]=from[k]+(to[k]-from[k])*e; els[k].textContent=fmt(k,shown[k]); }
+              if(p<1) raf=requestAnimationFrame(step);
+            })(t0);
+          }
+          function pick(p){
+            if(p===cur) return; cur=p;
+            btns.forEach(function(b,i){ var on=b.getAttribute('data-p')===p; b.setAttribute('aria-pressed',on); if(on) thumb.style.transform='translateX('+(i*100)+'%)'; });
+            chart(D[p]); if(sec.classList.contains('in')) tiles(D[p]);
+          }
+          btns.forEach(function(b){ b.addEventListener('click',function(){ pick(b.getAttribute('data-p')); }); });
+          pick('all');
+
+          /* Count up the first time the section comes into view */
+          var io=new IntersectionObserver(function(es){
+            es.forEach(function(e){ if(e.isIntersecting){ sec.classList.add('in'); tiles(D[cur]); io.disconnect(); } });
+          },{ threshold: 0.25 });
+          io.observe(sec);
+        })();
+        </script>
+      </section>
+
       <!-- 2. Community (bubble cascade, on the page background) -->
       <section data-screen-label="Community" style="position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 12px 0 var(--sp-panel); background: #161616; overflow: hidden;">
         <!-- Dark card. It is a fixed aspect box (mobile portrait / desktop 16:9,
