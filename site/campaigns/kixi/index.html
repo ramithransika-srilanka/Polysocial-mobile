@@ -37,7 +37,8 @@
   /* Campaign page */
   .page { padding: 12px 12px 24px; }
   .hero { position: relative; height: 292px; border-radius: 16px; overflow: hidden; background: #6E4128; }
-  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .hero picture, .hero img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero img { object-fit: cover; object-position: 50% 62%; }
   .hero::after { content: ""; position: absolute; inset: 0 0 auto; height: 88px; background: linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,0)); pointer-events: none; }
   .hero .roundBtn { z-index: 1; }
   .roundBtn { position: absolute; top: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; color: #121212;
@@ -46,7 +47,7 @@
   .roundBtn.like { right: 56px; } .roundBtn.share { right: 12px; }
   .roundBtn.like[aria-pressed="true"] svg path { fill: #E5376B; stroke: #E5376B; }
   .logoWrap { display: flex; justify-content: center; margin-top: -38px; position: relative; }
-  .logoWrap img { width: 76px; height: 76px; border-radius: 50%; border: 4px solid var(--bg); background: var(--espresso); object-fit: cover; }
+  .logoWrap img { width: 76px; height: 76px; border-radius: 50%; border: 4px solid var(--bg); background: #fff; object-fit: cover; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
   .head { text-align: center; padding: 10px 8px 0; }
   .head h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
   .head .brandLine { margin: 6px 0 0; color: var(--faint); font-size: 14px; letter-spacing: .02em; }
@@ -86,7 +87,7 @@
   .creator { border: 1px solid var(--line); border-radius: 16px; padding: 24px; text-align: center; }
   .socials { display: flex; justify-content: center; gap: 32px; }
   .socials div { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
-  .socials span.ic { position: relative; width: 56px; height: 56px; border-radius: 50%; background: var(--espresso); }
+  .socials span.ic { position: relative; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line); }
   .socials span.ic img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
   .socials .badge { position: absolute; top: 0; right: 0; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #121212;
     display: grid; place-items: center; box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(18,18,18,.18); transform: translate(18%, -18%); }
@@ -168,7 +169,7 @@
   <!-- Campaign page -->
   <section class="view page" id="view-campaign">
     <div class="hero">
-      <img src="/campaigns/kixi/campaign/hero.svg" alt="A latte with heart latte art and a croissant on a wooden café table" width="720" height="584">
+      <picture><source type="image/webp" srcset="/campaigns/kixi/campaign/hero.webp"><img src="/campaigns/kixi/campaign/hero.jpg" alt="A club sandwich, a salad bowl and two shakes on a table at Kixi, with the counter behind" width="1080" height="1355"></picture>
       <button type="button" class="roundBtn like" id="like" aria-pressed="false" aria-label="Save campaign">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.7 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.3 0 5.3 3.1 4.2 6.2C19.5 15.4 12 20 12 20z"/></svg>
       </button>
@@ -176,7 +177,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>
       </button>
     </div>
-    <div class="logoWrap"><img src="/campaigns/kixi/campaign/kixi-logo.svg" alt="Kixi"></div>
+    <div class="logoWrap"><img src="/campaigns/kixi/campaign/kixi-logo.png" alt="Kixi"></div>
     <div class="head">
       <h1>Cozy corner campaign</h1>
       <p class="brandLine">Kixi Café</p>
@@ -201,7 +202,7 @@
       <span class="tag" data-icon="age">20–35 age</span>
       <span class="tag" data-icon="pin">Colombo</span>
       <span class="tag" data-icon="camera">Aesthetic</span>
-      <span class="tag" data-icon="video">Reels</span>
+      <span class="tag" data-icon="carousel">Carousel · 10+ photos</span>
     </div>
 
     <h2>About this campaign</h2>
@@ -211,8 +212,8 @@
     <h3>Campaign created by</h3>
     <div class="creator">
       <div class="socials">
-        <div><span class="ic"><img src="/campaigns/kixi/campaign/kixi-logo.svg" alt=""><span class="badge" data-icon="insta" title="Instagram"></span></span>6.8K</div>
-        <div><span class="ic"><img src="/campaigns/kixi/campaign/kixi-logo.svg" alt=""><span class="badge" data-icon="tiktok" title="TikTok"></span></span>1.2K</div>
+        <div><span class="ic"><img src="/campaigns/kixi/campaign/kixi-logo.png" alt=""><span class="badge" data-icon="insta" title="Instagram"></span></span>6.8K</div>
+        <div><span class="ic"><img src="/campaigns/kixi/campaign/kixi-logo.png" alt=""><span class="badge" data-icon="tiktok" title="TikTok"></span></span>1.2K</div>
       </div>
       <div class="stat"><strong>1</strong><span>Campaign</span></div>
     </div>
@@ -233,18 +234,20 @@
 
     <h3>Required actions</h3>
     <ul class="bullets">
-      <li>Visit Kixi and order your go-to drink and something from the bakery counter.</li>
-      <li>Capture the little details: the pour, the latte art, the light through the window, the shelves.</li>
-      <li>Show your favourite corner of the café and say why you keep coming back.</li>
-      <li>End with a slow sip and one line on how Kixi makes you feel.</li>
+      <li>Visit Kixi and order your go-to drink and something to eat.</li>
+      <li>Shoot at least 10 photos and post them together as one carousel.</li>
+      <li>Mix it up: your food and drinks up close, the counter and pendant lights, your favourite seat, and you enjoying it.</li>
+      <li>Open with your best shot and close with a photo that shows the Kixi name or logo.</li>
+      <li>Write a caption on why Kixi is your cozy corner, and tag Kixi.</li>
     </ul>
 
     <h3>Requirements &amp; resources</h3>
     <div class="grid">
-      <div class="cell"><span>Format</span><strong>Vertical 9:16</strong></div>
-      <div class="cell"><span>Duration</span><strong>20–40 seconds</strong></div>
-      <div class="cell"><span>Quality</span><strong>Min 1080p</strong></div>
-      <div class="cell"><span>Captions</span><strong>Required</strong></div>
+      <div class="cell"><span>Format</span><strong>Photo carousel</strong></div>
+      <div class="cell"><span>Photos</span><strong>Minimum 10</strong></div>
+      <div class="cell"><span>Aspect ratio</span><strong>Portrait 4:5</strong></div>
+      <div class="cell"><span>Quality</span><strong>Min 1080px wide</strong></div>
+      <div class="cell wide"><span>Caption</span><strong>Required, tag Kixi</strong></div>
       <div class="cell wide"><span>Language</span><strong>English, Sinhala</strong></div>
       <div class="cell wide"><span>Brand visibility</span><strong>Kixi cup, menu or signage must be clearly visible</strong></div>
       <div class="cell wide"><span>Reference files</span><strong>Kixi logo files, menu highlights</strong></div>
@@ -264,10 +267,10 @@
     <h3>Restrictions</h3>
     <ul class="bullets">
       <li>No AI generated content</li>
-      <li>Face must be visible in the content</li>
+      <li>Your face must appear in at least one photo</li>
       <li>No other café or coffee brands in the frame</li>
       <li>Caption must tag the brand handle</li>
-      <li>Use only licensed or original audio</li>
+      <li>No heavy filters: keep the colours true to the café</li>
     </ul>
   </section>
 
@@ -278,7 +281,7 @@
 
 <script>
 (function () {
-  var BRIEF = "Spend a slow hour at Kixi and show us what makes it yours: the seat by the window, the first sip of your flat white, the pastry you always end up ordering. Keep it warm, natural and unhurried, the way a visit to Kixi feels.\n\nOne Instagram Reel or TikTok, 20 to 40 seconds, posted from your own account. Tag Kixi in the caption. You earn the base price for approved content, plus performance pricing on the views it gets.";
+  var BRIEF = "Spend a slow hour at Kixi and show us what makes it yours: the seat by the window, your favourite drink, the plate you always end up ordering. Keep it warm, natural and unhurried, the way a visit to Kixi feels.\n\nOne Instagram or TikTok photo carousel of at least 10 photos, posted from your own account. Tag Kixi in the caption. You earn the base price for approved content, plus performance pricing on the views it gets.";
   var ICONS = {
     insta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2 1.6 3.5 3.5 3.8V10c-1.3 0-2.6-.4-3.5-1v6.5A5.5 5.5 0 1110.5 10v3.2A2.3 2.3 0 1013 15.5V3z"/></svg>',
@@ -286,7 +289,7 @@
     age: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
     camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
-    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M10.5 8.5l4 2.5-4 2.5zM9 20h6"/></svg>'
+    carousel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M3 7v10M21 7v10"/></svg>'
   };
   var $ = function (id) { return document.getElementById(id); };
 
