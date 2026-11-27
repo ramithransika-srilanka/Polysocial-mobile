@@ -757,7 +757,7 @@
           .coStep button.press { transform: scale(0.88); }
 
           /* Rolling numbers: old value leaves upward, new one rises in (blur bridges the swap). */
-          .coRoll { position: relative; display: inline-grid; overflow: hidden; height: 1.3em; line-height: 1.3em; font-variant-numeric: tabular-nums; text-align: center; }
+          .coRoll { position: relative; display: inline-grid; overflow: hidden; height: 1.3em; line-height: 1.3em; text-align: center; }
           .coRoll > span { grid-area: 1 / 1; transition: transform 0.32s var(--co-ease), opacity 0.32s var(--co-ease), filter 0.32s var(--co-ease); }
           .coRoll > span.out { transform: translateY(-70%); opacity: 0; filter: blur(2px); }
           .coRoll > span.pre { transform: translateY(70%); opacity: 0; filter: blur(2px); transition: none; }
@@ -1400,7 +1400,7 @@
           .anFace.on { transform: translateY(-50%) rotateX(0deg) translateZ(0); opacity: 1; filter: blur(0); }
           .anFace.past { transform: translateY(-50%) rotateX(80deg) translateZ(30px); opacity: 0; filter: blur(4px); }
           .anHead { margin: 0; font-weight: 600; font-size: 30px; line-height: 1.04; letter-spacing: -0.03em; color: #121212; text-wrap: balance; }
-          .anNum { display: block; font-weight: 600; font-size: 48px; line-height: 1; letter-spacing: -0.04em; color: #121212; font-variant-numeric: tabular-nums; }
+          .anNum { display: block; font-weight: 600; font-size: 48px; line-height: 1; letter-spacing: -0.04em; color: #121212; }
           .anNum.long { font-size: 34px; letter-spacing: -0.03em; }
           /* Live: a small blue dot that breathes, so the ticking numbers read as live */
           .anLive { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 999px; background: #1548EB; vertical-align: 0.15em; animation: anBreathe 2.4s ease-in-out infinite; }
@@ -1414,7 +1414,7 @@
           .anTable { position: absolute; left: 50%; top: calc(50% + var(--nav-h, 52px) / 2); width: min(361px, calc(100% - 32px)); transform: translate(-50%, -50%); pointer-events: none; }
           #anSection[data-step="6"] .anTable { pointer-events: auto; }
           .anTable h3 { margin: 0 0 32px; font-size: 30px; line-height: 1.04; font-weight: 600; letter-spacing: -0.03em; color: #121212; text-align: center; opacity: 0; transform: translateY(6px); transition: opacity 0.4s var(--an-out), transform 0.4s var(--an-out); }
-          .anTr { display: grid; grid-template-columns: var(--slot) minmax(0, 1fr) 52px 56px 76px; column-gap: 8px; align-items: center; font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums; }
+          .anTr { display: grid; grid-template-columns: var(--slot) minmax(0, 1fr) 52px 56px 76px; column-gap: 8px; align-items: center; font-size: 13px; line-height: 16px; }
           @media (max-width: 767px) { .anTable h3 .anLead { display: block; } }
           .anTh { white-space: nowrap; padding-bottom: 12px; line-height: 16px; border-bottom: 1px solid #EEEEF0; font-size: 12px; font-weight: 500; letter-spacing: 0.01em; color: #8A8A8E; text-align: right; }
           .anTh span:first-child { grid-column: 1 / 3; text-align: left; }
