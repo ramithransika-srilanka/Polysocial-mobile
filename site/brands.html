@@ -1398,6 +1398,10 @@
           .anFace.past { transform: translateY(-50%) rotateX(80deg) translateZ(30px); opacity: 0; filter: blur(4px); }
           .anHead { margin: 0; font-weight: 600; font-size: 30px; line-height: 1.04; letter-spacing: -0.03em; color: #121212; text-wrap: balance; }
           .anNum { display: block; font-weight: 600; font-size: 48px; line-height: 1; letter-spacing: -0.04em; color: #121212; font-variant-numeric: tabular-nums; }
+          .anNum.long { font-size: 34px; letter-spacing: -0.03em; }
+          /* Live: a small blue dot that breathes, so the ticking numbers read as live */
+          .anLive { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 999px; background: #1548EB; vertical-align: 0.15em; animation: anBreathe 2.4s ease-in-out infinite; }
+          @keyframes anBreathe { 50% { opacity: 0.35; } }
           .anFace p { margin: 12px auto 0; max-width: 30ch; font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; color: #6C6C70; text-wrap: balance; }
           .anIcons { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; }
           .anIcons svg { display: block; width: 22px; height: 22px; }
@@ -1430,6 +1434,7 @@
             #anSection { --av: 48px; --slot: 44px; }
             .anHead { font-size: 48px; }
             .anNum { font-size: 72px; }
+            .anNum.long { font-size: 60px; }
             .anFace p { margin-top: 16px; font-size: 18px; }
             .anFace h3 { font-size: 44px; }
             .anIcons svg { width: 26px; height: 26px; }
@@ -1445,7 +1450,7 @@
           }
 
           @media (prefers-reduced-motion: reduce) {
-            .anRing { animation: none; }
+            .anRing, .anLive { animation: none; }
             .anFace, .anFace.on, .anFace.past { transform: translateY(-50%); filter: none; transition: opacity 0.3s ease; }
             .anTable h3 { transform: none; }
           }
@@ -1463,9 +1468,9 @@
               <div class="anFace on" data-face="0">
                 <h2 class="anHead"><span style="color: #ADADAD;">Know what every rupee</span> brings back</h2>
               </div>
-              <div class="anFace" data-face="1" aria-hidden="true"><span class="anNum" data-to="1126480" data-f="n">1.13M</span><p>Total reach</p></div>
-              <div class="anFace" data-face="2" aria-hidden="true"><span class="anNum" data-to="6.4" data-f="p">6.4%</span><p>Engagement rate</p></div>
-              <div class="anFace" data-face="3" aria-hidden="true"><span class="anNum" data-to="21" data-f="i">21</span><p>Creators</p></div>
+              <div class="anFace" data-face="1" aria-hidden="true"><span class="anNum long" data-m="reach">0</span><p><i class="anLive" aria-hidden="true"></i>Total reach</p></div>
+              <div class="anFace" data-face="2" aria-hidden="true"><span class="anNum" data-m="eng">0%</span><p><i class="anLive" aria-hidden="true"></i>Engagement rate</p></div>
+              <div class="anFace" data-face="3" aria-hidden="true"><span class="anNum" data-m="creators">0</span><p><i class="anLive" aria-hidden="true"></i>Creators</p></div>
               <div class="anFace" data-face="4" aria-hidden="true">
                 <div class="anIcons" role="img" aria-label="Facebook, Instagram, TikTok and YouTube">
                   <svg viewBox="0 0 24 24" fill="#121212"><path d="M13.5 21.5v-7.6h2.6l.4-3h-3V9c0-.9.3-1.5 1.5-1.5h1.6V4.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6v7.6h3.1Z"/></svg>
@@ -1565,14 +1570,36 @@
             setTimeout(function(){ if(my!==token) return; AV.forEach(function(a){ a.el.style.transition='opacity 0.5s var(--an-out)'; }); mode='orbit'; last=0; },820);
           }
 
-          /* Numbers count up as their face arrives */
-          function fmt(f,v){ return f==='n' ? (v/1e6).toFixed(2)+'M' : f==='p' ? v.toFixed(1)+'%' : String(Math.round(v)); }
+          /* Live numbers: each counts up from zero as its face arrives, then keeps moving like a running
+             campaign would. Reach climbs by a few dozen accounts every second or so; a new creator joins
+             every 10-20 s; engagement drifts by a tenth of a point now and then within a normal band. */
+          var LIVE={
+            reach:{v:1126480, f:function(v){ return Math.round(v).toLocaleString('en-US'); },
+                   next:function(v){ return v+8+Math.round(Math.random()*46); }, every:[700,1500]},
+            creators:{v:21, f:function(v){ return String(Math.round(v)); },
+                   next:function(v){ return v+1; }, every:[10000,20000]},
+            eng:{v:6.4, f:function(v){ return v.toFixed(1)+'%'; },
+                   next:function(v){ var n=v+(Math.random()<.55?.1:-.1); return Math.min(6.9,Math.max(6.1,+n.toFixed(1))); }, every:[3000,6000]}
+          };
+          var counting={};
+          Object.keys(LIVE).forEach(function(k){
+            var m=LIVE[k], el=sec.querySelector('[data-m="'+k+'"]'); m.el=el;
+            (function tick(){
+              setTimeout(function(){ if(running){ m.v=m.next(m.v); if(!counting[k]) el.textContent=m.f(m.v); } tick(); },
+                m.every[0]+Math.random()*(m.every[1]-m.every[0]));
+            })();
+          });
           function count(face){
             var el=face.querySelector('.anNum'); if(!el) return;
-            var to=+el.getAttribute('data-to'), f=el.getAttribute('data-f');
-            if(reduce){ el.textContent=fmt(f,to); return; }
+            var k=el.getAttribute('data-m'), m=LIVE[k];
+            if(reduce){ el.textContent=m.f(m.v); return; }
+            counting[k]=true;
             var t0=performance.now();
-            (function step(now){ var p=Math.min(1,(now-t0)/700), e=1-Math.pow(1-p,3); el.textContent=fmt(f,to*e); if(p<1) requestAnimationFrame(step); })(t0);
+            (function step(now){
+              var p=Math.min(1,(now-t0)/900), e=1-Math.pow(1-p,3);
+              el.textContent=m.f(m.v*e);
+              if(p<1) requestAnimationFrame(step); else counting[k]=false;
+            })(t0);
           }
 
           var step=-1;
