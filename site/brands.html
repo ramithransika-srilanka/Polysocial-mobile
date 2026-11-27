@@ -633,8 +633,8 @@
 /* Section titles match the creators page's "More you reach / More you earn":
    28px on phones, 42px on desktop, semibold, 1.08 line height, -0.8px tracking.
    ("Set your budget. Pay from it." and the hero keep their own sizes.) */
-#coSection .coHead, #campSection h2, #rvSection h2, #anSection h2, #agreeScreen section[data-screen-label="Community"] h2, #brandsForSection > h2, #talkSection > h2 { font-size: 28px !important; line-height: 1.08 !important; letter-spacing: -0.8px !important; font-weight: 600 !important; }
-@media (min-width: 768px) { #coSection .coHead, #campSection h2, #rvSection h2, #anSection h2, #agreeScreen section[data-screen-label="Community"] h2, #brandsForSection > h2, #talkSection > h2 { font-size: 42px !important; } }
+#coSection .coHead, #campSection h2, #rvSection h2, #agreeScreen section[data-screen-label="Community"] h2, #brandsForSection > h2, #talkSection > h2 { font-size: 28px !important; line-height: 1.08 !important; letter-spacing: -0.8px !important; font-weight: 600 !important; }
+@media (min-width: 768px) { #coSection .coHead, #campSection h2, #rvSection h2, #agreeScreen section[data-screen-label="Community"] h2, #brandsForSection > h2, #talkSection > h2 { font-size: 42px !important; } }
 </style>
 </head>
 <body>
@@ -1364,193 +1364,241 @@
         </script>
       </section>
 
-      <!-- Analytics: the main numbers from the brand web app's campaign Analytics view
-           (headline tiles + views per day), on white. The platform switch redraws both. -->
-      <section id="anSection" data-screen-label="Analytics" style="position: relative; padding: var(--sp-panel) 24px; background: #FFFFFF; overflow: hidden;">
+      <!-- Analytics: pinned while it scrolls, like Payments. Creator faces circle on orbit rings; the centre
+           flips through the headline numbers; at the end the top five faces fly into a table. -->
+      <section id="anSection" data-screen-label="Analytics" style="position: relative; height: 560vh; height: calc(var(--vh, 1vh) * 560); background: #FFFFFF;">
         <style>
-          /* Laid out like the other sections: icons, a two-tone heading, one visual, a small italic footnote.
-             Motion plays once on scroll-in: short rises and fades with the page's ease-out, the line draws with its ease-in-out. */
-          #anSection { --an-out: cubic-bezier(0.23,1,0.32,1); --an-move: cubic-bezier(0.77,0,0.175,1); --an-ink: #121212; --an-mute: #8A8A8E; --an-line: #EEEEF0; --an-blue: #1548EB; }
-          .anIcons { display: flex; justify-content: center; gap: 14px; margin-bottom: 16px; }
-          .anIcons svg { display: block; width: 24px; height: 24px; opacity: 0; transform: translateY(6px); transition: opacity 0.4s var(--an-out), transform 0.4s var(--an-out); transition-delay: calc(var(--i) * 50ms); }
-          #anSection.in .anIcons svg { opacity: 1; transform: none; }
-          #anSection h2 { margin: 0 auto 32px; max-width: 340px; font-weight: 600; color: #121212; text-align: center; text-wrap: balance; }
+          #anSection { --an-out: cubic-bezier(0.23,1,0.32,1); --an-move: cubic-bezier(0.77,0,0.175,1); --av: 40px; }
+          .anPin { position: sticky; top: 0; height: 100vh; height: 100svh; height: calc(var(--vh, 1svh) * 100); padding-top: var(--nav-h, 52px); box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+          .anStage { position: relative; flex: none; width: var(--S, 360px); height: var(--S, 360px); }
 
-          .anCard { max-width: 345px; margin: 0 auto; padding: 16px; border: 1px solid var(--an-line); border-radius: 20px; background: #FFFFFF; text-align: left; }
-          .anHead { margin: 22px 0 0; font-size: 14px; font-weight: 600; color: var(--an-ink); }
+          /* Orbit rings: dashed inner and outer, solid middle; small dots ride along with each ring */
+          .anRings { position: absolute; inset: 0; transition: opacity 0.5s var(--an-out), transform 0.6s var(--an-out); }
+          .anRing { position: absolute; inset: 0; animation: anSpin var(--t) linear infinite; animation-direction: var(--dir, normal); }
+          .anRing svg { display: block; width: 100%; height: 100%; overflow: visible; }
+          .anRing circle.o { fill: none; stroke: #DADADF; stroke-width: 1; vector-effect: non-scaling-stroke; }
+          .anRing circle.d { stroke-dasharray: 3 5; }
+          @keyframes anSpin { to { transform: rotate(360deg); } }
+          #anSection[data-step="5"] .anRings { opacity: 0; transform: scale(0.96); }
 
-          .anTiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-          .anTile { padding: 14px; border: 1px solid var(--an-line); border-radius: 16px; opacity: 0; transform: translateY(6px);
-                    transition: opacity 0.4s var(--an-out), transform 0.4s var(--an-out), border-color 0.2s ease; transition-delay: calc(150ms + var(--i) * 50ms), calc(150ms + var(--i) * 50ms), 0s; }
-          #anSection.in .anTile { opacity: 1; transform: none; }
-          .anTile .n { display: block; font-size: 22px; font-weight: 600; line-height: 28px; letter-spacing: -0.02em; color: var(--an-ink); font-variant-numeric: tabular-nums; }
-          .anTile .l { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: 2px; font-size: 13px; font-weight: 500; line-height: 18px; color: var(--an-mute); }
-          .anTile .up { font-size: 12px; font-weight: 600; color: var(--an-blue); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 0.3s ease 0.95s; }
-          #anSection.in .anTile .up { opacity: 1; }
+          /* Faces: positioned every frame from JS (transform only) */
+          .anAv { position: absolute; left: 50%; top: 50%; width: var(--av); height: var(--av); margin: calc(var(--av) / -2) 0 0 calc(var(--av) / -2); border-radius: 999px; box-sizing: border-box; border: 2px solid #FFFFFF;
+                  background: #DADADF center 22% / 260% no-repeat; will-change: transform; opacity: 0; transition: opacity 0.5s var(--an-out); }
+          .anAv.ring { border-color: #1548EB; }
+          #anSection.in .anAv { opacity: 1; }
+          #anSection.in .anAv.gone { opacity: 0; }
 
-          .anChart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; margin-top: 14px; }
-          .anY { display: flex; flex-direction: column; justify-content: space-between; height: 140px; margin: -8px 0; font-size: 11px; line-height: 16px; color: var(--an-mute); text-align: right; font-variant-numeric: tabular-nums; }
-          .anPlot { position: relative; height: 140px; display: flex; border-bottom: 1px solid #DADADF; background: linear-gradient(var(--an-line) 1px, transparent 1px) 0 0 / 100% 50%; }
-          .anLine { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-          .anLine .ln { fill: none; stroke: var(--an-blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--an-move) 0.3s; }
-          .anLine .ar { fill: url(#anFill); opacity: 0; transition: opacity 0.6s ease 0.8s; }
-          #anSection.in .anLine .ln { clip-path: inset(0 0 0 0); }
-          #anSection.in .anLine .ar { opacity: 1; }
-          .anCol { position: relative; z-index: 1; flex: 1; height: 100%; outline: 0; }
-          .anCol::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #DADADF; opacity: 0; transition: opacity 0.15s ease; }
-          .anCol i { position: absolute; left: 50%; bottom: var(--h); width: 8px; height: 8px; margin: 0 0 -4px -4px; border-radius: 999px; background: var(--an-blue); opacity: 0; transform: scale(0.8); transition: opacity 0.15s ease, transform 0.15s var(--an-out); }
-          #anSection.in .anCol.r i { opacity: 1; transform: none; transition-duration: 0.3s; transition-delay: 1.25s; }
-          .anTip { position: absolute; bottom: calc(var(--h) + 10px); left: 50%; z-index: 2; transform: translate(-50%, 0) scale(0.97); transform-origin: 50% 100%; padding: 5px 9px; border-radius: 8px; background: var(--an-ink); color: #FFFFFF; font-size: 12px; line-height: 16px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s var(--an-out), transform 0.15s var(--an-out); }
-          .anCol.tl .anTip { left: 0; transform: scale(0.97); transform-origin: 0 100%; }
-          .anCol.tr .anTip { left: auto; right: 0; transform: scale(0.97); transform-origin: 100% 100%; }
-          .anCol.tap::before, .anCol:focus-visible::before { opacity: 1; }
-          .anCol.tap i, .anCol:focus-visible i { opacity: 1; transform: none; transition-delay: 0s; }
-          .anCol.tap .anTip, .anCol:focus-visible .anTip { opacity: 1; transform: translate(-50%, 0); }
-          .anCol.tl.tap .anTip, .anCol.tl:focus-visible .anTip, .anCol.tr.tap .anTip, .anCol.tr:focus-visible .anTip { transform: none; }
-          @media (hover: hover) and (pointer: fine) {
-            .anCol:hover::before { opacity: 1; }
-            .anCol:hover i { opacity: 1; transform: none; transition-delay: 0s; }
-            .anCol:hover .anTip { opacity: 1; transform: translate(-50%, 0); }
-            .anCol.tl:hover .anTip, .anCol.tr:hover .anTip { transform: none; }
-            .anPlot.warm .anTip, .anPlot.warm .anCol::before { transition-duration: 0s; }
-            .anTile:hover { border-color: #DADADF; }
-          }
+          /* The flipping centre, same faces and motion as Payments */
+          .anFlip { position: absolute; left: 50%; top: 50%; width: var(--C, 210px); height: 160px; margin: -80px 0 0 calc(var(--C, 210px) / -2); perspective: 900px; text-align: center; transition: opacity 0.4s var(--an-out); }
+          #anSection[data-step="5"] .anFlip { opacity: 0; }
+          .anFace { position: absolute; left: 0; right: 0; top: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+                    transform: translateY(-50%) rotateX(-80deg) translateZ(30px); opacity: 0; filter: blur(4px);
+                    transition: transform 0.6s var(--an-out), opacity 0.35s var(--an-out), filter 0.35s var(--an-out); }
+          .anFace.on { transform: translateY(-50%) rotateX(0deg) translateZ(0); opacity: 1; filter: blur(0); }
+          .anFace.past { transform: translateY(-50%) rotateX(80deg) translateZ(30px); opacity: 0; filter: blur(4px); }
+          .anHead { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em; color: #121212; text-wrap: balance; }
+          .anNum { display: block; font-weight: 600; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em; color: #121212; font-variant-numeric: tabular-nums; }
+          .anFace p { margin: 8px auto 0; font-size: 15px; line-height: 1.5; font-weight: 500; color: #6C6C70; text-wrap: balance; }
+          .anIcons { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; }
+          .anIcons svg { display: block; width: 24px; height: 24px; }
+          .anFace h3 { margin: 0; font-size: 26px; line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; color: #121212; }
 
-          .anRows { margin-top: 6px; }
-          .anRow { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--an-line);
-                   opacity: 0; transform: translateY(6px); transition: opacity 0.4s var(--an-out), transform 0.4s var(--an-out); transition-delay: calc(600ms + var(--i) * 50ms); }
-          #anSection.in .anRow { opacity: 1; transform: none; }
-          .anRow:last-child { border-bottom: 0; padding-bottom: 0; }
-          .anAv { width: 32px; height: 32px; border-radius: 999px; background: #DADADF center 22% / 260% no-repeat; }
-          .anWho { min-width: 0; }
-          .anWho b { display: block; font-size: 13px; font-weight: 600; line-height: 18px; color: var(--an-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-          .anWho span { display: flex; gap: 6px; margin-top: 3px; color: var(--an-ink); }
+          /* Top creators table: the faces land in the empty first column, then each row's text fades in */
+          .anTable { position: absolute; left: 50%; top: calc(50% + var(--nav-h, 52px) / 2); width: min(345px, calc(100% - 48px)); transform: translate(-50%, -50%); pointer-events: none; }
+          #anSection[data-step="5"] .anTable { pointer-events: auto; }
+          .anTable h3 { margin: 0 0 14px; font-size: 26px; line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; color: #121212; text-align: center; opacity: 0; transform: translateY(6px); transition: opacity 0.4s var(--an-out), transform 0.4s var(--an-out); }
+          .anTr { display: grid; grid-template-columns: 32px minmax(0, 1fr) 48px 54px 72px; column-gap: 8px; align-items: center; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
+          .anTh { white-space: nowrap; padding-bottom: 8px; border-bottom: 1px solid #EEEEF0; font-weight: 500; color: #8A8A8E; text-align: right; }
+          .anTh span:first-child { grid-column: 1 / 3; text-align: left; }
+          .anTd { padding: 9px 0; border-bottom: 1px solid #EEEEF0; color: #121212; font-weight: 500; text-align: right; }
+          .anTd:last-child { border-bottom: 0; }
+          .anSlot { width: 32px; height: 32px; }
+          .anWho { min-width: 0; text-align: left; }
+          .anWho b { display: block; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .anWho span { display: flex; gap: 6px; margin-top: 3px; }
           .anWho svg { display: block; width: 12px; height: 12px; }
-          .anVw { font-size: 13px; font-weight: 600; color: var(--an-ink); font-variant-numeric: tabular-nums; }
-
-          .anNote { max-width: 300px; margin: 32px auto 0; font-size: 10px; line-height: 1.4; font-style: italic; font-weight: 500; color: var(--an-mute); text-align: center; text-wrap: balance; }
+          .anTh, .anTd > :not(.anSlot), .anTd { border-color: transparent; }
+          .anTh, .anTd > :not(.anSlot) { opacity: 0; transition: opacity 0.35s var(--an-out); }
+          .anTh, .anTd { transition: opacity 0.35s var(--an-out), border-color 0.35s ease; }
+          #anSection[data-step="5"] .anTable h3 { opacity: 1; transform: none; transition-delay: 0.35s; }
+          #anSection[data-step="5"] .anTh { opacity: 1; border-color: #EEEEF0; transition-delay: 0.5s; }
+          #anSection[data-step="5"] .anTd { border-color: #EEEEF0; transition-delay: calc(0.6s + var(--i) * 50ms); }
+          #anSection[data-step="5"] .anTd:last-child { border-color: transparent; }
+          #anSection[data-step="5"] .anTd > :not(.anSlot) { opacity: 1; transition-delay: calc(0.6s + var(--i) * 50ms); }
 
           @media (min-width: 768px) {
-            #anSection { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h, 58px) + 24px) var(--edge) 32px !important; }
-            #anSection h2 { max-width: 760px; }
+            #anSection { --av: 48px; }
+            .anHead { font-size: 44px; }
+            .anNum { font-size: 56px; }
+            .anFace p { font-size: 19px; }
+            .anFace h3 { font-size: 40px; }
             .anIcons svg { width: 28px; height: 28px; }
-            .anCard { max-width: 760px; padding: 24px; border-radius: 24px; }
-            .anTiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-            .anBody { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; }
-            .anY, .anPlot { height: 170px; }
-            .anNote { font-size: 12px; max-width: none; }
+            .anFlip { height: 220px; margin-top: -110px; }
+            .anTable { width: 640px; }
+            .anTable h3 { font-size: 40px; margin-bottom: 24px; }
+            .anTr { grid-template-columns: 40px minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); column-gap: 14px; font-size: 14px; line-height: 20px; }
+            .anSlot { width: 40px; height: 40px; }
+            .anWho b { font-size: 15px; line-height: 20px; }
+            .anWho svg { width: 14px; height: 14px; }
+            .anTd { padding: 12px 0; }
           }
 
           @media (prefers-reduced-motion: reduce) {
-            .anIcons svg, .anTile, .anRow { transform: none !important; }
-            .anLine .ln { clip-path: none; transition: none; }
+            .anRing { animation: none; }
+            .anFace, .anFace.on, .anFace.past { transform: translateY(-50%); filter: none; transition: opacity 0.3s ease; }
+            .anTable h3 { transform: none; }
           }
         </style>
 
-        <div class="anIcons ov-reveal" role="img" aria-label="Facebook, Instagram, TikTok and YouTube">
-          <svg style="--i:0" viewBox="0 0 24 24" fill="#121212" aria-hidden="true"><path d="M13.5 21.5v-7.6h2.6l.4-3h-3V9c0-.9.3-1.5 1.5-1.5h1.6V4.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6v7.6h3.1Z"/></svg>
-          <svg style="--i:1" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="0.5" fill="#121212"/></svg>
-          <svg style="--i:2" viewBox="0 0 24 24" fill="#121212" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7Z"/></svg>
-          <svg style="--i:3" viewBox="0 0 24 24" fill="#121212" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.3.4-2.5.4-3.8s-.1-2.5-.4-3.8ZM10 15.1V8.9l5.2 3.1L10 15.1Z"/></svg>
-        </div>
-        <h2 class="ov-reveal"><span style="color: #ADADAD;">Know what every rupee</span> brings back</h2>
+        <div class="anPin">
+          <div class="anStage">
+            <div class="anRings" aria-hidden="true">
+              <div class="anRing" style="--t: 140s; --dir: reverse;"><svg viewBox="0 0 100 100"><circle class="o d" cx="50" cy="50" r="28"/><circle cx="78" cy="50" r="0.9" fill="#121212"/><circle cx="22" cy="50" r="0.9" fill="#1548EB"/><circle cx="50" cy="22" r="0.9" fill="#DADADF"/></svg></div>
+              <div class="anRing" style="--t: 60s;"><svg viewBox="0 0 100 100"><circle class="o" cx="50" cy="50" r="38"/><circle cx="50" cy="88" r="0.9" fill="#1548EB"/><circle cx="23.1" cy="23.1" r="0.9" fill="#121212"/><circle cx="85.5" cy="37" r="0.9" fill="#121212"/></svg></div>
+              <div class="anRing" style="--t: 90s; --dir: reverse;"><svg viewBox="0 0 100 100"><circle class="o d" cx="50" cy="50" r="48"/><circle cx="2" cy="50" r="0.9" fill="#1548EB"/><circle cx="74" cy="91.6" r="0.9" fill="#121212"/><circle cx="83.9" cy="16.1" r="0.9" fill="#1548EB"/></svg></div>
+            </div>
 
-        <div class="anCard ov-reveal">
-          <div class="anTiles">
-            <div class="anTile" style="--i:0"><span class="n" data-k="views">0</span><span class="l">Views<span class="up">&#9650; 32%</span></span></div>
-            <div class="anTile" style="--i:1"><span class="n" data-k="reach">0</span><span class="l">Reach<span class="up">&#9650; 18%</span></span></div>
-            <div class="anTile" style="--i:2"><span class="n" data-k="eng">0</span><span class="l">Engagement<span class="up">&#9650; 0.8</span></span></div>
-            <div class="anTile" style="--i:3"><span class="n" data-k="posts">0</span><span class="l">Live posts</span></div>
-          </div>
-          <div class="anBody">
-            <div>
-              <p class="anHead">Views per day</p>
-              <div class="anChart">
-                <div class="anY" aria-hidden="true"><span data-y="2"></span><span data-y="1"></span><span>0</span></div>
-                <div class="anPlot" role="list" aria-label="Views per day, last 14 days">
-                  <svg class="anLine" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs><linearGradient id="anFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1548EB" stop-opacity=".14"/><stop offset="1" stop-color="#1548EB" stop-opacity="0"/></linearGradient></defs>
-                    <path class="ar"/><path class="ln"/>
-                  </svg>
+            <div class="anFlip">
+              <div class="anFace on" data-face="0">
+                <h2 class="anHead"><span style="color: #ADADAD;">Know what every rupee</span> brings back</h2>
+              </div>
+              <div class="anFace" data-face="1" aria-hidden="true"><span class="anNum" data-to="1126480" data-f="n">1.13M</span><p>Total reach</p></div>
+              <div class="anFace" data-face="2" aria-hidden="true"><span class="anNum" data-to="6.4" data-f="p">6.4%</span><p>Engagement rate</p></div>
+              <div class="anFace" data-face="3" aria-hidden="true"><span class="anNum" data-to="21" data-f="i">21</span><p>Creators</p></div>
+              <div class="anFace" data-face="4" aria-hidden="true">
+                <div class="anIcons" role="img" aria-label="Facebook, Instagram, TikTok and YouTube">
+                  <svg viewBox="0 0 24 24" fill="#121212"><path d="M13.5 21.5v-7.6h2.6l.4-3h-3V9c0-.9.3-1.5 1.5-1.5h1.6V4.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6v7.6h3.1Z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="0.5" fill="#121212"/></svg>
+                  <svg viewBox="0 0 24 24" fill="#121212"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7Z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="#121212"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.3.4-2.5.4-3.8s-.1-2.5-.4-3.8ZM10 15.1V8.9l5.2 3.1L10 15.1Z"/></svg>
                 </div>
+                <h3>Across all platforms</h3>
+                <p>Verified through the official Meta, TikTok and YouTube APIs.</p>
               </div>
             </div>
-            <div>
-              <p class="anHead">Top creators</p>
-              <div class="anRows" role="list" aria-label="Top creators by views"></div>
-            </div>
+          </div>
+
+          <div class="anTable" aria-hidden="true">
+            <h3>Top creators</h3>
+            <div class="anTr anTh"><span>Creator</span><span>Reach</span><span>Eng. rate</span><span>Paid</span></div>
           </div>
         </div>
 
-        <p class="anNote ov-reveal">*Verified data from the official Meta, TikTok and YouTube APIs.</p>
-
         <script>
-        /* Sample numbers for one campaign; nothing here is live data. Plays once when the section scrolls in. */
+        /* Scroll position picks the step (0 title, 1-4 numbers, 5 table); each change then plays on its own.
+           Faces orbit on the rings (positions from JS, transform only) and fly to the table at step 5.
+           Sample numbers; nothing here is live data. */
         (function(){
           var sec=document.getElementById('anSection'); if(!sec) return;
-          var D={views:1843270, reach:1126480, eng:6.4, posts:47,
-                 days:[61240,74810,70330,88120,96450,91870,112640,108390,127510,139820,133260,158470,171930,186240]};
-          var CR=[['@nethmi.bites',6,410600,['tiktok','insta']],['@ishara.eats',1,300000,['tiktok','youtube']],
-                  ['@dilini.glow',2,268900,['insta']],['@ruvi.beauty',8,252500,['insta','tiktok']],['@amaya.cooks',4,204200,['insta','youtube']]];
+          var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var stage=sec.querySelector('.anStage'), table=sec.querySelector('.anTable'), faces=sec.querySelectorAll('.anFace');
           var ICON={
             insta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Instagram" role="img"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',
             tiktok:'<svg viewBox="0 0 24 24" fill="currentColor" aria-label="TikTok" role="img"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7Z"/></svg>',
             youtube:'<svg viewBox="0 0 24 24" fill="currentColor" aria-label="YouTube" role="img"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.3.4-2.5.4-3.8s-.1-2.5-.4-3.8ZM10 15.1V8.9l5.2 3.1L10 15.1Z"/></svg>'
           };
-          var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          function fmtN(v){ return v>=1e6 ? (v/1e6).toFixed(2).replace(/\.?0+$/,'')+'M' : v>=1e3 ? (v/1e3).toFixed(1).replace(/\.0$/,'')+'K' : String(Math.round(v)); }
-          function fmt(k,v){ return k==='eng' ? v.toFixed(1)+'%' : k==='posts' ? String(Math.round(v)) : fmtN(v); }
-          function day(i){ var t=new Date(); t.setDate(t.getDate()-(13-i)); return t.toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+          /* Top five by reach go into the table; the other faces only orbit */
+          var TOP=[['@nethmi.bites',6,'254.6K','6.4%','Rs. 79,272',['tiktok','insta']],
+                   ['@dilini.glow',2,'177.5K','8.2%','Rs. 47,268',['insta']],
+                   ['@ishara.eats',1,'174K','5.4%','Rs. 66,000',['tiktok','youtube']],
+                   ['@ruvi.beauty',8,'161.6K','7.2%','Rs. 60,300',['insta','tiktok']],
+                   ['@amaya.cooks',4,'124.6K','5.7%','Rs. 54,504',['insta','youtube']]];
+          /* ring: 1 middle (r .38, 60s clockwise), 2 outer (r .48, 90s anticlockwise); a0 start angle */
+          var AV=[{img:6,ring:1,a0:-60,t:0},{img:3,ring:2,a0:-20},{img:2,ring:2,a0:40,t:1},{img:1,ring:1,a0:30,t:2,blue:1},
+                  {img:9,ring:2,a0:100},{img:8,ring:1,a0:120,t:3},{img:5,ring:2,a0:160,blue:1},{img:4,ring:1,a0:210,t:4},
+                  {img:10,ring:2,a0:225},{img:7,ring:2,a0:290,blue:1}];
+          var R={1:.38,2:.48}, SPD={1:360/60,2:-360/90};
 
-          /* Chart: one hover/tap column per day */
-          var plot=sec.querySelector('.anPlot'), top=Math.ceil(Math.max.apply(null,D.days)/2e4)*2e4;
-          sec.querySelector('[data-y="2"]').textContent=fmtN(top);
-          sec.querySelector('[data-y="1"]').textContent=fmtN(top/2);
-          var pt=D.days.map(function(v,i){ return [((i+.5)/14*100).toFixed(2),(100-v/top*100).toFixed(2)]; });
-          var line='M'+pt.map(function(p){ return p.join(' '); }).join(' L');
-          sec.querySelector('.anLine .ln').setAttribute('d',line);
-          sec.querySelector('.anLine .ar').setAttribute('d',line+' L'+pt[13][0]+' 100 L'+pt[0][0]+' 100Z');
-          var cols=D.days.map(function(v,i){
-            var c=document.createElement('div'), lbl=day(i)+' · '+v.toLocaleString('en-US');
-            c.className='anCol'+(i===13?' r':'')+(i<3?' tl':i>10?' tr':'');
-            c.setAttribute('role','listitem'); c.tabIndex=0; c.setAttribute('aria-label',lbl+' views');
-            c.style.setProperty('--h',(v/top*100).toFixed(1)+'%');
-            c.innerHTML='<i></i><span class="anTip">'+lbl+'</span>';
-            plot.appendChild(c); return c;
+          TOP.forEach(function(c,i){
+            var row=document.createElement('div');
+            row.className='anTr anTd'; row.style.setProperty('--i',i);
+            row.innerHTML='<span class="anSlot"></span><span class="anWho"><b>'+c[0]+'</b><span>'+c[5].map(function(k){ return ICON[k]; }).join('')+'</span></span>'+
+              '<span>'+c[2]+'</span><span>'+c[3]+'</span><span>'+c[4]+'</span>';
+            table.appendChild(row);
           });
-          /* Once a tooltip has shown, the next ones along the line appear at once; leaving resets it */
-          var warmT=0;
-          plot.addEventListener('pointerover',function(){ clearTimeout(warmT); warmT=setTimeout(function(){ plot.classList.add('warm'); },150); });
-          plot.addEventListener('pointerleave',function(){ clearTimeout(warmT); plot.classList.remove('warm'); });
-          plot.addEventListener('click',function(e){
-            var col=e.target.closest('.anCol'); cols.forEach(function(c){ c.classList.toggle('tap',c===col&&!c.classList.contains('tap')); });
+          var slots=table.querySelectorAll('.anSlot');
+          AV.forEach(function(a,i){
+            var el=document.createElement('span');
+            el.className='anAv'+(a.blue?' ring':''); el.style.backgroundImage='url(assets/img/brands-ugc2-'+a.img+'.webp)';
+            el.style.transitionDelay=(i*50)+'ms';
+            stage.appendChild(el); a.el=el;
           });
 
-          /* Top creators: face, handle, platforms, views */
-          sec.querySelector('.anRows').innerHTML=CR.map(function(c,i){
-            return '<div class="anRow" role="listitem" style="--i:'+i+'">'+
-              '<span class="anAv" style="background-image:url(assets/img/brands-ugc2-'+c[1]+'.webp)" aria-hidden="true"></span>'+
-              '<span class="anWho"><b>'+c[0]+'</b><span>'+c[3].map(function(k){ return ICON[k]; }).join('')+'</span></span>'+
-              '<span class="anVw" aria-label="'+c[2].toLocaleString('en-US')+' views">'+fmtN(c[2])+'</span></div>';
-          }).join('');
+          /* Sizes: the stage fills the space under the nav; the centre text fits inside the inner ring */
+          var S=360;
+          function size(){
+            var nav=parseFloat(getComputedStyle(sec.querySelector('.anPin')).paddingTop)||52;
+            var vw=sec.clientWidth, vh=window.innerHeight;
+            S=Math.max(280,Math.min(vw-24, vh-nav-56, 820));
+            sec.style.setProperty('--S',S+'px'); sec.style.setProperty('--C',Math.round(S*.5)+'px');
+            if(mode!=='orbit') place(true);
+          }
 
-          /* Tiles count up from zero, each as it arrives */
-          function countUp(){
-            ['views','reach','eng','posts'].forEach(function(k,i){
-              var el=sec.querySelector('[data-k="'+k+'"]'), to=D[k];
-              if(reduce){ el.textContent=fmt(k,to); return; }
-              var t0=performance.now()+150+i*50;
-              (function step(now){
-                var p=Math.max(0,Math.min(1,(now-t0)/700)), e=1-Math.pow(1-p,3);
-                el.textContent=fmt(k,to*e);
-                if(p<1) requestAnimationFrame(step);
-              })(performance.now());
+          /* Orbit clock only runs while the section is on screen and the faces are orbiting */
+          var clock=0, last=0, running=false, mode='orbit', token=0;
+          function orbitT(a){ var ang=(a.a0+SPD[a.ring]*clock)*Math.PI/180, r=R[a.ring]*S; return 'translate('+(r*Math.cos(ang)).toFixed(1)+'px,'+(r*Math.sin(ang)).toFixed(1)+'px)'; }
+          function frame(now){
+            if(!running) return;
+            if(mode==='orbit'){ if(last&&!reduce) clock+=(now-last)/1000; AV.forEach(function(a){ a.el.style.transform=orbitT(a); }); }
+            last=now; requestAnimationFrame(frame);
+          }
+          /* Table: each top-five face goes to its row's empty first cell; the rest fade out where they are */
+          function place(now){
+            var sr=stage.getBoundingClientRect(), cx=sr.left+sr.width/2, cy=sr.top+sr.height/2, av=AV[0].el.offsetWidth;
+            AV.forEach(function(a){
+              if(a.t===undefined){ a.el.classList.add('gone'); return; }
+              var r=slots[a.t].getBoundingClientRect(), k=r.width/av;
+              a.el.style.transition=now?'none':'transform 0.8s var(--an-move), opacity 0.5s var(--an-out)';
+              a.el.style.transitionDelay=now?'0s':(a.t*40)+'ms';
+              a.el.style.transform='translate('+(r.left+r.width/2-cx).toFixed(1)+'px,'+(r.top+r.height/2-cy).toFixed(1)+'px) scale('+k.toFixed(3)+')';
             });
           }
-          var io=new IntersectionObserver(function(es){
-            es.forEach(function(e){ if(e.isIntersecting){ sec.classList.add('in'); countUp(); io.disconnect(); } });
-          },{ threshold: 0.25 });
-          io.observe(sec);
+          function toTable(){ mode='table'; token++; place(false); }
+          function toOrbit(){
+            var my=++token;
+            AV.forEach(function(a){
+              a.el.classList.remove('gone');
+              a.el.style.transition='transform 0.8s var(--an-move), opacity 0.5s var(--an-out)'; a.el.style.transitionDelay='0s';
+              a.el.style.transform=orbitT(a);
+            });
+            setTimeout(function(){ if(my!==token) return; AV.forEach(function(a){ a.el.style.transition='opacity 0.5s var(--an-out)'; }); mode='orbit'; last=0; },820);
+          }
+
+          /* Numbers count up as their face arrives */
+          function fmt(f,v){ return f==='n' ? (v/1e6).toFixed(2)+'M' : f==='p' ? v.toFixed(1)+'%' : String(Math.round(v)); }
+          function count(face){
+            var el=face.querySelector('.anNum'); if(!el) return;
+            var to=+el.getAttribute('data-to'), f=el.getAttribute('data-f');
+            if(reduce){ el.textContent=fmt(f,to); return; }
+            var t0=performance.now();
+            (function step(now){ var p=Math.min(1,(now-t0)/700), e=1-Math.pow(1-p,3); el.textContent=fmt(f,to*e); if(p<1) requestAnimationFrame(step); })(t0);
+          }
+
+          var step=-1;
+          function show(n){
+            if(n===step) return;
+            var was=step; step=n; sec.setAttribute('data-step',n);
+            faces.forEach(function(f,i){
+              f.classList.toggle('on',i===n); f.classList.toggle('past',i<n);
+              f.setAttribute('aria-hidden', i===n?'false':'true');
+              if(i===n) count(f);
+            });
+            table.setAttribute('aria-hidden', n===5?'false':'true');
+            if(n===5) toTable(); else if(was===5) toOrbit();
+          }
+          function onScroll(){
+            var r=sec.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
+            if(r.top<vh*0.6) sec.classList.add('in');
+            var span=sec.offsetHeight-vh, p=span>0 ? -r.top/span : 0;
+            show(Math.max(0,Math.min(5,Math.floor(p*6))));
+          }
+          var ticking=false;
+          window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; onScroll(); }); } },{ passive:true });
+          window.addEventListener('resize',function(){ size(); onScroll(); });
+          new IntersectionObserver(function(es){
+            es.forEach(function(e){ if(e.isIntersecting&&!running){ running=true; last=0; requestAnimationFrame(frame); } else if(!e.isIntersecting){ running=false; } });
+          }).observe(sec);
+          size(); AV.forEach(function(a){ a.el.style.transform=orbitT(a); }); onScroll();
         })();
         </script>
       </section>
