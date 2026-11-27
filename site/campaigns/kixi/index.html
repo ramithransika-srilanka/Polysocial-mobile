@@ -336,7 +336,7 @@
     toast(on ? "Saved" : "Removed from saved");
   });
   $("share").addEventListener("click", function () {
-    var data = { title: "Kixi cozy corner campaign", url: "https://polysocial.cc/kixi" };
+    var data = { title: "Kixi cozy corner campaign", url: "https://polysocial.cc/campaigns/kixi" };
     if (navigator.share) navigator.share(data).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { toast("Link copied"); }, function () {});
   });
