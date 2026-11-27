@@ -1366,31 +1366,34 @@
 
       <!-- Analytics: pinned while it scrolls, like Payments. Creator faces circle on orbit rings; the centre
            flips through the headline numbers; at the end the top five faces fly into a table. -->
-      <section id="anSection" data-screen-label="Analytics" style="position: relative; height: 560vh; height: calc(var(--vh, 1vh) * 560); background: #FFFFFF;">
+      <section id="anSection" data-screen-label="Analytics" style="position: relative; height: 660vh; height: calc(var(--vh, 1vh) * 660); background: #FFFFFF;">
         <style>
           #anSection { --an-out: cubic-bezier(0.23,1,0.32,1); --an-move: cubic-bezier(0.77,0,0.175,1); --av: 40px; --slot: 36px; }
           .anPin { position: sticky; top: 0; height: 100vh; height: 100svh; height: calc(var(--vh, 1svh) * 100); padding-top: var(--nav-h, 52px); box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: center; }
           .anStage { position: relative; flex: none; width: var(--S, 360px); height: var(--S, 360px); }
 
           /* Orbit rings: dashed inner and outer, solid middle; small dots ride along with each ring */
+          /* Step 0 is the headline alone; at step 1 the whole orbit (rings and faces) zooms out from
+             far larger than the screen and settles around it */
+          .anOrbit { position: absolute; inset: 0; transform: scale(2.8); opacity: 0; transition: transform 1.6s cubic-bezier(0.16,1,0.3,1), opacity 0.6s var(--an-out); }
+          #anSection.orb .anOrbit { transform: none; opacity: 1; }
           .anRings { position: absolute; inset: 0; transition: opacity 0.5s var(--an-out), transform 0.6s var(--an-out); }
           .anRing { position: absolute; inset: 0; animation: anSpin var(--t) linear infinite; animation-direction: var(--dir, normal); }
           .anRing svg { display: block; width: 100%; height: 100%; overflow: visible; }
           .anRing circle.o { fill: none; stroke: #DADADF; stroke-width: 1; vector-effect: non-scaling-stroke; }
           .anRing circle.d { stroke-dasharray: 3 5; }
           @keyframes anSpin { to { transform: rotate(360deg); } }
-          #anSection[data-step="5"] .anRings { opacity: 0; transform: scale(0.96); }
+          #anSection[data-step="6"] .anRings { opacity: 0; transform: scale(0.96); }
 
           /* Faces: positioned every frame from JS (transform only) */
           .anAv { position: absolute; left: 50%; top: 50%; width: var(--av); height: var(--av); margin: calc(var(--av) / -2) 0 0 calc(var(--av) / -2); border-radius: 999px; box-sizing: border-box; border: 2px solid #FFFFFF;
-                  background: #DADADF center 22% / 260% no-repeat; will-change: transform; opacity: 0; transition: opacity 0.5s var(--an-out); }
+                  background: #DADADF center 30% / cover no-repeat; will-change: transform; transition: opacity 0.5s var(--an-out); }
           .anAv.ring { border-color: #1548EB; }
-          #anSection.in .anAv { opacity: 1; }
-          #anSection.in .anAv.gone { opacity: 0; }
+          .anAv.gone { opacity: 0; }
 
           /* The flipping centre, same faces and motion as Payments */
           .anFlip { position: absolute; left: 50%; top: 50%; width: var(--C, 210px); height: 176px; margin: -88px 0 0 calc(var(--C, 210px) / -2); perspective: 900px; text-align: center; transition: opacity 0.4s var(--an-out); }
-          #anSection[data-step="5"] .anFlip { opacity: 0; }
+          #anSection[data-step="6"] .anFlip { opacity: 0; }
           .anFace { position: absolute; left: 0; right: 0; top: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden;
                     transform: translateY(-50%) rotateX(-80deg) translateZ(30px); opacity: 0; filter: blur(4px);
                     transition: transform 0.6s var(--an-out), opacity 0.35s var(--an-out), filter 0.35s var(--an-out); }
@@ -1409,7 +1412,7 @@
 
           /* Top creators table: the faces land in the empty first column, then each row's text fades in */
           .anTable { position: absolute; left: 50%; top: calc(50% + var(--nav-h, 52px) / 2); width: min(361px, calc(100% - 32px)); transform: translate(-50%, -50%); pointer-events: none; }
-          #anSection[data-step="5"] .anTable { pointer-events: auto; }
+          #anSection[data-step="6"] .anTable { pointer-events: auto; }
           .anTable h3 { margin: 0 0 24px; font-size: 30px; line-height: 1.04; font-weight: 600; letter-spacing: -0.03em; color: #121212; text-align: center; opacity: 0; transform: translateY(6px); transition: opacity 0.4s var(--an-out), transform 0.4s var(--an-out); }
           .anTr { display: grid; grid-template-columns: var(--slot) minmax(0, 1fr) 52px 56px 76px; column-gap: 8px; align-items: center; font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums; }
           .anTh { white-space: nowrap; padding-bottom: 12px; border-bottom: 1px solid #EEEEF0; font-size: 12px; font-weight: 500; letter-spacing: 0.01em; color: #8A8A8E; text-align: right; }
@@ -1424,11 +1427,11 @@
           .anTh, .anTd > :not(.anSlot), .anTd { border-color: transparent; }
           .anTh, .anTd > :not(.anSlot) { opacity: 0; transition: opacity 0.35s var(--an-out); }
           .anTh, .anTd { transition: opacity 0.35s var(--an-out), border-color 0.35s ease; }
-          #anSection[data-step="5"] .anTable h3 { opacity: 1; transform: none; transition-delay: 0.35s; }
-          #anSection[data-step="5"] .anTh { opacity: 1; border-color: #EEEEF0; transition-delay: 0.5s; }
-          #anSection[data-step="5"] .anTd { border-color: #EEEEF0; transition-delay: calc(0.6s + var(--i) * 50ms); }
-          #anSection[data-step="5"] .anTd:last-child { border-color: transparent; }
-          #anSection[data-step="5"] .anTd > :not(.anSlot) { opacity: 1; transition-delay: calc(0.6s + var(--i) * 50ms); }
+          #anSection[data-step="6"] .anTable h3 { opacity: 1; transform: none; transition-delay: 0.35s; }
+          #anSection[data-step="6"] .anTh { opacity: 1; border-color: #EEEEF0; transition-delay: 0.5s; }
+          #anSection[data-step="6"] .anTd { border-color: #EEEEF0; transition-delay: calc(0.6s + var(--i) * 50ms); }
+          #anSection[data-step="6"] .anTd:last-child { border-color: transparent; }
+          #anSection[data-step="6"] .anTd > :not(.anSlot) { opacity: 1; transition-delay: calc(0.6s + var(--i) * 50ms); }
 
           @media (min-width: 768px) {
             #anSection { --av: 48px; --slot: 44px; }
@@ -1451,6 +1454,7 @@
 
           @media (prefers-reduced-motion: reduce) {
             .anRing, .anLive { animation: none; }
+            .anOrbit { transform: none; }
             .anFace, .anFace.on, .anFace.past { transform: translateY(-50%); filter: none; transition: opacity 0.3s ease; }
             .anTable h3 { transform: none; }
           }
@@ -1458,10 +1462,12 @@
 
         <div class="anPin">
           <div class="anStage">
-            <div class="anRings" aria-hidden="true">
+            <div class="anOrbit" aria-hidden="true">
+            <div class="anRings">
               <div class="anRing" style="--t: 140s; --dir: reverse;"><svg viewBox="0 0 100 100"><circle class="o d" cx="50" cy="50" r="28"/><circle cx="78" cy="50" r="0.9" fill="#121212"/><circle cx="22" cy="50" r="0.9" fill="#1548EB"/><circle cx="50" cy="22" r="0.9" fill="#DADADF"/></svg></div>
               <div class="anRing" style="--t: 60s;"><svg viewBox="0 0 100 100"><circle class="o" cx="50" cy="50" r="38"/><circle cx="50" cy="88" r="0.9" fill="#1548EB"/><circle cx="23.1" cy="23.1" r="0.9" fill="#121212"/><circle cx="85.5" cy="37" r="0.9" fill="#121212"/></svg></div>
               <div class="anRing" style="--t: 90s; --dir: reverse;"><svg viewBox="0 0 100 100"><circle class="o d" cx="50" cy="50" r="48"/><circle cx="2" cy="50" r="0.9" fill="#1548EB"/><circle cx="74" cy="91.6" r="0.9" fill="#121212"/><circle cx="83.9" cy="16.1" r="0.9" fill="#1548EB"/></svg></div>
+            </div>
             </div>
 
             <div class="anFlip">
@@ -1479,7 +1485,6 @@
                   <svg viewBox="0 0 24 24" fill="#121212"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.3.4-2.5.4-3.8s-.1-2.5-.4-3.8ZM10 15.1V8.9l5.2 3.1L10 15.1Z"/></svg>
                 </div>
                 <h3>Across all platforms</h3>
-                <p>Verified through the official Meta, TikTok and YouTube APIs.</p>
               </div>
             </div>
           </div>
@@ -1497,37 +1502,39 @@
         (function(){
           var sec=document.getElementById('anSection'); if(!sec) return;
           var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          var stage=sec.querySelector('.anStage'), table=sec.querySelector('.anTable'), faces=sec.querySelectorAll('.anFace');
+          var orbit=sec.querySelector('.anOrbit'), stage=sec.querySelector('.anStage'), table=sec.querySelector('.anTable'), faces=sec.querySelectorAll('.anFace');
           var ICON={
             insta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Instagram" role="img"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',
             tiktok:'<svg viewBox="0 0 24 24" fill="currentColor" aria-label="TikTok" role="img"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7Z"/></svg>',
             youtube:'<svg viewBox="0 0 24 24" fill="currentColor" aria-label="YouTube" role="img"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.3.4-2.5.4-3.8s-.1-2.5-.4-3.8ZM10 15.1V8.9l5.2 3.1L10 15.1Z"/></svg>'
           };
           /* Top five by reach go into the table; the other faces only orbit */
-          var TOP=[['@nethmi.bites',6,'254.6K','6.4%','Rs. 79,272',['tiktok','insta']],
-                   ['@dilini.glow',2,'177.5K','8.2%','Rs. 47,268',['insta']],
-                   ['@ishara.eats',1,'174K','5.4%','Rs. 66,000',['tiktok','youtube']],
-                   ['@ruvi.beauty',8,'161.6K','7.2%','Rs. 60,300',['insta','tiktok']],
-                   ['@amaya.cooks',4,'124.6K','5.7%','Rs. 54,504',['insta','youtube']]];
+          var TOP=[['@nethmi.bites','254.6K','6.4%','Rs. 79,272',['tiktok','insta']],
+                   ['@dilini.glow','177.5K','8.2%','Rs. 47,268',['insta']],
+                   ['@kavin.drives','174K','5.4%','Rs. 66,000',['tiktok','youtube']],
+                   ['@ruvi.beauty','161.6K','7.2%','Rs. 60,300',['insta','tiktok']],
+                   ['@sahan.tech','124.6K','5.7%','Rs. 54,504',['youtube','insta']]];
           /* ring: 1 middle (r .38, 60s clockwise), 2 outer (r .48, 90s anticlockwise); a0 start angle */
-          var AV=[{img:6,ring:1,a0:-60,t:0},{img:3,ring:2,a0:-20},{img:2,ring:2,a0:40,t:1},{img:1,ring:1,a0:30,t:2,blue:1},
-                  {img:9,ring:2,a0:100},{img:8,ring:1,a0:120,t:3},{img:5,ring:2,a0:160,blue:1},{img:4,ring:1,a0:210,t:4},
-                  {img:10,ring:2,a0:225},{img:7,ring:2,a0:290,blue:1}];
+          /* Portraits from assets/img/creators and assets/img/avatars (the site's creator photos) */
+          var AV=[{img:'creators/p-4.webp',ring:1,a0:-60,t:0},{img:'creators/p-6.webp',ring:2,a0:-20},{img:'creators/p-3.webp',ring:2,a0:40,t:1},
+                  {img:'creators/p-2.webp',ring:1,a0:30,t:2,blue:1},{img:'creators/p-1.webp',ring:2,a0:100},{img:'creators/p-8.webp',ring:1,a0:120,t:3},
+                  {img:'creators/p-9.webp',ring:2,a0:160,blue:1},{img:'creators/p-5.webp',ring:1,a0:210,t:4},{img:'creators/p-10.webp',ring:2,a0:225},
+                  {img:'avatars/av-3.jpg',ring:2,a0:290,blue:1}];
           var R={1:.38,2:.48}, SPD={1:360/60,2:-360/90};
 
           TOP.forEach(function(c,i){
             var row=document.createElement('div');
             row.className='anTr anTd'; row.style.setProperty('--i',i);
-            row.innerHTML='<span class="anSlot"></span><span class="anWho"><b>'+c[0]+'</b><span>'+c[5].map(function(k){ return ICON[k]; }).join('')+'</span></span>'+
-              '<span>'+c[2]+'</span><span>'+c[3]+'</span><span>'+c[4]+'</span>';
+            row.innerHTML='<span class="anSlot"></span><span class="anWho"><b>'+c[0]+'</b><span>'+c[4].map(function(k){ return ICON[k]; }).join('')+'</span></span>'+
+              '<span>'+c[1]+'</span><span>'+c[2]+'</span><span>'+c[3]+'</span>';
             table.appendChild(row);
           });
           var slots=table.querySelectorAll('.anSlot');
           AV.forEach(function(a,i){
             var el=document.createElement('span');
-            el.className='anAv'+(a.blue?' ring':''); el.style.backgroundImage='url(assets/img/brands-ugc2-'+a.img+'.webp)';
+            el.className='anAv'+(a.blue?' ring':''); el.style.backgroundImage='url(assets/img/'+a.img+')';
             el.style.transitionDelay=(i*50)+'ms';
-            stage.appendChild(el); a.el=el;
+            orbit.appendChild(el); a.el=el;
           });
 
           /* Sizes: the stage fills the space under the nav; the centre text fits inside the inner ring */
@@ -1605,20 +1612,22 @@
           var step=-1;
           function show(n){
             if(n===step) return;
-            var was=step; step=n; sec.setAttribute('data-step',n);
+            /* 0 headline alone, 1 orbit zooms out around it, 2-5 numbers and platforms, 6 table */
+            var was=step, wasFace=was<=1?0:was-1, face=n<=1?0:n-1; step=n; sec.setAttribute('data-step',n);
+            sec.classList.toggle('orb', n>=1);
             faces.forEach(function(f,i){
-              f.classList.toggle('on',i===n); f.classList.toggle('past',i<n);
-              f.setAttribute('aria-hidden', i===n?'false':'true');
-              if(i===n) count(f);
+              f.classList.toggle('on',i===face); f.classList.toggle('past',i<face);
+              f.setAttribute('aria-hidden', i===face?'false':'true');
+              if(i===face&&face!==wasFace) count(f);
             });
-            table.setAttribute('aria-hidden', n===5?'false':'true');
-            if(n===5) toTable(); else if(was===5) toOrbit();
+            table.setAttribute('aria-hidden', n===6?'false':'true');
+            if(n===6) toTable(); else if(was===6) toOrbit();
           }
           function onScroll(){
             var r=sec.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
             if(r.top<vh*0.6) sec.classList.add('in');
             var span=sec.offsetHeight-vh, p=span>0 ? -r.top/span : 0;
-            show(Math.max(0,Math.min(5,Math.floor(p*6))));
+            show(Math.max(0,Math.min(6,Math.floor(p*7))));
           }
           var ticking=false;
           window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; onScroll(); }); } },{ passive:true });
