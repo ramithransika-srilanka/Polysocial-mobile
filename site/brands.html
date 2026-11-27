@@ -1270,6 +1270,10 @@
           #paySection[data-step="1"] .payPie g { transform: rotate(-194deg); }
           #paySection[data-step="2"] .payPie g { transform: rotate(-342deg); }
           #paySection[data-step="1"] .payPie .b, #paySection[data-step="2"] .payPie .a { stroke-width: 6; }
+          /* Hand-off: the last beat flips the flat fee away like the other faces and fades the donut,
+             so the screen is empty when Analytics flips its headline into the same spot */
+          .payPie { transition: transform 0.5s var(--pay-out), opacity 0.35s var(--pay-out); }
+          #paySection[data-step="3"] .payPie { opacity: 0; }
           #paySection[data-step="1"] .payPie .a, #paySection[data-step="2"] .payPie .b { stroke-width: 17; }
 
           /* The flipping centre: three faces in one spot */
@@ -1353,7 +1357,7 @@
             var r=sec.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
             if(r.top < vh*0.6) sec.classList.add('in'); else sec.classList.remove('in');
             var span=sec.offsetHeight-vh, p=span>0 ? -r.top/span : 0;
-            show(p<0.3 ? 0 : p<0.66 ? 1 : 2);
+            show(p<0.3 ? 0 : p<0.66 ? 1 : p<0.9 ? 2 : 3);
           }
           var ticking=false;
           window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; onScroll(); }); } },{ passive:true });
@@ -1366,7 +1370,7 @@
 
       <!-- Analytics: pinned while it scrolls, like Payments. Creator faces circle on orbit rings; the centre
            flips through the headline numbers; at the end the top five faces fly into a table. -->
-      <section id="anSection" data-screen-label="Analytics" style="position: relative; height: 660vh; height: calc(var(--vh, 1vh) * 660); background: #FFFFFF;">
+      <section id="anSection" data-screen-label="Analytics" style="position: relative; height: 660vh; height: calc(var(--vh, 1vh) * 660); margin-top: -100vh; margin-top: calc(var(--vh, 1vh) * -100); background: transparent;">
         <style>
           #anSection { --an-out: cubic-bezier(0.23,1,0.32,1); --an-move: cubic-bezier(0.77,0,0.175,1); --av: 40px; --slot: 36px; }
           .anPin { position: sticky; top: 0; height: 100vh; height: 100svh; height: calc(var(--vh, 1svh) * 100); padding-top: var(--nav-h, 52px); box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: center; }
@@ -1472,7 +1476,7 @@
             </div>
 
             <div class="anFlip">
-              <div class="anFace on" data-face="0">
+              <div class="anFace" data-face="0">
                 <h2 class="anHead"><span style="color: #ADADAD;">Know what every rupee</span> brings back</h2>
               </div>
               <div class="anFace" data-face="1" aria-hidden="true"><span class="anNum long" data-m="reach">0</span><p><i class="anLive" aria-hidden="true"></i>Total reach</p></div>
@@ -1614,7 +1618,9 @@
           function show(n){
             if(n===step) return;
             /* 0 headline alone, 1 orbit zooms out around it, 2-5 numbers and platforms, 6 table */
-            var was=step, wasFace=was<=1?0:was-1, face=n<=1?0:n-1; step=n; sec.setAttribute('data-step',n);
+            /* -1: not pinned yet (still sliding over Payments), nothing shown */
+            var fc=function(x){ return x<0?-1:x<=1?0:x-1; };
+            var was=step, wasFace=fc(was), face=fc(n); step=n; sec.setAttribute('data-step',n);
             sec.classList.toggle('orb', n>=1);
             faces.forEach(function(f,i){
               f.classList.toggle('on',i===face); f.classList.toggle('past',i<face);
@@ -1628,7 +1634,7 @@
             var r=sec.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
             if(r.top<vh*0.6) sec.classList.add('in');
             var span=sec.offsetHeight-vh, p=span>0 ? -r.top/span : 0;
-            show(Math.max(0,Math.min(6,Math.floor(p*7))));
+            show(r.top>1 ? -1 : Math.max(0,Math.min(6,Math.floor(p*7))));
           }
           var ticking=false;
           window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; onScroll(); }); } },{ passive:true });
