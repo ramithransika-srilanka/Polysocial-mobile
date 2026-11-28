@@ -1647,6 +1647,141 @@
         </script>
       </section>
 
+      <!-- Brand video (YouTube). Desktop shows the landscape video, mobile the Short.
+           The player loads about one screen before it is reached, starts muted when it
+           reaches the middle of the screen (browsers only autoplay muted video) and
+           pauses when scrolled away. "Tap for sound" unmutes; at the end a "Watch
+           again" cover hides YouTube's suggested videos. Video IDs: VID_IDS below. -->
+      <section id="vidSection" data-screen-label="Video" style="position: relative; background: #FFFFFF; padding: var(--sp-panel) 24px;">
+        <style>
+          #vidBox { position: relative; margin: 0 auto; width: min(100%, 380px, calc((100svh - 140px) * 9 / 16)); aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #F6F6F6; isolation: isolate; }
+          #vidPlayer, #vidPlayer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+          #vidSound { position: absolute; left: 50%; bottom: 72px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px 10px 13px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.94); color: #161616; font: 500 14px/1 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; box-shadow: 0 4px 18px rgba(0,0,0,0.28); transition: opacity 0.3s ease, transform 0.3s ease; }
+          #vidSound:hover { background: #FFFFFF; }
+          #vidSound:active { transform: translateX(-50%) scale(0.96); }
+          #vidSound[hidden], #vidEnd[hidden] { display: none; }
+          #vidEnd { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: #F6F6F6; }
+          #vidEnd button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px 12px 16px; border: 0; border-radius: 999px; background: #161616; color: #FFFFFF; font: 500 15px/1 'Inter', system-ui, sans-serif; cursor: pointer; }
+          @media (min-width: 768px) {
+            #vidSection { padding: var(--sp-panel) var(--edge) !important; }
+            #vidBox { width: min(100%, 1024px, calc((100vh - 180px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 24px; }
+            #vidSound { bottom: 64px; }
+          }
+        </style>
+        <div id="vidBox" class="ov-reveal">
+          <div id="vidPlayer"></div>
+          <button id="vidSound" type="button" hidden aria-label="Turn sound on">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+            Tap for sound
+          </button>
+          <div id="vidEnd" hidden>
+            <button type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              Watch again
+            </button>
+          </div>
+        </div>
+        <script>
+        /* Even spacing: Analytics centres its table in a full-height pinned stage, so it ends
+           with white space under the table that grows with screen height. Pull this section up
+           by exactly that much, so the gap from the table to the video equals the gap from the
+           video to the dark Community block (both --sp-panel, this section's padding). */
+        (function(){
+          var sec=document.getElementById('vidSection'), an=document.getElementById('anSection');
+          var pin=an&&an.querySelector('.anPin'), table=an&&an.querySelector('.anTable');
+          if(!sec||!pin||!table) return;
+          function fit(){
+            var spare=pin.getBoundingClientRect().bottom - table.getBoundingClientRect().bottom;
+            sec.style.marginTop = spare>0 ? (-Math.round(spare))+'px' : '';
+          }
+          fit();
+          window.addEventListener('resize',fit);
+          window.addEventListener('load',fit);
+          if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+        })();
+        (function(){
+          var VID_IDS = { desktop: 'OE5H7qSalJQ', mobile: 'UckLlCdu9rI' };
+          var box=document.getElementById('vidBox'), host=document.getElementById('vidPlayer');
+          var snd=document.getElementById('vidSound'), end=document.getElementById('vidEnd');
+          if(!box||!('IntersectionObserver' in window)) return;
+          var wide=window.matchMedia('(min-width: 768px)');
+          var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var player=null, ready=false, centred=false, visible=false, userPaused=false, ended=false, ourPause=false, soundOn=false, poll=0;
+
+          function loadApi(cb){
+            if(window.YT && window.YT.Player) return cb();
+            var prev=window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady=function(){ if(prev) prev(); cb(); };
+            var s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; s.async=true;
+            document.head.appendChild(s);
+          }
+          function build(){
+            var el=document.createElement('div'); host.innerHTML=''; host.appendChild(el);
+            ready=false; ended=false; end.hidden=true;
+            player=new YT.Player(el,{
+              host:'https://www.youtube-nocookie.com',
+              videoId: wide.matches ? VID_IDS.desktop : VID_IDS.mobile,
+              width:'100%', height:'100%',
+              playerVars:{ playsinline:1, mute: reduce?0:1, rel:0, modestbranding:1, iv_load_policy:3, controls:1, origin: location.origin },
+              events:{
+                onReady:function(){ ready=true; if(!reduce && !soundOn) player.mute(); sync(); },
+                onStateChange:onState
+              }
+            });
+          }
+          function sync(){
+            if(!ready) return;
+            if(centred && visible && !userPaused && !ended && !reduce){ player.playVideo(); }
+            else if(!visible){
+              var st=player.getPlayerState();
+              if(st===1||st===3){ ourPause=true; player.pauseVideo(); }
+            }
+          }
+          function showSound(){ snd.hidden = reduce || soundOn || !player || !player.isMuted(); }
+          function onState(e){
+            var S=YT.PlayerState;
+            if(e.data===S.PLAYING){
+              ended=false; end.hidden=true; userPaused=false; showSound();
+              clearInterval(poll); poll=setInterval(function(){ if(player && !player.isMuted()){ soundOn=true; snd.hidden=true; } },600);
+            } else {
+              clearInterval(poll);
+              if(e.data===S.PAUSED){ if(ourPause) ourPause=false; else userPaused=true; }
+              if(e.data===S.ENDED){ ended=true; snd.hidden=true; end.hidden=false; }
+            }
+          }
+          snd.addEventListener('click',function(){
+            if(!ready) return;
+            soundOn=true; player.unMute(); player.setVolume(100); snd.hidden=true;
+            userPaused=false; player.playVideo();
+          });
+          end.querySelector('button').addEventListener('click',function(){
+            if(!ready) return;
+            ended=false; userPaused=false; end.hidden=true;
+            player.seekTo(0,true); player.playVideo();
+          });
+
+          /* Load the player about one screen before it is reached. */
+          var nearIO=new IntersectionObserver(function(es){
+            if(es.some(function(e){ return e.isIntersecting; })){ nearIO.disconnect(); loadApi(build); }
+          },{ rootMargin:'100% 0px 100% 0px' });
+          nearIO.observe(box);
+          /* Play when the video covers the middle of the screen. */
+          new IntersectionObserver(function(es){
+            es.forEach(function(e){ centred=e.isIntersecting; }); sync();
+          },{ rootMargin:'-45% 0px -45% 0px' }).observe(box);
+          /* Pause once less than a quarter of it is on screen; a later return plays again. */
+          new IntersectionObserver(function(es){
+            es.forEach(function(e){ visible=e.isIntersecting && e.intersectionRatio>=0.25; });
+            if(!visible){ userPaused=false; }
+            sync();
+          },{ threshold:[0,0.25,0.5] }).observe(box);
+          /* Crossing the breakpoint (e.g. rotating a tablet) swaps landscape <-> Short. */
+          var onWide=function(){ if(player){ try{ player.destroy(); }catch(_){} player=null; build(); } };
+          if(wide.addEventListener) wide.addEventListener('change',onWide); else if(wide.addListener) wide.addListener(onWide);
+        })();
+        </script>
+      </section>
+
       <!-- 2. Community (bubble cascade, on the page background) -->
       <section data-screen-label="Community" style="position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 12px 0 var(--sp-panel); background: #161616; overflow: hidden;">
         <!-- Dark card. It is a fixed aspect box (mobile portrait / desktop 16:9,
