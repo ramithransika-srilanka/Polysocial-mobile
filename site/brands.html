@@ -1652,7 +1652,7 @@
            reaches the middle of the screen (browsers only autoplay muted video) and
            pauses when scrolled away. "Tap for sound" unmutes; at the end a "Watch
            again" cover hides YouTube's suggested videos. Video IDs: VID_IDS below. -->
-      <section id="vidSection" data-screen-label="Video" style="position: relative; background: #FFFFFF; padding: var(--sp-panel) 0;">
+      <section id="vidSection" data-screen-label="Video" style="position: relative; background: #FFFFFF; padding: var(--sp-panel) 0 0;">
         <style>
           #vidBox { position: relative; margin: 0 auto; width: 100%; max-height: calc(100svh - var(--nav-h, 52px)); aspect-ratio: 9 / 16; border-radius: 0; overflow: hidden; background: #F6F6F6; isolation: isolate; }
           #vidPlayer, #vidPlayer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
@@ -1684,8 +1684,9 @@
         <script>
         /* Even spacing: Analytics centres its table in a full-height pinned stage, so it ends
            with white space under the table that grows with screen height. Pull this section up
-           by exactly that much, so the gap from the table to the video equals the gap from the
-           video to the dark Community block (both --sp-panel, this section's padding). */
+           by exactly that much, so the gap from the table to the video is --sp-panel (this
+           section's top padding). On desktop the same gap sits below the video; on mobile the
+           video runs edge to edge straight into the dark Community block. */
         (function(){
           var sec=document.getElementById('vidSection'), an=document.getElementById('anSection');
           var pin=an&&an.querySelector('.anPin'), table=an&&an.querySelector('.anTable');
