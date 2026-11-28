@@ -1682,6 +1682,23 @@
           </div>
         </div>
         <script>
+        /* Even spacing: Analytics centres its table in a full-height pinned stage, so it ends
+           with white space under the table that grows with screen height. Pull this section up
+           by exactly that much, so the gap from the table to the video equals the gap from the
+           video to the dark Community block (both --sp-panel, this section's padding). */
+        (function(){
+          var sec=document.getElementById('vidSection'), an=document.getElementById('anSection');
+          var pin=an&&an.querySelector('.anPin'), table=an&&an.querySelector('.anTable');
+          if(!sec||!pin||!table) return;
+          function fit(){
+            var spare=pin.getBoundingClientRect().bottom - table.getBoundingClientRect().bottom;
+            sec.style.marginTop = spare>0 ? (-Math.round(spare))+'px' : '';
+          }
+          fit();
+          window.addEventListener('resize',fit);
+          window.addEventListener('load',fit);
+          if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+        })();
         (function(){
           var VID_IDS = { desktop: 'OE5H7qSalJQ', mobile: 'UckLlCdu9rI' };
           var box=document.getElementById('vidBox'), host=document.getElementById('vidPlayer');
