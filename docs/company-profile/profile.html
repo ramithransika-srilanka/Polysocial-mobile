@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polysocial — Company Profile 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --blue:#1548EB; --blue-50:#E8EDFD; --blue-800:#0A1F60;
+    --pink:#F433AB; --pink-50:#FEEBF7; --coral:#FF6B4A;
+    --ink:#121212; --grey:#6B6B6B; --line:#E6E6E6; --bg:#F6F6F6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:'Inter',Helvetica,Arial,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:20mm 18mm 18mm}
+  .page:last-child{page-break-after:auto}
+  h1{font-size:44pt;line-height:1.02;letter-spacing:-.03em;font-weight:700}
+  h2{font-size:26pt;line-height:1.08;letter-spacing:-.025em;font-weight:700;margin-bottom:6mm}
+  h3{font-size:12.5pt;font-weight:650;letter-spacing:-.01em;margin-bottom:1.5mm}
+  p{color:#333}
+  .eyebrow{font-size:8pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:3mm}
+  .lead{font-size:13pt;line-height:1.45;color:#222;max-width:150mm}
+  .muted{color:var(--grey)}
+  .blue{color:var(--blue)} .pink{color:var(--pink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm}
+  .card{background:var(--bg);border-radius:4mm;padding:6mm}
+  .card.blue-bg{background:var(--blue-50)} .card.pink-bg{background:var(--pink-50)}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:7mm;height:7mm;border-radius:50%;background:var(--blue);color:#fff;font-size:8.5pt;font-weight:700;margin-bottom:3mm}
+  .footer{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#999;border-top:1px solid var(--line);padding-top:2.5mm}
+  .logo-row{display:flex;align-items:center;gap:3mm;font-weight:700;font-size:15pt;letter-spacing:-.02em}
+  .logo-row img{width:10mm;height:10mm}
+  .pill{display:inline-block;padding:1.2mm 3.5mm;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:8.5pt;font-weight:500;margin:0 1.5mm 1.5mm 0}
+  ul.ticks{list-style:none}
+  ul.ticks li{padding-left:5mm;position:relative;margin-bottom:1.8mm;color:#333}
+  ul.ticks li:before{content:"";position:absolute;left:0;top:1.9mm;width:2mm;height:2mm;border-radius:50%;background:var(--pink)}
+  table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  td{padding:2.6mm 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{color:var(--grey);width:42mm}
+
+  /* cover */
+  .cover{padding:0;color:#fff;background:#0b0b18}
+  .cover .bg{position:absolute;inset:0;background:url(img/gradient.jpg) center/cover}
+  .cover .inner{position:relative;height:100%;padding:20mm 18mm;display:flex;flex-direction:column}
+  .cover h1{color:#fff;font-size:54pt;margin-top:auto}
+  .cover .tag{font-size:15pt;margin-top:6mm;opacity:.95;max-width:130mm;line-height:1.4}
+  .avatars{display:flex;margin-top:12mm}
+  .avatars img{width:20mm;height:20mm;border-radius:50%;object-fit:cover;object-position:50% 25%;border:1.2mm solid rgba(255,255,255,.9);margin-right:-4mm}
+  .cover .meta{margin-top:14mm;display:flex;justify-content:space-between;font-size:9pt;border-top:1px solid rgba(255,255,255,.35);padding-top:4mm;opacity:.9}
+
+  .photo{border-radius:4mm;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .stat{font-size:26pt;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .era{border-left:2px solid var(--line);padding:0 0 5mm 6mm;position:relative}
+  .era:before{content:"";position:absolute;left:-1.6mm;top:1mm;width:3mm;height:3mm;border-radius:50%;background:#bbb}
+  .era.now:before{background:var(--pink)}
+  .era .when{font-size:8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+  .chat{display:flex;flex-direction:column;gap:2mm}
+  .bubble{max-width:85%;padding:2.4mm 4mm;border-radius:4mm;font-size:9.5pt;background:#fff;border:1px solid var(--line)}
+  .bubble.me{align-self:flex-end;background:var(--blue);color:#fff;border-color:var(--blue)}
+  .camp{border-radius:4mm;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .camp .hero{height:36mm;background-size:cover;background-position:center}
+  .camp .body{padding:3.5mm 4mm;display:flex;gap:3mm;align-items:center}
+  .camp .body img{width:10mm;height:10mm;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}
+  .camp .t{font-weight:650;font-size:10pt;line-height:1.2}
+  .camp .s{font-size:8.5pt;color:var(--grey)}
+  .person{display:flex;gap:4mm;align-items:center}
+  .initials{width:14mm;height:14mm;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11pt;flex:none}
+  .back{background:var(--blue);color:#fff}
+  .back p,.back .muted{color:rgba(255,255,255,.85)}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="bg"></div>
+  <div class="inner">
+    <div class="logo-row"><img src="img/logo.svg" alt="">Polysocial</div>
+    <div style="margin-top:6mm;font-size:9pt;letter-spacing:.16em;text-transform:uppercase;opacity:.85">Company Profile · 2026</div>
+    <h1>Welcome to the creator economy.</h1>
+    <div class="tag">A marketplace for performance-based creator campaigns — monetizing word-of-mouth for brands, events and public figures.</div>
+    <div class="avatars">
+      <img src="img/av1.jpg"><img src="img/mic.jpg" style="object-position:50% 20%"><img src="img/luna.jpg" style="object-position:55% 25%"><img src="img/c-pickme.jpg" style="object-position:50% 30%"><img src="img/vip.jpg" style="object-position:48% 20%">
+    </div>
+    <div class="meta"><span>polysocial.cc</span><span>Hygge Industries (Pvt) Ltd · Sri Lanka</span></div>
+  </div>
+</section>
+
+<!-- 2. AT A GLANCE -->
+<section class="page">
+  <div class="eyebrow">01 · At a glance</div>
+  <h2>We turn reach into revenue.</h2>
+  <p class="lead">Polysocial is a marketplace where any brand, event or public figure can launch a campaign, gather interested creators, and pay for content based on the reach it actually earns.</p>
+
+  <div class="grid2" style="margin-top:10mm">
+    <div>
+      <h3>Who we are</h3>
+      <p>Polysocial is a brand of Hygge Industries (Pvt) Ltd, founded by a team of engineers from Sri Lanka. Together, we are building a global platform that helps brands sell across borders through content creators.</p>
+      <h3 style="margin-top:6mm">Our mission</h3>
+      <p>Every brand has a story worth telling. Our mission is to find and empower a community to make that story heard.</p>
+      <h3 style="margin-top:6mm">Our product is our platform</h3>
+      <p>A digital marketplace that handles the transaction between content creators and brands, plus a recommendation engine that helps brands build the right communities and helps creators earn more from campaigns in the industries they prefer.</p>
+    </div>
+    <div>
+      <table>
+        <tr><td>Legal entity</td><td>Hygge Industries (Pvt) Ltd</td></tr>
+        <tr><td>Brand</td><td>Polysocial</td></tr>
+        <tr><td>Headquarters</td><td>Sri Lanka</td></tr>
+        <tr><td>Category</td><td>Creator economy · Influencer &amp; UGC marketplace</td></tr>
+        <tr><td>Business model</td><td>Two-sided marketplace, performance-based payouts</td></tr>
+        <tr><td>Platforms connected</td><td>Facebook, Instagram, TikTok, LinkedIn, YouTube</td></tr>
+        <tr><td>Products</td><td>Creator mobile app · Brand campaign platform · Agency partner program</td></tr>
+        <tr><td>Website</td><td>polysocial.cc</td></tr>
+        <tr><td>Contact</td><td>support@polysocial.cc<br>+94 77 254 0134</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="photo" style="height:62mm;margin-top:10mm"><img src="img/people.jpg" style="object-position:50% 40%"></div>
+  <div class="footer"><span>Polysocial · Company Profile 2026</span><span>2</span></div>
+</section>
+
+<!-- 3. WHY NOW -->
+<section class="page">
+  <div class="eyebrow">02 · Why we exist</div>
+  <h2>Information is abundant.<br>Attention is limited.<br><span class="pink">The new edge is trust.</span></h2>
+
+  <div class="grid2" style="grid-template-columns:1.15fr .85fr;gap:10mm;margin-top:8mm">
+    <div>
+      <div class="era"><div class="when">20 years ago</div><h3>Information was enough</h3><p>Brands only had to pass on the information — a full-page newspaper ad with all the details. The customer learns about the product. Purchase happens.</p></div>
+      <div class="era"><div class="when">10 years ago</div><h3>Then attention was the key</h3><p>Social media and search engines became prominent. Ads everywhere, endless product info. The brands that shone were the ones grabbing attention consistently — with good content.</p></div>
+      <div class="era now" style="padding-bottom:0"><div class="when pink">Now</div><h3>Now, trust is the edge</h3><p>With AI, anybody can copy good content within minutes and grab the same attention. Good content is everywhere. The brands that win are the ones that can induce trust — the confidence to purchase.</p></div>
+
+      <div class="card blue-bg" style="margin-top:8mm">
+        <h3>A new middle layer is growing</h3>
+        <p>The spotlight has shifted to the content creator — the new layer between brands and their customers. Creators are trusted to represent brands, protect their image and build authentic connections with their community. Polysocial is the infrastructure for that layer.</p>
+      </div>
+    </div>
+    <div><div class="photo"><img src="img/middle.jpg" style="height:auto"></div><p class="muted" style="font-size:8pt;margin-top:2.5mm">Your brand → a community of content creators → your customers.</p></div>
+  </div>
+  <div class="footer"><span>Polysocial · Company Profile 2026</span><span>3</span></div>
+</section>
+
+<!-- 4. HOW IT WORKS -->
+<section class="page">
+  <div class="eyebrow">03 · How it works</div>
+  <h2>It's very uncomplicated.</h2>
+  <p class="lead">Brands set the brief and the budget. Creators pick the campaigns they like, post, and get paid for the reach their content earns.</p>
+
+  <h3 class="blue" style="margin:8mm 0 4mm">For brands</h3>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4mm">
+    <div class="card" style="padding:5mm"><div class="num">1</div><h3>Create an open campaign</h3><p>Define what you're promoting, what goes into each post and the format — video, photo, document or article.</p></div>
+    <div class="card" style="padding:5mm"><div class="num">2</div><h3>Set the budget</h3><p>A total budget plus the kind of creators you want, by market and industry. The budget is your maximum spend.</p></div>
+    <div class="card" style="padding:5mm"><div class="num">3</div><h3>Approve what you like</h3><p>Matching creators produce content. You approve the pieces you like; off-guideline content is auto-rejected.</p></div>
+    <div class="card" style="padding:5mm"><div class="num">4</div><h3>Let it run</h3><p>Creator payouts are automated, based on how each post performs. Leftover budget is refunded.</p></div>
+  </div>
+  <div class="grid2" style="grid-template-columns:1fr 58mm;gap:10mm;margin-top:8mm">
+    <div>
+      <h3 class="pink" style="margin-bottom:4mm">For creators</h3>
+      <div class="chat">
+        <div class="bubble">There are many open campaigns created by brands on our platform — choose the one you're interested in.</div>
+        <div class="bubble me">How do I know what to create?</div>
+        <div class="bubble">All the guidelines are inside the campaign. Create the content, post it on your profile and submit the link.</div>
+        <div class="bubble me">That's it?</div>
+        <div class="bubble">Yep. Once it's approved you start earning — based on the reach your content gets.</div>
+      </div>
+    </div>
+    <div>
+      <div style="height:90mm;overflow:hidden;border-radius:6mm;border:1px solid var(--line)"><img src="img/app.png" style="width:100%;display:block"></div>
+      <p class="muted" style="font-size:8pt;margin-top:2.5mm">The Polysocial creator app: AI-curated campaign recommendations, budgets, deadlines and a built-in wallet.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Polysocial · Company Profile 2026</span><span>4</span></div>
+</section>
+
+<!-- 5. FOR BRANDS -->
+<section class="page">
+  <div class="eyebrow">04 · Solutions for brands</div>
+  <h2>Turn your customers into content creators.</h2>
+  <p class="lead">Every customer who loves your product is a creator waiting to be activated — with an audience your ads never reach.</p>
+
+  <div class="grid2" style="grid-template-columns:1fr 1fr;gap:8mm;margin-top:9mm">
+    <div>
+      <div class="card" style="margin-bottom:4mm"><h3>It starts at checkout</h3><p>Each buyer is identified and personally invited to join your creator community, through various channels. A unique campaign is created for every customer — e.g. “Create an authentic review of your purchase and earn up to LKR 100,000.”</p></div>
+      <div class="card" style="margin-bottom:4mm"><h3>Hundreds of pieces of content, every week</h3><p>A steady stream of authentic UGC. Content that breaks your brand guidelines is automatically rejected.</p></div>
+      <div class="card"><h3>Know what every rupee brings back</h3><p>Total reach, engagement rate and creator count across every platform — with every creator's reach, engagement and payout accounted for.</p></div>
+    </div>
+    <div>
+      <div class="photo" style="height:84mm"><img src="img/luna.jpg" style="object-position:50% 30%"></div>
+      <h3 style="margin-top:6mm">Set your budget. Pay from it.</h3>
+      <div class="grid2" style="gap:4mm;margin-top:3mm">
+        <div class="card blue-bg"><h3>Pay for performance</h3><p>Payouts based on how content performs — CPM, the price per 1,000 views, on any platform.</p></div>
+        <div class="card pink-bg"><h3>Pay a flat fee</h3><p>Negotiate a fixed price per approved piece with each creator, using AI agents.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:9mm">Built for</h3>
+  <div style="margin-top:2mm">
+    <span class="pill">Commercial brands</span><span class="pill">Corporates</span><span class="pill">Organizations</span><span class="pill">Events</span><span class="pill">Public figures</span>
+  </div>
+  <div class="footer"><span>Polysocial · Company Profile 2026</span><span>5</span></div>
+</section>
+
+<!-- 6. LINKEDIN + AGENCIES -->
+<section class="page">
+  <div class="eyebrow">05 · More ways to grow</div>
+  <h2>LinkedIn UGC campaigns</h2>
+  <p class="lead">Build a community of professionals around your brand and become visible to the decision makers who matter — in any industry and any economy. You tell us the requirement; we run the campaign.</p>
+  <div class="grid3" style="margin-top:6mm;gap:4mm">
+    <div class="card" style="padding:4.5mm"><h3>Enterprise solutions</h3><p>Put your product in front of the buyers who make procurement decisions.</p></div>
+    <div class="card" style="padding:4.5mm"><h3>Customer case studies</h3><p>Customers who trust you tell the story in their own voice, on their own feed.</p></div>
+    <div class="card" style="padding:4.5mm"><h3>Employee testimonials</h3><p>Turn your team's day-to-day pride into content prospects actually read.</p></div>
+    <div class="card" style="padding:4.5mm"><h3>Competitor comparisons</h3><p>Head-to-head breakdowns from independent voices earn more trust than any deck.</p></div>
+    <div class="card" style="padding:4.5mm"><h3>Corporate events</h3><p>Creators drive registrations from the exact audience you want in the room.</p></div>
+    <div class="card blue-bg" style="padding:4.5mm"><h3>For professionals</h3><p>Experts and employees with a LinkedIn community can join as LinkedIn creators.</p></div>
+  </div>
+
+  <h2 style="margin-top:7mm">Partner program for agencies <span class="pill" style="vertical-align:middle;font-size:8pt;color:var(--pink);border-color:var(--pink)">Coming soon</span></h2>
+  <p class="lead">Marketing has many moving parts. Creators are one of them. We run that part, end to end — so agencies can focus on the brand.</p>
+  <div class="grid2" style="margin-top:6mm;gap:4mm">
+    <ul class="ticks">
+      <li><b>A vast creator network</b> — creators across every niche and market, matched to each client: one relationship instead of a hundred.</li>
+      <li><b>Automated payouts</b> — on time, at scale, rewarding performance. No invoices or manual transfers.</li>
+      <li><b>One analytics view</b> — every campaign across all social platforms, for every client, in a single dashboard.</li>
+    </ul>
+    <ul class="ticks">
+      <li><b>UGC &amp; brand ambassadors</b> — commission UGC and build long-term ambassadors from one place.</li>
+      <li><b>Enter new markets</b> — reach new audiences through creators who already live there.</li>
+      <li><b>For</b> digital, creative and media agencies, brand consultancies and growth shops.</li>
+    </ul>
+  </div>
+  <div class="card pink-bg" style="margin-top:3mm;padding:4.5mm"><p style="font-size:12pt;color:var(--ink)"><b>“AI will automate the work. It will never automate the taste.”</b> Creativity and judgment stay with the agency.</p></div>
+  <div class="footer"><span>Polysocial · Company Profile 2026</span><span>6</span></div>
+</section>
+
+<!-- 7. FOR CREATORS -->
+<section class="page">
+  <div class="eyebrow">06 · For creators</div>
+  <h2>Creators are about to become VIP.</h2>
+  <div class="photo" style="height:58mm"><img src="img/vip.jpg" style="object-position:50% 30%"></div>
+
+  <div class="grid2" style="margin-top:8mm;gap:8mm">
+    <div>
+      <h3>Get paid for your reach</h3>
+      <p>Join open brand campaigns, create content you love, and earn based on the reach you generate. Earn commission on every product your audience buys through you.</p>
+      <h3 style="margin-top:5mm">No follower minimums</h3>
+      <p>Follower count is no longer the biggest factor — the algorithm increasingly rewards reach and engagement.</p>
+      <h3 style="margin-top:5mm">We are calling for</h3>
+      <div style="margin-top:2mm"><span class="pill">Trendsetters</span><span class="pill">Baddies</span><span class="pill">Party people</span><span class="pill">Techies</span><span class="pill">Motorheads</span><span class="pill">Travel buddies</span></div>
+    </div>
+    <div>
+      <h3>Creator-first by design</h3>
+      <ul class="ticks" style="margin-top:2mm">
+        <li><b>Free to use.</b> No cost to join or submit to any campaign.</li>
+        <li><b>Private.</b> Brands never get access to a creator's social profiles — only read-only analytics for each submitted post, with consent.</li>
+        <li><b>Creators keep ownership.</b> Any brand use of content is stated up front and requires consent.</li>
+        <li><b>Guaranteed payout on approval</b>, plus performance bonuses where offered.</li>
+        <li><b>Fast payments.</b> Earnings land in the in-app wallet on approval; cash out once a day by gateway or bank transfer.</li>
+        <li><b>Fair budgets.</b> First come, first served, distributed proportionally and capped per creator.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Polysocial · Company Profile 2026</span><span>7</span></div>
+</section>
+
+<!-- 8. BUSINESS MODEL -->
+<section class="page">
+  <div class="eyebrow">07 · Business model &amp; pricing</div>
+  <h2>It's free to create any campaign.</h2>
+  <p class="lead">Simple, transparent and performance-based. Brands pay only for the content they approve, and the total budget is the maximum possible cost.</p>
+
+  <div class="grid3" style="margin-top:9mm">
+    <div class="card blue-bg"><div class="stat blue">0%</div><h3 style="margin-top:3mm">Platform fee for brands</h3><p>No fee to launch or run a campaign. Unused budget is refunded with no fee.</p></div>
+    <div class="card pink-bg"><div class="stat pink">10%</div><h3 style="margin-top:3mm">Creator commission</h3><p>Taken on each creator transaction, inclusive of all charges; deducted on cash-out.</p></div>
+    <div class="card"><div class="stat">3%</div><h3 style="margin-top:3mm">Gateway processing</h3><p>Only for campaigns funded through an online payment gateway — not bank transfers.</p></div>
+  </div>
+
+  <h3 style="margin-top:10mm">How the money moves</h3>
+  <table style="margin-top:2mm">
+    <tr><td>Escrow</td><td>The full campaign budget is held before the campaign begins and paid out as content is approved.</td></tr>
+    <tr><td>Approval window</td><td>If a brand doesn't approve or reject within 48 hours, payment may be auto-confirmed for guideline-compliant content. Disputes go to a platform inquiry.</td></tr>
+    <tr><td>Measurement</td><td>Performance pay is based on views measured through each social platform's official APIs via OAuth, within the scope the creator authorizes.</td></tr>
+    <tr><td>Content lifetime</td><td>Posts must stay online and public until the campaign ends to earn and keep payment.</td></tr>
+    <tr><td>Wallet</td><td>Creators cash out once per day by gateway or bank transfer. Bank details are used only for deposits.</td></tr>
+    <tr><td>Ownership</td><td>Creators own their content. Where raw content is requested and paid for, copyright transfers to the platform; it is never sold to third parties.</td></tr>
+    <tr><td>Creator incentives</td><td>Incentives are arranged for creators depending on their engagement with the platform.</td></tr>
+  </table>
+  <div class="footer"><span>Polysocial · Company Profile 2026</span><span>8</span></div>
+</section>
+
+<!-- 9. CAMPAIGNS + THOUGHT LEADERSHIP -->
+<section class="page">
+  <div class="eyebrow">08 · Campaigns on Polysocial</div>
+  <h2>Brand campaign pages</h2>
+  <p class="lead" style="font-size:11.5pt">Dedicated onboarding pages built on polysocial.cc to recruit creator communities for brands across categories.</p>
+  <div class="grid3" style="margin-top:7mm;gap:4mm">
+    <div class="camp"><div class="hero" style="background-image:url(img/c-celeste.jpg)"></div><div class="body"><img src="img/celeste-logo.png"><div><div class="t">Celeste Daily</div><div class="s">Customer review campaign</div></div></div></div>
+    <div class="camp"><div class="hero" style="background-image:url(img/c-carnage.jpg)"></div><div class="body"><img src="img/carnage-logo.png"><div><div class="t">Carnage</div><div class="s">Gym fit review campaign</div></div></div></div>
+    <div class="camp"><div class="hero" style="background-image:url(img/c-pickme.jpg)"></div><div class="body"><img src="img/pickme-logo.png"><div><div class="t">PickMe</div><div class="s">Ride review campaign</div></div></div></div>
+    <div class="camp"><div class="hero" style="background-image:url(img/c-kixi.jpg)"></div><div class="body"><img src="img/kixi-logo.png"><div><div class="t">Kixi Café</div><div class="s">Cozy corner photo campaign</div></div></div></div>
+    <div class="camp"><div class="hero" style="background-image:url(img/c-spa.jpg)"></div><div class="body"><img src="img/spa-logo.png"><div><div class="t">Spa Ceylon</div><div class="s">Glossy lip butter review</div></div></div></div>
+    <div class="camp" style="background:var(--blue);border-color:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:6mm"><div class="t" style="font-size:12pt">Creator maps</div><div style="font-size:9pt;opacity:.9;margin-top:2mm">Curated creator line-ups per brand, with personas, tiers, followers and reel breakdowns.</div></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:11mm">Ideas worth sharing</div>
+  <h3 style="font-size:15pt">Thought leadership from the Polysocial blog</h3>
+  <table style="margin-top:2mm">
+    <tr><td><b style="color:var(--ink)">Poverty of Trust</b></td><td>On the purpose of creator content — for the creator and for the viewer.</td></tr>
+    <tr><td><b style="color:var(--ink)">The Kumar Method</b></td><td>A retired accountant walked onto Instagram with zero followers and one idea: be the last thing the feed expects.</td></tr>
+    <tr><td><b style="color:var(--ink)">Reach vs. Followers</b></td><td>Follower count is no longer the game; algorithms favour reach and engagement.</td></tr>
+    <tr><td><b style="color:var(--ink)">Habibi Come to Dubai</b></td><td>How a catchy TikTok line became an unofficial, UGC-driven tourism campaign.</td></tr>
+    <tr><td><b style="color:var(--ink)">There is a new guy in town</b></td><td>The content creator as the new layer between brands and their customers.</td></tr>
+  </table>
+  <div class="footer"><span>Polysocial · Company Profile 2026</span><span>9</span></div>
+</section>
+
+<!-- 10. TEAM + CONTACT -->
+<section class="page back">
+  <div class="eyebrow" style="color:#fff;opacity:.8">09 · Team &amp; contact</div>
+  <h2 style="color:#fff">Built by engineers<br>from Sri Lanka.</h2>
+  <div class="grid3" style="margin-top:6mm;gap:4mm">
+    <div class="person"><div class="initials" style="background:#fff;color:var(--blue)">RH</div><div><b>Ramith Hewavithana</b><p style="font-size:8.5pt">Co-founder<br>BSc (Hons) Engineering, University of Moratuwa</p></div></div>
+    <div class="person"><div class="initials" style="background:#fff;color:var(--blue)">BW</div><div><b>Binal Weerasena</b><p style="font-size:8.5pt">Co-founder<br>BSc (Hons) Engineering, University of Moratuwa</p></div></div>
+    <div class="person"><div class="initials" style="background:#fff;color:var(--blue)">CW</div><div><b>Chathura Weerasinghe</b><p style="font-size:8.5pt">Co-founder<br>BSc (Hons) Engineering, University of Moratuwa</p></div></div>
+  </div>
+
+  <div class="photo" style="height:82mm;margin-top:12mm"><img src="img/crew.jpg" style="object-position:50% 35%"></div>
+
+  <div class="grid2" style="margin-top:12mm;gap:10mm">
+    <div>
+      <div style="font-size:24pt;font-weight:700;letter-spacing:-.02em;line-height:1.1">Grow your brand with us.</div>
+      <p style="margin-top:3mm">Interested? Let's talk — just drop a message.</p>
+    </div>
+    <table style="color:#fff">
+      <tr><td style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)">Web</td><td style="border-color:rgba(255,255,255,.25)">polysocial.cc</td></tr>
+      <tr><td style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)">Email</td><td style="border-color:rgba(255,255,255,.25)">support@polysocial.cc</td></tr>
+      <tr><td style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)">Phone</td><td style="border-color:rgba(255,255,255,.25)">+94 77 254 0134</td></tr>
+      <tr><td style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)">Creator app</td><td style="border-color:rgba(255,255,255,.25)">creator.app.polysocial.cc</td></tr>
+      <tr><td style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)">Location</td><td style="border-color:rgba(255,255,255,.25)">Sri Lanka</td></tr>
+    </table>
+  </div>
+  <div class="footer" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)"><span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial</span><span>10</span></div>
+</section>
+
+</body>
+</html>
