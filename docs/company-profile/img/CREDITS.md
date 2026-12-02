@@ -4,9 +4,6 @@ Strip photos (`img/px-<id>.jpg`) are from Pexels, free to use under the Pexels l
 
 | File | Page | Source |
 |---|---|---|
-| px-1367276.jpg | 2 | https://www.pexels.com/photo/1367276/ |
-| px-7803659.jpg | 2 | https://www.pexels.com/photo/7803659/ |
-| px-7481393.jpg | 2 | https://www.pexels.com/photo/7481393/ |
 | px-3756682.jpg | 3 | https://www.pexels.com/photo/3756682/ |
 | px-6255898.jpg | 3 | https://www.pexels.com/photo/6255898/ |
 | px-3811808.jpg | 3 | https://www.pexels.com/photo/3811808/ |
@@ -26,5 +23,7 @@ Strip photos (`img/px-<id>.jpg`) are from Pexels, free to use under the Pexels l
 | px-4623508.jpg | 8 | https://www.pexels.com/photo/4623508/ |
 | px-7652176.jpg | 8 | https://www.pexels.com/photo/7652176/ |
 | px-3184420.jpg | 8 | https://www.pexels.com/photo/3184420/ |
+
+Page 2 strip photos (`rc-*.jpg`) are from the polysocial.cc website assets (`src-assets/img/`).
 
 Cover and diagram avatars (`a1.png`–`a3.png`) are from the polysocial.cc home page.
