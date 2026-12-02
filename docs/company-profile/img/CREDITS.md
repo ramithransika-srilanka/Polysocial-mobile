@@ -26,4 +26,4 @@ Strip photos (`img/px-<id>.jpg`) are from Pexels, free to use under the Pexels l
 | px-7652176.jpg | 8 | https://www.pexels.com/photo/7652176/ |
 | px-3184420.jpg | 8 | https://www.pexels.com/photo/3184420/ |
 
-Cover and diagram avatars (`a1.png`–`a3.png`) are from the polysocial.cc home page.
+Cover avatars (`cr-*.jpg`) are Polysocial community creators, from `site/creator-map/celeste/avatars/`. Diagram avatars (`a1.png`–`a3.png`) are from the polysocial.cc home page.
