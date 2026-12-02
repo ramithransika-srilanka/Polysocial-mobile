@@ -74,6 +74,9 @@
 
   .eras > div{padding:0 6mm;border-left:1px solid var(--line);text-align:center}
   .eras > div:first-child{border-left:0}
+  .strip{position:absolute;left:0;right:0;top:0;height:40mm;display:flex}
+  .strip img{flex:1;min-width:0;height:100%;object-fit:cover;display:block}
+  .page.has-strip{padding-top:52mm}
   .big{font-size:76pt;line-height:.92;letter-spacing:-.05em;font-weight:700;color:var(--blue)}
 </style>
 </head>
@@ -90,7 +93,8 @@
 </section>
 
 <!-- 2 · Who we are -->
-<section class="page">
+<section class="page has-strip">
+  <div class="strip"><img src="img/s-group.jpg" style="object-position:50% 40%;flex:1.4"><img src="img/s-creator-phone.jpg" style="object-position:50% 30%;flex:1"><img src="img/s-podcast-wide.jpg" style="object-position:50% 40%;flex:1.3"></div>
   <div class="display">
     <span class="g">We are a</span> marketplace <span class="g">for</span> performance-based creator campaigns.
   </div>
@@ -116,24 +120,24 @@
 </section>
 
 <!-- 3 · Why now -->
-<section class="page">
-  <div class="display">
+<section class="page has-strip">
+  <div class="strip"><img src="img/s-portrait-1.jpg" style="object-position:50% 25%;flex:1"><img src="img/s-podcast.jpg" style="object-position:50% 40%;flex:1.3"><img src="img/s-portrait-bw.jpg" style="object-position:50% 25%;flex:1"></div>
+  <div class="display" style="font-size:30pt">
     <span class="g">We live in a world where</span> information is abundant <span class="g">and</span> attention is limited.<br>
     <span class="g">So, the new</span> edge is trust.
   </div>
-  <p class="body" style="margin-top:4mm">How brands win customers has changed twice in twenty years.</p>
 
-  <div class="steps" style="margin-top:10mm">
+  <div class="steps" style="margin-top:8mm">
     <div class="step" style="grid-template-columns:30mm 1fr"><span class="n" style="font-size:10pt">20 years ago</span><div><div class="h3">Information was enough</div><p>A full-page newspaper ad with all the details. The customer learns about the product, and the purchase happens.</p></div></div>
     <div class="step" style="grid-template-columns:30mm 1fr"><span class="n" style="font-size:10pt">10 years ago</span><div><div class="h3">Then attention was the key</div><p>Ads everywhere, endless product information. The brands that won grabbed attention consistently, with good content.</p></div></div>
     <div class="step" style="grid-template-columns:30mm 1fr"><span class="n b" style="font-size:10pt">Now</span><div><div class="h3">Now, trust is the edge</div><p>With AI, anyone can copy good content in minutes. The brands that win are the ones that give people the confidence to purchase.</p></div></div>
   </div>
 
-  <div style="margin-top:10mm">
+  <div style="margin-top:8mm">
     <div class="h2" style="font-size:18pt"><span class="g">A new</span> middle layer <span class="g">is growing</span></div>
-    <p class="body" style="margin-top:3mm">Your customers listen to the creators they follow. Creators have become the layer between your brand and your customers. Polysocial helps you build that layer: a community of content creators around your brand.</p>
+    <p class="body" style="margin-top:3mm">Your customers listen to the creators they follow. Polysocial helps you build that layer: a community of content creators around your brand.</p>
   </div>
-  <div style="margin-top:7mm">
+  <div style="margin-top:4mm">
     <svg class="layers" viewBox="0 0 170 60" width="170mm" height="60mm" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
     <defs><radialGradient id="gb" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FF8A6E"/><stop offset="1" stop-color="#FF6B4A"/></radialGradient>
     <clipPath id="av0"><circle r="3"/></clipPath>
@@ -186,7 +190,8 @@
 </section>
 
 <!-- 4 · How it works -->
-<section class="page">
+<section class="page has-strip">
+  <div class="strip"><img src="img/beach.jpg" style="object-position:50% 35%;flex:1"><img src="img/cook.jpg" style="object-position:50% 25%;flex:1"><img src="img/lip.jpg" style="object-position:50% 25%;flex:1"></div>
   <div class="display"><span class="g">It's very</span> uncomplicated.</div>
   <p class="body" style="margin-top:4mm">You set the brief and the budget. Creators pick up your campaign, post, and get paid for the reach their content earns.</p>
 
@@ -203,51 +208,42 @@
     <div class="step"><span class="n">04</span><div><div class="h3">Get paid for reach</div><p>Once you approve, they are paid from your budget, based on the reach they get.</p></div></div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:10mm;height:58mm">
-    <div class="photo"><img src="img/beach.jpg" style="object-position:50% 30%"></div>
-    <div class="photo"><img src="img/cook.jpg" style="object-position:50% 45%"></div>
-    <div class="photo"><img src="img/lip.jpg" style="object-position:50% 25%"></div>
-  </div>
   <div class="foot"><span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial</span></div>
 </section>
 
 <!-- 5 · For brands -->
-<section class="page">
-  <div class="display">Turn your customers <span class="g">into</span> content creators.</div>
-  <p class="body" style="margin-top:4mm">Every customer who loves your product is a creator waiting to be activated, with an audience your ads never reach. Polysocial turns each purchase into an invitation to create.</p>
+<section class="page has-strip">
+  <div class="strip"><img src="img/s-serum.jpg" style="object-position:50% 30%;flex:1"><img src="img/s-facewash.jpg" style="object-position:50% 25%;flex:1"><img src="img/s-icecream.jpg" style="object-position:50% 45%;flex:1"></div>
+  <div class="display" style="font-size:30pt">Turn your customers <span class="g">into</span> content creators.</div>
+  <p class="body" style="margin-top:4mm">Every customer who loves your product is a creator waiting to be activated, with an audience your ads never reach.</p>
 
-  <div class="h3" style="margin:9mm 0 2mm">From checkout to content</div>
+  <div class="h3" style="margin:7mm 0 1mm">From checkout to content</div>
   <div class="steps">
     <div class="step"><span class="n">01</span><div><div class="h3">A customer buys</div><p>It starts at checkout. We identify each buyer and reach them openly, through various channels.</p></div></div>
     <div class="step"><span class="n">02</span><div><div class="h3">They get a personal invitation</div><p>A unique campaign for every customer, with what to post, the deadline and what they can earn: "Create an authentic review of your purchase and earn up to LKR 100,000."</p></div></div>
     <div class="step"><span class="n">03</span><div><div class="h3">They create and post</div><p>Customers who accept share their purchase on their own socials, following your guidelines.</p></div></div>
-    <div class="step"><span class="n">04</span><div><div class="h3">You approve, they get paid</div><p>Content that breaks your brand guidelines is rejected automatically. Approved content is paid from your budget.</p></div></div>
+    <div class="step"><span class="n">04</span><div><div class="h3">You approve, they get paid</div><p>Off-guideline content is rejected automatically. Approved content is paid from your budget.</p></div></div>
   </div>
 
-  <div class="h3" style="margin:8mm 0 2mm">Set your budget. Pay from it.</div>
+  <div class="h3" style="margin:6mm 0 1mm">Set your budget. Pay from it.</div>
   <div class="steps two" style="display:grid;grid-template-columns:1fr 1fr;column-gap:12mm">
-    <div class="step" style="grid-template-columns:1fr"><div><div class="h3">Pay for performance</div><p>Payouts based on how each post performs. Pay by CPM, the price per 1,000 views, on any platform.</p></div></div>
+    <div class="step" style="grid-template-columns:1fr"><div><div class="h3">Pay for performance</div><p>Pay by CPM, the price per 1,000 views, on any platform.</p></div></div>
     <div class="step" style="grid-template-columns:1fr"><div><div class="h3">Pay a flat fee</div><p>A fixed price per approved piece, agreed with each creator through our AI agents.</p></div></div>
   </div>
 
-  <div class="h3" style="margin:8mm 0 2mm">What you get</div>
+  <div class="h3" style="margin:6mm 0 1mm">What you get</div>
   <div class="rows">
     <div><span class="k">Content</span><span>Hundreds of pieces of content every week, from a community of creators built around your brand</span></div>
         <div><span class="k">Reporting</span><span>Total reach, engagement rate and creators across all platforms, with every creator's reach and payout accounted for</span></div>
-    <div><span class="k">Built for</span><span>Commercial brands, corporates, organizations, events and public figures</span></div>
   </div>
   <div class="foot"><span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial</span></div>
 </section>
 
 <!-- 6 · Your creator community -->
-<section class="page">
+<section class="page has-strip">
+  <div class="strip"><img src="img/burger2.jpg" style="object-position:50% 40%;flex:1"><img src="img/s-grooming.jpg" style="object-position:50% 25%;flex:1"><img src="img/s-car.jpg" style="object-position:50% 35%;flex:1"></div>
   <div class="display"><span class="g">A creator community</span> built on trust.</div>
   <p class="body" style="margin-top:4mm">Your campaigns reach creators who are paid fairly and treated well, so they create content they are proud to post. You pay for reach, not follower counts.</p>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:9mm;height:52mm">
-    <div class="photo"><img src="img/burger2.jpg" style="object-position:50% 40%"></div>
-    <div class="photo"><img src="img/burger.jpg" style="object-position:50% 45%"></div>
-  </div>
 
   <div class="h3" style="margin:9mm 0 2mm">How you reward creators</div>
   <div class="steps two" style="display:grid;grid-template-columns:1fr 1fr;column-gap:12mm">
@@ -267,7 +263,8 @@
 </section>
 
 <!-- 8 · Pricing -->
-<section class="page">
+<section class="page has-strip">
+  <div class="strip"><img src="img/s-apps.jpg" style="object-position:50% 50%;flex:1.3"><img src="img/burger.jpg" style="object-position:50% 45%;flex:1"></div>
   <div class="display"><span class="b">It's free</span> <span class="g">to create</span> any campaign.</div>
   <p class="body" style="margin-top:4mm">You only pay for the content you approve, and the budget you set is the most it can ever cost.</p>
 
@@ -288,7 +285,8 @@
 </section>
 
 <!-- 9 · Team & contact -->
-<section class="page">
+<section class="page has-strip">
+  <div class="strip"><img src="img/s-portrait-2.jpg" style="object-position:50% 25%;flex:1"><img src="img/s-dancers.jpg" style="object-position:50% 55%;flex:1.3"><img src="img/s-portrait-3.jpg" style="object-position:50% 25%;flex:1"></div>
   <div class="display"><span class="g">Who</span> are we?</div>
   <p class="body" style="margin-top:4mm">Polysocial is a brand of Hygge Industries (Pvt) Ltd, founded by a team of engineers from Sri Lanka. Together, we are building a global platform that helps brands sell across borders through content creators.</p>
 
