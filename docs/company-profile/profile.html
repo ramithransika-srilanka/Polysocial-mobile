@@ -62,8 +62,9 @@
   .msg{max-width:78%;padding:2.6mm 4mm;border-radius:18px;font-size:9.5pt;font-weight:400;background:var(--surface);color:var(--ink);align-self:flex-start;border-bottom-left-radius:6px}
   .msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
 
-  .step{display:grid;grid-template-columns:9mm 1fr;gap:4mm;padding:3.6mm 0;border-top:1px solid var(--line)}
-  .step .n{width:7mm;height:7mm;border-radius:50%;background:var(--blue);color:#fff;font-size:8.5pt;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:.4mm}
+  .step{display:grid;grid-template-columns:8mm 1fr;gap:3mm;padding:3.6mm 0;border-top:1px solid var(--line)}
+  .steps .step:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .step .n{color:var(--grey);font-size:11.5pt;line-height:1.3;font-weight:500;font-variant-numeric:tabular-nums}
   .step p{color:var(--text-2);font-weight:400}
 
   .dot li{list-style:none;position:relative;padding-left:5mm;margin-bottom:2.2mm;color:var(--text-2);font-weight:400}
@@ -140,23 +141,17 @@
   <div class="display"><span class="g">It's very</span> uncomplicated.</div>
   <p class="body" style="margin-top:4mm">Brands set the brief and the budget. Creators pick the campaigns they like, post, and get paid for the reach their content earns.</p>
 
-  <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:12mm;margin-top:11mm">
-    <div>
-      <div class="step"><span class="n">1</span><div><div class="h3">Create an open campaign</div><p>Define what you're promoting, what goes into each post and the format: a video, a photo, a document or an article.</p></div></div>
-      <div class="step"><span class="n">2</span><div><div class="h3">Set the budget</div><p>Set the total budget and the kind of creators you want, by market and industry. The budget is your maximum cost.</p></div></div>
-      <div class="step"><span class="n">3</span><div><div class="h3">Approve what you like</div><p>Matching creators get to work. You approve the content you like. Content that breaks your guidelines is rejected automatically.</p></div></div>
-      <div class="step" style="border-bottom:1px solid var(--line)"><span class="n">4</span><div><div class="h3">Let it run</div><p>Creator payouts are automated, based on how each post performs. Any budget left over comes back to you.</p></div></div>
-    </div>
-    <div>
-      <div class="chat">
-        <div class="msg">There are many open campaigns created by brands on our platform.</div>
-        <div class="msg">You can choose which campaign you are interested in.</div>
-        <div class="msg me">How can I know what to create?</div>
-        <div class="msg">All the guidelines are mentioned inside the campaign. Create the content, upload it to your profile and submit the link.</div>
-        <div class="msg me">That's it?</div>
-        <div class="msg">Yep. Once the content is approved, you start earning, based on the reach you get.</div>
-      </div>
-    </div>
+  <div class="steps" style="display:grid;grid-template-columns:1fr 1fr;column-gap:12mm;margin-top:11mm">
+    <div class="h3" style="margin-bottom:3mm">For brands</div>
+    <div class="h3" style="margin-bottom:3mm">For creators</div>
+    <div class="step"><span class="n">01</span><div><div class="h3">Create an open campaign</div><p>Define what you're promoting, what goes into each post and the format.</p></div></div>
+    <div class="step"><span class="n">01</span><div><div class="h3">Choose a campaign</div><p>Browse the open campaigns created by brands and pick the one you're interested in.</p></div></div>
+    <div class="step"><span class="n">02</span><div><div class="h3">Set the budget</div><p>Choose the total budget and the kind of creators you want. It is your maximum cost.</p></div></div>
+    <div class="step"><span class="n">02</span><div><div class="h3">Follow the guidelines</div><p>Everything you need to know about what to create is inside the campaign.</p></div></div>
+    <div class="step"><span class="n">03</span><div><div class="h3">Approve what you like</div><p>Matching creators get to work. Content that breaks your guidelines is rejected automatically.</p></div></div>
+    <div class="step"><span class="n">03</span><div><div class="h3">Post and submit</div><p>Upload the content to your profile and submit the link.</p></div></div>
+    <div class="step"><span class="n">04</span><div><div class="h3">Let it run</div><p>Payouts are automated, based on how each post performs. Leftover budget comes back to you.</p></div></div>
+    <div class="step"><span class="n">04</span><div><div class="h3">Start earning</div><p>Once your content is approved, you earn based on the reach it gets.</p></div></div>
   </div>
 
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:10mm;height:58mm">
