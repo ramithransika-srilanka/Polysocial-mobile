@@ -63,7 +63,8 @@
   .msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
 
   .step{display:grid;grid-template-columns:8mm 1fr;gap:3mm;padding:3.6mm 0;border-top:1px solid var(--line)}
-  .steps .step:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .steps > .step:last-child{border-bottom:1px solid var(--line)}
+  .steps.two > .step:nth-last-child(2){border-bottom:1px solid var(--line)}
   .step .n{color:var(--grey);font-size:11.5pt;line-height:1.3;font-weight:500;font-variant-numeric:tabular-nums}
   .step p{color:var(--text-2);font-weight:400}
 
@@ -141,7 +142,7 @@
   <div class="display"><span class="g">It's very</span> uncomplicated.</div>
   <p class="body" style="margin-top:4mm">Brands set the brief and the budget. Creators pick the campaigns they like, post, and get paid for the reach their content earns.</p>
 
-  <div class="steps" style="display:grid;grid-template-columns:1fr 1fr;column-gap:12mm;margin-top:11mm">
+  <div class="steps two" style="display:grid;grid-template-columns:1fr 1fr;column-gap:12mm;margin-top:11mm">
     <div class="h3" style="margin-bottom:3mm">For brands</div>
     <div class="h3" style="margin-bottom:3mm">For creators</div>
     <div class="step"><span class="n">01</span><div><div class="h3">Create an open campaign</div><p>Define what you're promoting, what goes into each post and the format.</p></div></div>
@@ -165,33 +166,27 @@
 <!-- 5 · For brands -->
 <section class="page">
   <div class="display">Turn your customers <span class="g">into</span> content creators.</div>
+  <p class="body" style="margin-top:4mm">Every customer who loves your product is a creator waiting to be activated, with an audience your ads never reach. Polysocial turns each purchase into an invitation to create.</p>
 
-  <div style="display:grid;grid-template-columns:62mm 1fr;gap:11mm;margin-top:11mm">
-    <div class="photo" style="height:104mm"><img src="img/burger.jpg" style="object-position:50% 35%"></div>
-    <div>
-      <div class="h2" style="font-size:16pt"><span class="g">Every customer who loves your product is a</span> creator <span class="g">waiting to be activated, with an audience your ads never reach.</span></div>
-      <div class="h3" style="margin-top:7mm">It starts at checkout</div>
-      <p class="body" style="margin-top:1.5mm">Every buyer is personally invited to join your creator community, openly and through several channels. A unique campaign is created for every customer.</p>
-      <div class="h3" style="margin-top:5mm">Hundreds of pieces of content, every week</div>
-      <p class="body" style="margin-top:1.5mm">Content that breaks your brand guidelines is rejected automatically.</p>
-    </div>
+  <div class="h3" style="margin:9mm 0 2mm">From checkout to content</div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><div><div class="h3">A customer buys</div><p>It starts at checkout. We identify each buyer and reach them openly, through various channels.</p></div></div>
+    <div class="step"><span class="n">02</span><div><div class="h3">They get a personal invitation</div><p>A unique campaign for every customer, with what to post, the deadline and what they can earn: "Create an authentic review of your purchase and earn up to LKR 100,000."</p></div></div>
+    <div class="step"><span class="n">03</span><div><div class="h3">They create and post</div><p>Customers who accept share their purchase on their own socials, following your guidelines.</p></div></div>
+    <div class="step"><span class="n">04</span><div><div class="h3">You approve, they get paid</div><p>Content that breaks your brand guidelines is rejected automatically. Approved content is paid from your budget.</p></div></div>
   </div>
 
-  <div class="h2" style="margin-top:12mm"><span class="g">Set your budget.</span> Pay from it.</div>
-  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:5mm;margin-top:6mm">
-    <div class="band" style="padding:7mm;background:var(--blue-50)"><div class="h3">Pay for performance</div><p class="small" style="margin-top:1.5mm;font-size:9pt">Arrange creator payouts based on how their content performs. Pay by CPM, the price per 1,000 views, on any platform.</p></div>
-    <div class="band" style="padding:7mm"><div class="h3">Pay a flat fee</div><p class="small" style="margin-top:1.5mm;font-size:9pt">Agree a fixed price with each creator through our AI agents, paid from your total budget for every piece you approve.</p></div>
+  <div class="h3" style="margin:8mm 0 2mm">Set your budget. Pay from it.</div>
+  <div class="steps two" style="display:grid;grid-template-columns:1fr 1fr;column-gap:12mm">
+    <div class="step" style="grid-template-columns:1fr"><div><div class="h3">Pay for performance</div><p>Payouts based on how each post performs. Pay by CPM, the price per 1,000 views, on any platform.</p></div></div>
+    <div class="step" style="grid-template-columns:1fr"><div><div class="h3">Pay a flat fee</div><p>A fixed price per approved piece, agreed with each creator through our AI agents.</p></div></div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:10mm">
-    <div>
-      <div class="h3">Know what every rupee brings back</div>
-      <p class="body" style="margin-top:1.5mm">Total reach, engagement rate and creator count across all platforms, with every creator's reach, engagement and payout accounted for.</p>
-    </div>
-    <div>
-      <div class="h3" style="margin-bottom:3mm">This call is for</div>
-      <div class="tags"><span class="pill">Commercial brands</span><span class="pill">Corporates</span><span class="pill">Organizations</span><span class="pill">Events</span><span class="pill">Public figures</span></div>
-    </div>
+  <div class="h3" style="margin:8mm 0 2mm">What you get</div>
+  <div class="rows">
+    <div><span class="k">Content</span><span>Hundreds of pieces of content every week, from a community of creators built around your brand</span></div>
+        <div><span class="k">Reporting</span><span>Total reach, engagement rate and creators across all platforms, with every creator's reach and payout accounted for</span></div>
+    <div><span class="k">Built for</span><span>Commercial brands, corporates, organizations, events and public figures</span></div>
   </div>
   <div class="foot"><span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial</span></div>
 </section>
