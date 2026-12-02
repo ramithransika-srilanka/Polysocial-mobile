@@ -24,7 +24,7 @@
   .h3{font-size:11.5pt;line-height:1.3;letter-spacing:-.01em;font-weight:600}
   .g{color:var(--grey)}
   .b{color:var(--blue)}
-  .body{color:var(--text-2);font-weight:500;max-width:120mm}
+  .body{color:var(--text-2);font-weight:500}
   .small{font-size:8.5pt;color:var(--text-2);font-weight:500}
 
   /* site pills */
@@ -70,6 +70,9 @@
   .dot li b{color:var(--ink);font-weight:600}
   .dot li:before{content:"";position:absolute;left:0;top:2mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--blue)}
 
+  .eras > div{padding:0 7mm;border-left:1px solid var(--line)}
+  .eras > div:first-child{padding-left:0;border-left:0}
+  .eras > div:last-child{padding-right:0}
   .big{font-size:76pt;line-height:.92;letter-spacing:-.05em;font-weight:700;color:var(--blue)}
 </style>
 </head>
@@ -91,7 +94,7 @@
     <span class="g">We are a</span> marketplace <span class="g">for</span> performance-based creator campaigns.
   </div>
 
-  <div style="margin-top:12mm;max-width:130mm">
+  <div style="margin-top:12mm">
     <div>
       <p class="body" style="color:var(--ink);font-size:11pt;margin-bottom:7mm">Any brand, event or public figure can launch a campaign, gather interested creators and pay for content based on the reach it actually earns.</p>
       <div class="h3">Our mission</div>
@@ -118,21 +121,16 @@
     <span class="g">So, the new</span> edge is trust.
   </div>
 
-  <div class="band" style="margin-top:11mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7mm">
+  <div class="eras" style="margin-top:12mm;display:grid;grid-template-columns:1fr 1fr 1fr">
     <div><span class="pill">20 years ago</span><div class="h3" style="margin-top:3.5mm">Information was enough</div><p class="small" style="margin-top:1.5mm;font-size:9pt">A full-page newspaper ad with all the details. The customer learns about the product. Purchase happens.</p></div>
     <div><span class="pill">10 years ago</span><div class="h3" style="margin-top:3.5mm">Then attention was the key</div><p class="small" style="margin-top:1.5mm;font-size:9pt">Ads everywhere, endless product info. The brands that shone grabbed attention consistently, with good content.</p></div>
     <div><span class="pill out">Now</span><div class="h3 b" style="margin-top:3.5mm">Now, trust is the edge</div><p class="small" style="margin-top:1.5mm;font-size:9pt">With AI, anybody can copy good content in minutes. The brands that shine are the ones that give people the confidence to purchase.</p></div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:12mm;align-items:center">
-    <div>
+  <div style="margin-top:14mm">
       <div class="h2"><span class="g">A new</span> middle layer <span class="g">is growing</span></div>
       <p class="body" style="margin-top:4mm">The spotlight has shifted to the content creator, the new layer between brands and their customers. Creators are trusted to represent brands, protect their image and build real connections with their community. Polysocial is built for that layer.</p>
     </div>
-    <div style="position:relative;height:96mm">
-      <img src="img/middle.svg" style="height:100%;display:block;margin-left:-4mm">
-    </div>
-  </div>
   <div class="foot"><span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial</span></div>
 </section>
 
