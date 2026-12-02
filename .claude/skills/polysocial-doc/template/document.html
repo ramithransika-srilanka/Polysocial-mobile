@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polysocial document</title>
+<style>
+  /* Polysocial document design system: A4, white pages, Inter, two-tone headlines,
+     thin dividers, no boxes, no all caps. See ../SKILL.md for the rules. */
+  @page { size: A4; margin: 0; }
+  :root{
+    --blue:#1548EB; --blue-50:#E8EDFD; --coral:#FF6B4A;
+    --ink:#121212; --grey:#A0A0A0; --text-2:#717171;
+    --surface:#F6F6F6; --line:#E4E4E4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif;color:var(--ink);font-size:10pt;line-height:1.55;font-weight:400;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* page frame */
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:22mm 20mm 24mm}
+  .page:last-child{page-break-after:auto}
+  .page.has-strip{padding-top:52mm}
+  .foot{position:absolute;left:20mm;right:20mm;bottom:11mm;display:flex;justify-content:center;font-size:8pt;color:var(--text-2)}
+
+  /* type: hierarchy from weight and grey/black, not size alone */
+  .display{font-size:34pt;line-height:1.06;letter-spacing:-.035em;font-weight:600}
+  .h2{font-size:24pt;line-height:1.1;letter-spacing:-.03em;font-weight:600}
+  .h3{font-size:11.5pt;line-height:1.3;letter-spacing:-.01em;font-weight:600}
+  .g{color:var(--grey)}
+  .b{color:var(--blue)}
+  .body{color:var(--text-2)}
+  .small{font-size:8.5pt;color:var(--text-2)}
+  .section{margin:9mm 0 2mm}            /* small heading above a list */
+
+  /* cover: the polysocial.cc home hero, title + avatars only */
+  .cover{display:flex;flex-direction:column;padding:13mm 16mm}
+  .hero{margin:auto 0;text-align:center}
+  .hero .l{font-size:62pt;line-height:1.08;letter-spacing:-.04em;font-weight:600}
+  .hero .row{display:flex;align-items:center;justify-content:center;gap:8mm}
+  .av{display:flex}
+  .av img{width:23mm;height:23mm;border-radius:50%;border:1.1mm solid #fff;object-fit:cover;margin-left:-4mm}  /* never add box-shadow: iOS shows grey squares */
+  .av img:first-child{margin-left:0}
+
+  /* full-bleed photo strip at the top of a page: photos touch, square corners */
+  .strip{position:absolute;left:0;right:0;top:0;height:40mm;display:flex}
+  .strip img{flex:1;min-width:0;height:100%;object-fit:cover;display:block}
+
+  /* label / value list */
+  .rows > div{display:grid;grid-template-columns:38mm 1fr;gap:6mm;padding:3mm 0;border-top:1px solid var(--line)}
+  .rows > div:last-child{border-bottom:1px solid var(--line)}
+  .rows .k{color:var(--text-2)}
+  .rows .stack{display:block}           /* name above details, single column */
+
+  /* numbered steps: grey numbers, thin dividers. Add .two for side-by-side lists
+     (write the items interleaved: left 1, right 1, left 2, right 2 ...) */
+  .step{display:grid;grid-template-columns:8mm 1fr;gap:3mm;padding:3.6mm 0;border-top:1px solid var(--line)}
+  .steps > .step:last-child{border-bottom:1px solid var(--line)}
+  .steps.two{display:grid;grid-template-columns:1fr 1fr;column-gap:12mm}
+  .steps.two > .step:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .step .n{color:var(--grey);font-size:11.5pt;line-height:1.3;font-weight:500;font-variant-numeric:tabular-nums}
+  .step p{color:var(--text-2)}
+  .step.plain{grid-template-columns:1fr}  /* no number */
+  .step.label{grid-template-columns:30mm 1fr}  /* text label instead of a number, e.g. "20 years ago" */
+  .step.label .n{font-size:10pt}
+
+  /* big numbers separated by thin vertical lines */
+  .stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats > div{padding:6mm 6mm;border-left:1px solid var(--line)}
+  .stats > div:first-child{padding-left:0;border-left:0}
+  .stats > div:last-child{padding-right:0}
+</style>
+</head>
+<body>
+
+<!-- Cover: title and avatars only, nothing else -->
+<section class="page cover">
+  <div class="hero">
+    <div class="l g">Welcome to the</div>
+    <div class="row l"><div class="av"><img src="img/a1.png"><img src="img/a2.png"><img src="img/a3.png"></div><span>creator</span></div>
+    <div class="row l"><span>economy.</span></div>
+  </div>
+  <div class="foot"><span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial</span></div>
+</section>
+
+<!-- Content page with a photo strip, intro, facts list -->
+<section class="page has-strip">
+  <div class="strip"><img src="img/photo-1.jpg" style="object-position:50% 35%"><img src="img/photo-2.jpg" style="object-position:50% 35%"><img src="img/photo-3.jpg" style="object-position:50% 35%"></div>
+  <div class="display"><span class="g">We are a</span> marketplace <span class="g">for</span> performance-based creator campaigns.</div>
+  <p class="body" style="margin-top:4mm">One short intro paragraph, written to the reader (brands: "you", "your brand").</p>
+
+  <div class="h3 section">Section heading</div>
+  <div class="rows">
+    <div><span class="k">Label</span><span>Value text</span></div>
+    <div><span class="k">Label</span><span>Value text</span></div>
+  </div>
+  <div class="foot"><span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial</span></div>
+</section>
+
+<!-- Two matching processes side by side, rows aligned -->
+<section class="page">
+  <div class="display"><span class="g">It's very</span> uncomplicated.</div>
+  <div class="steps two" style="margin-top:10mm">
+    <div class="h3" style="margin-bottom:3mm">What you do</div>
+    <div class="h3" style="margin-bottom:3mm">What your creators do</div>
+    <div class="step"><span class="n">01</span><div><div class="h3">Step title</div><p>One or two lines.</p></div></div>
+    <div class="step"><span class="n">01</span><div><div class="h3">Step title</div><p>One or two lines.</p></div></div>
+    <div class="step"><span class="n">02</span><div><div class="h3">Step title</div><p>One or two lines.</p></div></div>
+    <div class="step"><span class="n">02</span><div><div class="h3">Step title</div><p>One or two lines.</p></div></div>
+  </div>
+
+  <div class="h3 section">Timeline</div>
+  <div class="steps">
+    <div class="step label"><span class="n">20 years ago</span><div><div class="h3">Title</div><p>Text.</p></div></div>
+    <div class="step label"><span class="n">Now</span><div><div class="h3">Title</div><p>Text.</p></div></div>
+  </div>
+  <div class="foot"><span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial</span></div>
+</section>
+
+<!-- Numbers, then the closing contact block (one column) -->
+<section class="page">
+  <div class="display"><span class="b">It's free</span> <span class="g">to create</span> any campaign.</div>
+  <div class="stats" style="margin-top:10mm">
+    <div><div class="h2 b">0%</div><div class="small" style="margin-top:1.5mm">Short explanation</div></div>
+    <div><div class="h2">15%</div><div class="small" style="margin-top:1.5mm">Short explanation</div></div>
+  </div>
+
+  <div class="display" style="font-size:30pt;margin-top:16mm"><span class="g">Interested?</span> Let's talk.</div>
+  <div class="rows" style="margin-top:8mm">
+    <div><span class="k">Phone</span><span class="b">+94 772 540 134</span></div>
+    <div><span class="k">Email</span><span class="b">support@polysocial.cc</span></div>
+    <div><span class="k">Web</span><span class="b">polysocial.cc</span></div>
+    <div><span class="k">Location</span><span>Sri Lanka</span></div>
+  </div>
+  <div class="foot"><span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial</span></div>
+</section>
+
+</body>
+</html>
