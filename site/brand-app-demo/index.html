@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex">
+<title>Take a tour of the Polysocial Brand App</title>
+<meta name="description" content="A guided tour of the Polysocial brand app: create a creator campaign step by step, with the Patty Pop demo account.">
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400.woff2) format('woff2');}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500.woff2) format('woff2');}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600.woff2) format('woff2');}
+:root{--ink:#121212;--grey:#717171;--line:#ececec;--blue:#1548eb;--blue-d:#123bbd;--font:Inter,-apple-system,system-ui,sans-serif;
+  --page:1200px;--k:calc(1200 / 1440);--ease:cubic-bezier(.16,1,.3,1);}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+body{font-family:var(--font);color:var(--ink);background:#fff;min-width:1280px;}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;}
+a{color:inherit;}
+
+/* ---------- page head ---------- */
+.head{max-width:var(--page);margin:0 auto;padding:40px 0 28px;}
+.head .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--grey);text-decoration:none;margin-bottom:18px;}
+.head .back:hover{color:var(--ink);}
+.head h1{font-size:40px;line-height:46px;font-weight:600;letter-spacing:-.02em;}
+.head p{margin-top:10px;font-size:16px;line-height:24px;color:var(--grey);}
+
+/* ---------- campaign type menu (above the window) ---------- */
+.ctl{max-width:var(--page);margin:0 auto 14px;display:flex;align-items:center;justify-content:flex-end;gap:10px;position:relative;z-index:10;}
+.ctl>span{font-size:14px;color:var(--grey);}
+.dd{position:relative;}
+.dd-btn{height:40px;padding:0 14px 0 16px;border-radius:100px;box-shadow:inset 0 0 0 1px #d9d9d9;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff;transition:background .2s ease;}
+.dd-btn:hover{background:#f6f6f6;}
+.dd-btn em{font-style:normal;font-weight:400;color:var(--grey);}
+.dd-btn svg{width:16px;height:16px;transition:transform .2s ease;}
+.dd.open .dd-btn svg{transform:rotate(180deg);}
+.dd-menu{position:absolute;right:0;top:calc(100% + 8px);width:340px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #ececec,0 16px 40px rgba(18,18,18,.14);
+  opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .18s ease,transform .18s var(--ease);}
+.dd.open .dd-menu{opacity:1;transform:none;pointer-events:auto;}
+.dd-menu button{width:100%;display:grid;grid-template-columns:1fr 18px;align-items:center;gap:2px 10px;padding:10px 12px;border-radius:10px;text-align:left;}
+.dd-menu button:hover{background:#f6f6f6;}
+.dd-menu b{font-size:14px;line-height:20px;font-weight:600;}
+.dd-menu small{grid-column:1;font-size:13px;line-height:18px;color:var(--grey);}
+.dd-menu i{grid-row:1 / span 2;grid-column:2;color:var(--blue);opacity:0;}
+.dd-menu button[aria-checked="true"] i{opacity:1;}
+.dd-menu i svg{width:18px;height:18px;display:block;}
+
+/* ---------- browser window ---------- */
+.win{position:relative;max-width:var(--page);margin:0 auto;border-radius:12px;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 24px 60px rgba(18,18,18,.16);}
+.bar{height:46px;display:grid;grid-template-columns:120px 1fr 120px;align-items:center;padding:0 14px;background:#f6f6f6;border-bottom:1px solid #e2e2e2;}
+.lights{display:flex;gap:8px;}
+.lights i{width:12px;height:12px;border-radius:100px;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.15);}
+.lights i:nth-child(2){background:#febc2e;}.lights i:nth-child(3){background:#28c840;}
+.url{justify-self:center;width:min(520px,100%);height:30px;border-radius:8px;background:#e9e9ea;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#3c3c43;}
+.url svg{width:11px;height:11px;}
+.bar .tools{justify-self:end;display:flex;gap:14px;color:#8a8a8e;}
+.bar .tools svg{width:16px;height:16px;display:block;}
+.screen{position:relative;width:var(--page);height:750px;overflow:hidden;background:#fff;}
+.screen iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--k));}
+
+/* ---------- tour layer (inside the window) ---------- */
+.tour{position:absolute;inset:0;z-index:5;}
+.tour.busy{cursor:progress;}
+.spot{position:absolute;border-radius:14px;box-shadow:0 0 0 9999px rgba(18,18,18,.38);outline:2px solid #fff;outline-offset:3px;pointer-events:none;
+  transition:left .45s var(--ease),top .45s var(--ease),width .45s var(--ease),height .45s var(--ease),opacity .3s ease;}
+.spot.full{left:0!important;top:0!important;width:100%!important;height:100%!important;outline-color:transparent;border-radius:0;box-shadow:none;background:rgba(18,18,18,.38);}
+.spot.off{opacity:0;}
+.card{position:absolute;width:320px;padding:18px 18px 14px;border-radius:16px;background:var(--blue);color:#fff;box-shadow:0 18px 44px rgba(21,72,235,.35);
+  transition:left .45s var(--ease),top .45s var(--ease),opacity .25s ease,transform .25s ease;}
+.card.hide{opacity:0;transform:translateY(6px);pointer-events:none;}
+.card .lbl{font-size:12px;line-height:16px;font-weight:500;opacity:.75;}
+.card h3{margin-top:4px;font-size:16px;line-height:22px;font-weight:600;}
+.card p{margin-top:6px;font-size:14px;line-height:20px;opacity:.92;}
+.card .row{margin-top:14px;display:flex;align-items:center;gap:8px;}
+.card .ct{font-size:12px;opacity:.75;margin-right:auto;}
+.card .b{height:32px;padding:0 14px;border-radius:100px;font-size:13px;font-weight:600;transition:background .2s ease,transform .15s ease;}
+.card .b:active{transform:scale(.96);}
+.card .b.sec{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);}
+.card .b.sec:hover{background:rgba(255,255,255,.12);}
+.card .b.pri{background:#fff;color:var(--blue);}
+.card .b[disabled]{opacity:.45;pointer-events:none;}
+.card.big{width:380px;padding:28px 28px 20px;text-align:center;}
+.card.big img{width:56px;height:56px;border-radius:100px;margin:0 auto 14px;display:block;border:2px solid rgba(255,255,255,.6);}
+.card.big h3{font-size:22px;line-height:28px;letter-spacing:-.01em;}
+.card.big p{margin-top:10px;}
+.card.big .row{justify-content:center;margin-top:20px;}
+.card.big .ct{position:absolute;left:28px;bottom:20px;}
+.card.big .row .b{height:40px;padding:0 22px;font-size:14px;}
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:6;pointer-events:none;opacity:0;
+  transition:left .6s var(--ease),top .6s var(--ease),opacity .25s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));}
+.cursor.on{opacity:1;}
+.cursor svg{width:22px;height:22px;display:block;transition:transform .12s ease;}
+.cursor.down svg{transform:scale(.82);}
+.cursor::after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:100px;background:rgba(21,72,235,.35);transform:scale(0);opacity:0;}
+.cursor.down::after{animation:tap .45s ease-out;}
+@keyframes tap{0%{transform:scale(.3);opacity:1;}100%{transform:scale(2.2);opacity:0;}}
+
+/* ---------- step description (under the window) ---------- */
+.desc{max-width:var(--page);margin:28px auto 96px;}
+.prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;}
+.prog button{height:28px;display:flex;align-items:flex-end;padding:0;}
+.prog button i{display:block;width:100%;height:4px;border-radius:100px;background:#e4e4e4;overflow:hidden;position:relative;transition:background .3s ease;}
+.prog button i b{position:absolute;inset:0;width:0;background:var(--blue);border-radius:100px;transition:width .45s var(--ease);}
+.prog button:hover i{background:#d4d4d4;}
+.prog button.done i b{width:100%;}
+.prog button.on i b{width:var(--p,0%);}
+.dmain{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start;}
+.dmain .num{font-size:14px;line-height:20px;font-weight:500;color:var(--blue);}
+.dmain h2{margin-top:6px;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.015em;}
+.dmain p{margin-top:12px;font-size:16px;line-height:26px;color:#414141;}
+.dmain ul{margin-top:12px;padding-left:20px;font-size:16px;line-height:26px;color:#414141;}
+.dmain li+li{margin-top:4px;}
+.nav{display:flex;gap:10px;padding-top:26px;}
+.nav button{height:44px;padding:0 22px;border-radius:100px;font-size:15px;font-weight:600;transition:background .2s ease,transform .15s ease,opacity .2s ease;}
+.nav button:active{transform:scale(.97);}
+.nav .sec{box-shadow:inset 0 0 0 1px #d9d9d9;}
+.nav .sec:hover{background:#f6f6f6;}
+.nav .pri{background:var(--blue);color:#fff;}
+.nav .pri:hover{background:var(--blue-d);}
+.nav button[disabled]{opacity:.4;pointer-events:none;}
+.fade{animation:fade .35s var(--ease);}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.spot,.card,.cursor,.prog b{transition:none!important;}.fade{animation:none;}}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <a class="back" href="/brands">← Polysocial for brands</a>
+  <h1>Take a tour of the Polysocial Brand App</h1>
+  <p>See how a brand creates a creator campaign on Polysocial, from the first brief to going live. Everything here is a demo: no real campaign, payment or creator is involved.</p>
+</header>
+
+<div class="ctl"><span>Campaign type</span>
+  <div class="dd" id="dd"><button class="dd-btn" id="dd-btn" aria-haspopup="menu" aria-expanded="false"></button><div class="dd-menu" id="dd-menu" role="menu"></div></div>
+</div>
+
+<section class="win" aria-label="The Polysocial brand app, running the tour">
+  <div class="bar">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="url"><svg viewBox="0 0 12 14" fill="#3c3c43" aria-hidden="true"><path d="M2 6V4a4 4 0 018 0v2h.5A1.5 1.5 0 0112 7.5v5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 010 12.5v-5A1.5 1.5 0 011.5 6H2zm1.5 0h5V4a2.5 2.5 0 00-5 0v2z"/></svg>brand.app.polysocial.cc</div>
+    <div class="tools" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12M7 9l5-5 5 5M5 14v5h14v-5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+  </div>
+  <div class="screen">
+    <iframe id="app" src="app/index.html#/active" title="Polysocial brand app (demo)" tabindex="-1"></iframe>
+    <div class="tour" id="tour">
+      <div class="spot full" id="spot"></div>
+      <div class="cursor" id="cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.7L10 18.5z" fill="#121212" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      <div class="card hide" id="card" role="dialog" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="desc" aria-label="About this step">
+  <div class="prog" id="prog"></div>
+  <div class="dmain">
+    <div id="dtext"></div>
+    <div class="nav"><button class="sec" id="dback">Back</button><button class="pri" id="dnext">Next step</button></div>
+  </div>
+</section>
+
+<script>
+/* ===================================================================
+   The tour. The window holds a copy of the real brand app (app/), on a
+   Patty Pop demo account. The tour drives it from here: it types, clicks
+   and moves through the app the way a brand would.
+   9 main steps (described under the window); each has sub-steps, shown
+   by the card inside the window. Both Next buttons go through the whole
+   tour; the bar under the window jumps to any main step.
+   =================================================================== */
+const K=1200/1440;
+const $=id=>document.getElementById(id);
+const frame=$('app'), tourEl=$('tour'), spot=$('spot'), card=$('card'), cur=$('cursor');
+let W=null, D=null;                 // the app's window and document
+let fast=false;                     // replaying to reach a step: no animation
+let token=0;                        // bumps on every jump, so stale actions stop
+const sleep=ms=>new Promise(r=>setTimeout(r,fast?0:ms));
+const q=s=>D.querySelector(s);
+const ev=c=>W.eval(c);
+
+/* ---------- moving the app ---------- */
+function go(hash){W.history.replaceState(null,'',hash);ev('closeCampaignDrawer();route()');}
+function setCR(patch){ev('CR=Object.assign(crNew(),'+JSON.stringify(patch)+');CR.pop=null;crSave()');}
+async function until(fn,ms=6000){const t=Date.now();while(!fn()){if(Date.now()-t>ms) return;await new Promise(r=>setTimeout(r,60));}}
+function rectOf(el){const r=el.getBoundingClientRect();return {x:r.left*K,y:r.top*K,w:r.width*K,h:r.height*K};}
+async function reveal(el){
+  const r=el.getBoundingClientRect(), vh=W.innerHeight-80;   // keep clear of the sticky action bar
+  if(r.top<70||r.bottom>vh){W.scrollBy({top:r.top-Math.max(90,(vh-r.height)/2),behavior:fast?'instant':'smooth'});await sleep(450);}
+}
+async function point(el){
+  if(fast) return;
+  await reveal(el);const r=rectOf(el);
+  cur.classList.add('on');cur.style.left=(r.x+r.w/2)+'px';cur.style.top=(r.y+r.h/2)+'px';await sleep(650);
+}
+async function click(sel){
+  const el=typeof sel==='string'?q(sel):sel;if(!el) return;
+  await point(el);
+  if(!fast){cur.classList.add('down');await sleep(140);cur.classList.remove('down');}
+  el.click();await sleep(250);
+}
+async function type(sel,text,speed=16){
+  const el=q(sel);if(!el) return;
+  await point(el);el.focus({preventScroll:true});
+  const put=v=>{el.value=v;el.dispatchEvent(new W.Event('input',{bubbles:true}));};
+  if(fast){put(text);return;}
+  for(let i=1;i<=text.length;i++){put(text.slice(0,i));await new Promise(r=>setTimeout(r,speed));}
+  el.blur();
+}
+async function submit(sel){const f=q(sel);if(!f) return;f.dispatchEvent(new W.Event('submit',{bubbles:true,cancelable:true}));await sleep(200);}
+
+/* ---------- the three tours ---------- */
+const TYPES={
+  'open-performance':{label:'Open campaign',fee:'Performance fee',access:'open',pay:'flat',
+    brief:'Launch the new Double Smash burger for students and young professionals in Colombo, aged 18-30. Film the first bite and the cheese pull, and tell people what makes it worth the queue. The Patty Pop wrapper must be visible in every video. Fun, hungry and honest. Instagram Reels and TikTok.',
+    photos:[{name:'double-smash.jpg',src:'img/ppMeal.jpg'},{name:'first-bite.jpg',src:'img/ppBite.jpg'}],
+    product:'Patty Pop is launching the Double Smash. Say what it is, who it’s for and what creators must show.',
+    budget:{total:'300000',base:'3000',per1k:'1500',max:'50000'}},
+  'invite-flat':{label:'Invite only campaign',fee:'Flat fee',access:'invite',pay:'flat',
+    brief:'Combo Tuesdays at Patty Pop: two combo meals for the price of one, every Tuesday in Colombo. Bring a friend, fill the table and film the moment the trays land. The Patty Pop wrapper must be visible in every video. Warm, fun and real. Instagram Reels.',
+    photos:[{name:'combo-tuesday.jpg',src:'img/ppMeal.jpg'}],
+    product:'Patty Pop wants Combo Tuesdays to fill the tables. Say what the offer is and what creators must show.',
+    budget:{fee:'25000',count:'6'}},
+  'invite-performance':{label:'Invite only campaign',fee:'Performance fee',access:'invite',pay:'performance',
+    brief:'Spicy Pop Wings are back and hotter than ever, for spice lovers aged 18-30 in Colombo. Film your first bite and your honest reaction to the heat. The Patty Pop box must be visible in every video. Bold, funny and honest. TikTok and Instagram Reels.',
+    photos:[{name:'spicy-pop-wings.jpg',src:'img/ppBite.jpg'},{name:'combo.jpg',src:'img/ppMeal.jpg'}],
+    product:'Patty Pop is bringing back the Spicy Pop Wings. Say what it is, who it’s for and what creators must show.',
+    budget:{total:'200000',base:'5000',per1k:'2000',max:'60000'}},
+};
+let TYPE='open-performance';
+const sec=s=>()=>q(s)?.closest('.dcard');
+const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
+
+function buildSteps(kind){
+  const T=TYPES[kind], invite=T.access==='invite', perf=T.pay==='performance'||!invite, B=T.budget;
+  const base={brief:T.brief,files:T.photos,access:T.access,pay:T.pay};
+  const designed={...base,sent:true,ready:0,version:2,approved:true,creatorsOk:true};
+  const funded={...designed,...B};
+  const steps=[
+ {t:'Start a campaign',
+  d:`<p>Patty Pop is signed in to the brand app. <b>Active campaigns</b> lists every campaign that’s live right now, with what it pays, how much of the budget is spent and how many creators have joined.</p><p>A new campaign starts as a request: the blue button at the top right.</p>`,
+  pre:{hash:'#/active',cr:{}},
+  subs:[
+   {big:1,h:'Create a campaign with Patty Pop',p:`${T.label} · ${T.fee}. Follow a brand from a one-line brief to a scheduled campaign.`,next:'Let’s go'},
+   {el:()=>q('.cardwrap'),h:'Your live campaigns',p:'Each card shows what it pays, the budget spent so far and the creators who joined.'},
+   {el:()=>q('a.btn-pri[href="#/create"]'),h:'Request a new campaign',p:'Every campaign starts here.',act:()=>click('a.btn-pri[href="#/create"]')}]},
+ {t:'Write the brief',
+  d:`<p>The request has 4 steps: <b>Basics, Details${invite?' & creators':''}, Budget</b> and <b>Go live</b>. It starts with the brief, written in your own words: what you’re promoting, the goal, who it’s for, what must be shown and the tone.</p><p>Add product photos and they become the campaign cover. You don’t write a title: Polysocial writes it from the brief.</p>`,
+  pre:{hash:'#/create/basics',cr:{}},
+  subs:[
+   {el:()=>q('.cr-steps'),h:'4 steps, every time',p:'Basics, Details, Budget and Go live. You can always go back to an earlier step.'},
+   {el:sec('textarea[data-crf="brief"]'),h:'Write the brief',p:T.product,run:()=>type('textarea[data-crf="brief"]',T.brief)},
+   {el:()=>q('.cr-files'),h:'Add product photos',p:'They become the cover of the campaign.',run:async()=>{await point(q('.cr-add'));ev(`CR.files=${JSON.stringify(T.photos)};crSave();crRender()`);await sleep(300);}}]},
+ {t:'Choose who joins',
+  d:`<p>Polysocial designs the campaign from your brief, and you comment on it (hiring an expert strategist is coming soon).</p><ul><li><b>Open campaign:</b> any creator on Polysocial can join.</li><li><b>Invite only:</b> you pick the creators on the Polysocial creator map.</li></ul><p>${invite?'Patty Pop wants to choose its creators for this one, so it’s invite only.':'Patty Pop wants as many creators as possible on the launch, so it’s open.'} Then set when it goes live and when it ends, and send the request.</p>`,
+  pre:{hash:'#/create/basics',cr:{brief:T.brief,files:T.photos}},
+  subs:[
+   {el:sec('[data-f="design"]'),h:'Who designs it?',p:'“We’ll design it”: Polysocial prepares the design and you comment on it.'},
+   {el:sec('[data-f="access"]'),h:'Who can join?',p:invite?'Patty Pop picks Invite only: you choose the creators.':'Patty Pop keeps it open, so every creator can join.',run:()=>click(`[data-f="access"][data-v="${T.access}"]`)},
+   {el:sec('[data-crf="start"]'),h:'Pick the dates',p:'Go live a week from today and run for three weeks.'},
+   {el:()=>q('#cr-next'),h:'Send the request',p:'Polysocial starts on the design right away.',act:()=>click('#cr-next')}]},
+ {t:'Review the design',
+  d:`<p>Polysocial turns the brief into a full campaign design, ready for creators: a title, the hook, a second-by-second script, the deliverable, the platforms, who it’s best suited for, what must be visible and the call to action.</p><p>Everything is written from your brief, so a clear brief gives a clear design.</p>`,
+  pre:{hash:'#/create/details',cr:{...base,sent:true,ready:'soon'}},
+  subs:[
+   {el:()=>q('.cr-prep')||q('.cr-doc'),h:'Preparing the design',p:'It takes a moment.',run:()=>until(()=>q('.cr-doc'),fast?0:6000).then(()=>fast&&(ev('CR.ready=0;crRender()')))},
+   {el:()=>q('.cr-doc .cr-sec'),h:'Title, written for you',p:'Your photos on top, then the title and the brief.'},
+   {el:()=>q('.cr-beats')?.closest('.cr-sec'),h:'A script creators can follow',p:'What to show, second by second.'},
+   {el:()=>[...D.querySelectorAll('.cr-doc .cr-sec')].find(s=>/Best suited for/.test(s.textContent)),h:'Best suited for',p:'Ages, cities and audiences, picked up from the brief.'}]},
+ {t:'Comment and approve',
+  d:`<p>Every section of the design has a comment button. Comments open over the section they’re about, and <b>Request edits</b> sends them to Polysocial, who answers with a new version.</p><p>When the design is right, resolve the comments and <b>approve</b> it.</p>`,
+  pre:{hash:'#/create/details',cr:{...base,sent:true,ready:0}},
+  subs:[
+   {el:()=>q('[data-k="hook"]')?.closest('.cr-sec'),h:'Comment on any section',p:'Patty Pop wants a stronger hook.',
+    run:async()=>{await click('.cr-cbtn[data-k="hook"]');await type('#cr-reply','Can the hook open on the first bite?',22);await submit('form[data-k="hook"]');}},
+   {el:()=>q('[data-cr="edits"]'),h:'Request edits',p:'Your open comments go to Polysocial.',act:async()=>{await click('[data-cr="edits"]');if(fast) ev('CR.version=2;CR.threads.hook.msgs.push({who:"ps",text:"Updated in version 2."});crSave();crRender()');}},
+   {el:()=>q('.cr-ver'),h:'Version 2 is back',p:'Polysocial replied on your comment.',run:async()=>{await until(()=>/Version 2/.test(q('.cr-ver')?.textContent||''),fast?0:4000);await click('.cr-pin[data-k="hook"]');}},
+   {el:()=>q('.cr-pop'),h:'Resolve the comment',p:'Happy with the change? Resolve it.',act:()=>click('[data-cr="resolve"]')},
+   {el:()=>q('[data-cr="approve"]'),h:'Approve the design',p:invite?'Next, pick the creators.':'On to the budget.',act:()=>click('[data-cr="approve"]')}]},
+  ];
+  if(invite) steps.push(
+ {t:'Pick the creators',
+  d:`<p>Invite-only campaigns add a <b>Creators</b> tab to the design: the Polysocial creator map. Every creator is on it with their followers, audience, location, persona and price.</p><p>Filter, compare and add the creators you want. Only they are invited to the campaign.</p>`,
+  pre:{hash:'#/create/creators',cr:{...base,sent:true,ready:0,version:2,approved:true}},
+  subs:[
+   {el:()=>q('.cr-seg'),h:'Design and Creators',p:'Invite-only campaigns get a second tab.'},
+   {el:()=>q('.cr-map')?.closest('.dcard'),h:'The Polysocial creator map',p:'Filter by audience, location, persona and price, then add creators to your list.',run:()=>sleep(1200)},
+   {el:()=>q('[data-cr="creators-ok"]'),h:'Continue with your creators',p:'On to the budget.',act:()=>click('[data-cr="creators-ok"]')}]});
+  steps.push(
+ {t:'Set the budget',
+  d:invite&&!perf
+   ?`<p>On a flat-fee campaign every creator gets the same fixed price for each post you approve. The budget is simply the fee times the number of creators.</p><ul><li><b>Flat fee per content:</b> what one approved post earns.</li><li><b>Creators:</b> how many you’re inviting.</li></ul>`
+   :`<p>${invite?'Patty Pop pays its invited creators on performance: ':'Creators on an open campaign earn '}a base price for every post you approve, plus performance pay for every 1,000 views it gets.</p><ul><li><b>Total budget:</b> the most this campaign can ever cost.</li><li><b>Base price:</b> paid for each approved post.</li><li><b>Performance pricing:</b> paid per 1,000 views.</li><li><b>Max earning:</b> the most a single post can earn.</li></ul>`,
+  pre:{hash:'#/create/budget',cr:designed},
+  subs:[
+   ...(invite?[{el:sec('[data-f="pay"]'),h:'How creators are paid',p:perf?'Performance fee: a base price plus pay per 1,000 views.':'Flat fee: a fixed price for every approved post.',run:()=>click(`[data-f="pay"][data-v="${T.pay}"]`)}]:[]),
+   ...(invite&&!perf
+    ?[{el:()=>q('.cr-3'),h:'Fee and creators',p:`${rs(B.fee)} a post for ${B.count} creators: ${rs(B.fee*B.count)} in total.`,
+       run:async()=>{await type('[data-crf="fee"]',B.fee,90);await type('[data-crf="count"]',B.count,120);}}]
+    :[{el:()=>q('[data-crf="total"]')?.closest('.fl'),h:'Total budget',p:`${rs(B.total)} for the campaign.`,run:()=>type('[data-crf="total"]',B.total,90)},
+      {el:()=>q('.cr-2'),h:'Pay per post and per view',p:`${rs(B.base)} per post, ${rs(B.per1k)} per 1,000 views, up to ${rs(B.max)} a post.`,
+       run:async()=>{await type('[data-crf="base"]',B.base,90);await type('[data-crf="per1k"]',B.per1k,90);await type('[data-crf="max"]',B.max,90);}}])]},
+ {t:'Fund it',
+  d:`<p>Fund the campaign from your brand budget, or send a bank transfer and upload the slip.</p><p>The budget is held while the campaign runs and paid out only for content you approve. Whatever isn’t spent comes back to you.</p>`,
+  pre:{hash:'#/create/budget',cr:funded},
+  subs:[
+   {el:sec('[data-f="fund"]'),h:'Allocate from your brand budget',p:'Or pay by bank transfer and upload the slip.'},
+   {el:()=>q('#cr-alloc'),h:'What’s left',p:'Available, minus this campaign, is what stays free for the next one.'},
+   {el:()=>q('#cr-next'),h:'Continue',p:'One last step.',act:()=>click('#cr-next')}]},
+ {t:'Go live',
+  d:`<p>Check the go-live date, and see the campaign exactly as creators will see it in the Polysocial app.</p><p>Need a change? <b>Request edits</b> on any section. Otherwise accept the terms and <b>confirm</b>.</p>`,
+  pre:{hash:'#/create/golive',cr:funded},
+  subs:[
+   {el:()=>q('.cr-date')?.closest('.dcard'),h:'Go-live date',p:'Change it any time before you confirm.'},
+   {el:()=>q('[data-cr="view-as"]'),h:'View as creator',p:'See what creators will see.',act:()=>click('[data-cr="view-as"]')},
+   {el:()=>D.getElementById('cd-panel'),h:'What creators see',p:'Pay, best suited for, the brief and your brand, in the creator app.',act:async()=>{ev('closeCampaignDrawer()');await sleep(400);}},
+   {el:sec('#cr-terms'),h:'Accept the terms',p:'',run:()=>click('#cr-terms')},
+   {el:()=>q('#cr-next'),h:'Confirm & go live',p:'',act:()=>click('#cr-next')}]},
+ {t:'It’s scheduled',
+  d:`<p>That’s it. The campaign is scheduled and goes live on its date. ${invite?'The creators you picked get their invites':'Creators join'}, post and submit their content, and you approve what goes out and pay only for that.</p><p>Want this for your brand? <a href="/brand-access"><b>Get early access</b></a>.</p>`,
+  pre:{hash:'#/create/done',cr:{...funded,terms:true,scheduled:true}},
+  subs:[
+   {el:()=>q('.cr-done'),h:'Scheduled to go live',p:'You can still view it as a creator or request edits.'},
+   {big:1,h:'That’s the Polysocial Brand App',p:'From brief to a scheduled campaign, in a few minutes. Try another campaign type from the menu above the window.',next:'Start again',restart:1}]});
+  return steps;
+}
+let S=buildSteps(TYPE), FLAT=[];
+const reflat=()=>{FLAT=S.flatMap((m,mi)=>m.subs.map((s,si)=>({mi,si})));};
+reflat();
+let pos={mi:0,si:0};
+
+
+/* ---------- drawing ---------- */
+function drawDesc(){
+  const m=S[pos.mi];
+  $('dtext').innerHTML=`<div class="fade"><div class="num">Step ${pos.mi+1} of ${S.length}</div><h2>${m.t}</h2>${m.d}</div>`;
+  [...$('prog').children].forEach((b,i)=>{b.classList.toggle('done',i<pos.mi);b.classList.toggle('on',i===pos.mi);
+    b.style.setProperty('--p',((pos.si+1)/S[i].subs.length*100)+'%');});
+  $('dback').disabled=pos.mi===0;
+  $('dnext').textContent=pos.mi===S.length-1?'Start again':'Next step';
+}
+function placeCard(sub,r){
+  const n=FLAT.findIndex(f=>f.mi===pos.mi&&f.si===pos.si)+1;
+  card.className='card'+(sub.big?' big':'');
+  card.innerHTML=(sub.big?`<img src="app/img/pattypop.png" alt="">`:`<div class="lbl">${S[pos.mi].t}</div>`)+
+    `<h3>${sub.h}</h3>${sub.p?`<p>${sub.p}</p>`:''}<div class="row"><span class="ct">${n} / ${FLAT.length}</span>`+
+    (sub.big?'':`<button class="b sec" data-t="back"${n===1?' disabled':''}>Back</button>`)+`<button class="b pri" data-t="next">${sub.next||'Next'}</button></div>`;
+  const SW=1200,SH=750,cw=card.offsetWidth,ch=card.offsetHeight,g=14;
+  let x,y;
+  if(!r){x=(SW-cw)/2;y=(SH-ch)/2;}
+  else if(r.y+r.h+g+ch<SH-8){x=r.x+r.w/2-cw/2;y=r.y+r.h+g;}
+  else if(r.y-g-ch>8){x=r.x+r.w/2-cw/2;y=r.y-g-ch;}
+  else if(r.x+r.w+g+cw<SW-8){x=r.x+r.w+g;y=r.y+r.h/2-ch/2;}
+  else {x=r.x-g-cw;y=r.y+r.h/2-ch/2;}
+  card.style.left=Math.max(12,Math.min(SW-cw-12,x))+'px';card.style.top=Math.max(12,Math.min(SH-ch-12,y))+'px';
+}
+async function show(){
+  const sub=S[pos.mi].subs[pos.si];
+  const el=sub.el&&sub.el();
+  if(el){await reveal(el);const r=rectOf(el),p=8;
+    spot.className='spot';Object.assign(spot.style,{left:r.x-p+'px',top:r.y-p+'px',width:r.w+2*p+'px',height:r.h+2*p+'px'});
+    placeCard(sub,{x:r.x-p,y:r.y-p,w:r.w+2*p,h:r.h+2*p});}
+  else {spot.className='spot full';placeCard(sub,null);}
+}
+
+/* ---------- running ---------- */
+async function enter(t){
+  const sub=S[pos.mi].subs[pos.si];
+  card.classList.add('hide');tourEl.classList.add('busy');
+  if(sub.run){spot.className='spot off';await sub.run();}
+  if(t!==token) return;
+  cur.classList.remove('on');tourEl.classList.remove('busy');
+  drawDesc();await show();
+}
+async function jump(mi,si=0){
+  const t=++token;fast=true;pos={mi,si:0};
+  const m=S[mi];
+  setCR(Object.fromEntries(Object.entries(m.pre.cr).map(([k,v])=>[k,v==='soon'?Date.now()+1800:v])));
+  W.scrollTo(0,0);go(m.pre.hash);
+  await new Promise(r=>setTimeout(r,30));
+  for(let i=0;i<si;i++){const s=m.subs[i];if(s.run) await s.run();if(s.act) await s.act();if(t!==token) return;}
+  fast=false;pos={mi,si};drawDesc();await enter(t);
+}
+async function next(){
+  const sub=S[pos.mi].subs[pos.si];
+  if(sub.restart) return jump(0,1);
+  const t=++token;
+  if(sub.act){card.classList.add('hide');spot.className='spot off';tourEl.classList.add('busy');await sub.act();if(t!==token) return;}
+  if(pos.si<S[pos.mi].subs.length-1) pos.si++;
+  else if(pos.mi<S.length-1) pos={mi:pos.mi+1,si:0};
+  await enter(t);
+}
+function back(){
+  if(pos.si>0) return jump(pos.mi,pos.si-1);
+  if(pos.mi>0) return jump(pos.mi-1,S[pos.mi-1].subs.length-1);
+}
+
+card.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b) return;b.dataset.t==='next'?next():back();});
+$('dnext').onclick=()=>pos.mi===S.length-1?jump(0,1):jump(pos.mi+1);
+$('dback').onclick=()=>jump(Math.max(0,pos.mi-1));
+function drawProg(){
+  $('prog').innerHTML=S.map((m,i)=>`<button aria-label="Step ${i+1}: ${m.t}" title="${i+1}. ${m.t}"><i><b></b></i></button>`).join('');
+  [...$('prog').children].forEach((b,i)=>b.onclick=()=>jump(i));
+}
+drawProg();
+
+/* ---------- campaign type menu ---------- */
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+function drawMenu(){
+  const T=TYPES[TYPE];
+  $('dd-btn').innerHTML=`${T.label} <em>· ${T.fee}</em>${CHEV}`;
+  $('dd-menu').innerHTML=Object.entries(TYPES).map(([k,t])=>`<button role="menuitemradio" aria-checked="${k===TYPE}" data-type="${k}"><b>${t.label}</b><small>${t.fee}</small><i>${TICK}</i></button>`).join('');
+}
+function setMenu(open){$('dd').classList.toggle('open',open);$('dd-btn').setAttribute('aria-expanded',open);}
+$('dd-btn').onclick=e=>{e.stopPropagation();setMenu(!$('dd').classList.contains('open'));};
+$('dd-menu').onclick=e=>{const b=e.target.closest('[data-type]');if(!b) return;setMenu(false);setType(b.dataset.type);};
+document.addEventListener('click',()=>setMenu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape') setMenu(false);});
+function setType(t){
+  if(!TYPES[t]) return;
+  TYPE=t;S=buildSteps(t);reflat();drawMenu();drawProg();
+  history.replaceState(null,'','#'+t);
+  if(W) jump(0,0);
+}
+drawMenu();
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight') next();if(e.key==='ArrowLeft') back();});
+
+frame.addEventListener('load',async()=>{
+  W=frame.contentWindow;D=frame.contentDocument;
+  D.documentElement.style.overflowX='hidden';
+  await until(()=>q('.cardwrap'),3000);
+  const t=location.hash.slice(1);
+  if(TYPES[t]&&t!==TYPE){TYPE=t;S=buildSteps(t);reflat();drawMenu();drawProg();}
+  jump(0,0);
+});
+</script>
+</body>
+</html>
