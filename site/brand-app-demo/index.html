@@ -240,6 +240,8 @@ const TYPES={
     launch:{title:'Spicy Pop Wings are back',cover:'ppBite',coverSrc:'img/ppBite.jpg',plats:['tiktok','insta'],joined:10,approved:16,base:5000,per1k:500,max:40000,total:400000}},
 };
 let TYPE='open-performance';
+/* Flows offered in the menu. The invite-only tours are built and tested but hidden for now. */
+const SHOWN=['open-performance'];
 const sec=s=>()=>q(s)?.closest('.dcard');
 const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
 const ADM='#/campaign/ppnew/admin/';
@@ -387,7 +389,7 @@ function buildSteps(kind){
    {hash:ADM+'details',launch:'decided'},[
    {el:sec('.tiles'),h:'Track performance',p:'Content submitted, waiting, approved and total views.',run:()=>click(menu('details'))},
    {el:sec('.adm-budget'),h:'Budget and cost',p:'Spent and remaining, then the cost per post, per 1,000 reach and per engagement.'},
-   {big:1,h:`That’s how you run an ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them. Pick another flow from Select Demo Flow, above the window.',next:'Start again',restart:1}])];
+   {big:1,h:`That’s how you run an ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them.',next:'Start again',restart:1}])];
 
   const steps=[
    {t:'Create a campaign',d:`<p>Patty Pop writes a brief, comments on the design Polysocial makes from it, ${invite?'picks the creators, ':''}sets the budget and schedules the campaign.</p>`,parts:create},
@@ -529,7 +531,7 @@ const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function drawMenu(){
   const T=TYPES[TYPE];
   $('dd-btn').innerHTML=`${T.label} <em>· ${T.fee}</em>${CHEV}`;
-  $('dd-menu').innerHTML=Object.entries(TYPES).map(([k,t])=>`<button role="menuitemradio" aria-checked="${k===TYPE}" data-type="${k}"><b>${t.label}</b><small>${t.fee}</small><i>${TICK}</i></button>`).join('');
+  $('dd-menu').innerHTML=Object.entries(TYPES).filter(([k])=>SHOWN.includes(k)).map(([k,t])=>`<button role="menuitemradio" aria-checked="${k===TYPE}" data-type="${k}"><b>${t.label}</b><small>${t.fee}</small><i>${TICK}</i></button>`).join('');
 }
 function setMenu(open){$('dd').classList.toggle('open',open);$('dd-btn').setAttribute('aria-expanded',open);}
 $('dd-btn').onclick=e=>{e.stopPropagation();setMenu(!$('dd').classList.contains('open'));};
@@ -537,7 +539,7 @@ $('dd-menu').onclick=e=>{const b=e.target.closest('[data-type]');if(!b) return;s
 document.addEventListener('click',()=>setMenu(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape') setMenu(false);});
 function setType(t){
-  if(!TYPES[t]) return;
+  if(!SHOWN.includes(t)) return;
   TYPE=t;S=buildSteps(t);reflat();drawMenu();drawProg();
   history.replaceState(null,'','#'+t);
   if(W) jump(0,0);
@@ -550,7 +552,8 @@ frame.addEventListener('load',async()=>{
   D.documentElement.style.overflowX='hidden';
   await until(()=>q('.cardwrap'),3000);
   const t=location.hash.slice(1);
-  if(TYPES[t]&&t!==TYPE){TYPE=t;S=buildSteps(t);reflat();drawMenu();drawProg();}
+  if(SHOWN.includes(t)&&t!==TYPE){TYPE=t;S=buildSteps(t);reflat();drawMenu();drawProg();}
+  if(location.hash!=='#'+TYPE) history.replaceState(null,'','#'+TYPE);
   jump(0,0);
 });
 </script>
