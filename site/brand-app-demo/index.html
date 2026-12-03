@@ -26,7 +26,7 @@ a{color:inherit;}
 .head p{margin-top:10px;font-size:16px;line-height:24px;color:var(--grey);}
 
 /* ---------- campaign type menu (above the window) ---------- */
-.ctl{max-width:var(--page);margin:0 auto 14px;display:flex;align-items:center;justify-content:flex-end;gap:10px;position:relative;z-index:10;}
+.ctl{max-width:var(--page);margin:0 auto 14px;display:flex;align-items:center;justify-content:flex-start;gap:10px;position:relative;z-index:10;}
 .ctl>span{font-size:14px;color:var(--grey);}
 .dd{position:relative;}
 .dd-btn{height:40px;padding:0 14px 0 16px;border-radius:100px;box-shadow:inset 0 0 0 1px #d9d9d9;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff;transition:background .2s ease;}
@@ -34,7 +34,7 @@ a{color:inherit;}
 .dd-btn em{font-style:normal;font-weight:400;color:var(--grey);}
 .dd-btn svg{width:16px;height:16px;transition:transform .2s ease;}
 .dd.open .dd-btn svg{transform:rotate(180deg);}
-.dd-menu{position:absolute;right:0;top:calc(100% + 8px);width:340px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #ececec,0 16px 40px rgba(18,18,18,.14);
+.dd-menu{position:absolute;left:0;top:calc(100% + 8px);width:340px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #ececec,0 16px 40px rgba(18,18,18,.14);
   opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .18s ease,transform .18s var(--ease);}
 .dd.open .dd-menu{opacity:1;transform:none;pointer-events:auto;}
 .dd-menu button{width:100%;display:grid;grid-template-columns:1fr 18px;align-items:center;gap:2px 10px;padding:10px 12px;border-radius:10px;text-align:left;}
@@ -139,7 +139,7 @@ a{color:inherit;}
   <h1>Take a tour of the Polysocial Brand App</h1>
 </header>
 
-<div class="ctl"><span>Campaign type</span>
+<div class="ctl"><span>Select Demo Flow</span>
   <div class="dd" id="dd"><button class="dd-btn" id="dd-btn" aria-haspopup="menu" aria-expanded="false"></button><div class="dd-menu" id="dd-menu" role="menu"></div></div>
 </div>
 
@@ -387,7 +387,7 @@ function buildSteps(kind){
    {hash:ADM+'details',launch:'decided'},[
    {el:sec('.tiles'),h:'Track performance',p:'Content submitted, waiting, approved and total views.',run:()=>click(menu('details'))},
    {el:sec('.adm-budget'),h:'Budget and cost',p:'Spent and remaining, then the cost per post, per 1,000 reach and per engagement.'},
-   {big:1,h:`That’s how you run an ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them. Try another campaign type from the menu above the window.',next:'Start again',restart:1}])];
+   {big:1,h:`That’s how you run an ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them. Pick another flow from Select Demo Flow, above the window.',next:'Start again',restart:1}])];
 
   const steps=[
    {t:'Create a campaign',d:`<p>Patty Pop writes a brief, comments on the design Polysocial makes from it, ${invite?'picks the creators, ':''}sets the budget and schedules the campaign.</p>`,parts:create},
