@@ -48,12 +48,30 @@
   .head h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
   .head .brandLine { margin: 6px 0 0; color: var(--faint); font-size: 14px; letter-spacing: .02em; }
   .head .meta { margin: 6px 0 0; color: var(--muted); font-size: 14px; font-weight: 500; }
+  .head .meta span { white-space: nowrap; }
   .head .meta span::before { content: "•"; margin: 0 7px; color: var(--faint); }
   .joined { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 3px 12px 3px 4px; border-radius: 999px;
     background: var(--accent-soft); color: var(--accent-text); font-size: 14px; font-weight: 600; }
   .faces { display: inline-flex; }
   .faces img { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent-soft); object-fit: cover; }
   .faces img + img { margin-left: -8px; }
+  /* Language picker under the joined pill: a native select, styled as a quiet pill. */
+  .lang { position: relative; display: flex; width: fit-content; margin: 12px auto 0; }
+  .lang__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lang select { appearance: none; -webkit-appearance: none; margin: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text);
+    font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; padding: 7px 34px 7px 34px; cursor: pointer; }
+  .lang select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .lang::before, .lang::after { content: ""; position: absolute; top: 50%; pointer-events: none; background: var(--muted); }
+  /* Globe on the left, chevron on the right. */
+  .lang::before { left: 12px; width: 16px; height: 16px; margin-top: -8px;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .lang::after { right: 12px; width: 14px; height: 14px; margin-top: -7px;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+  /* Sinhala and Tamil: Inter has no glyphs for them, so name the Noto faces phones carry, and give the taller scripts a little more line height. */
+  html[lang="si"] body { font-family: Inter, "Noto Sans Sinhala", "Sinhala Sangam MN", "Iskoola Pota", system-ui, sans-serif; line-height: 1.6; }
+  html[lang="ta"] body { font-family: Inter, "Noto Sans Tamil", "Tamil Sangam MN", "Latha", system-ui, sans-serif; line-height: 1.6; }
 
   .rows { margin-top: 22px; background: var(--surface); border-radius: 12px; padding: 4px 16px; }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; font-size: 14px; line-height: 20px; }
@@ -274,43 +292,51 @@
     </div>
     <div class="logoWrap"><img src="/campaigns/pickme/campaign/pickme-logo.png" alt="PickMe"></div>
     <div class="head">
-      <h1>Ride review campaign</h1>
+      <h1 data-i18n="title">Ride review campaign</h1>
       <p class="brandLine">PickMe</p>
-      <p class="meta">Posted 5 hrs ago<span>10 d left</span></p>
-      <div class="joined"><span class="faces" id="faces"></span>400+ joined</div>
+      <p class="meta" data-i18n="meta">Posted 5 hrs ago<span>10 d left</span></p>
+      <div class="joined"><span class="faces" id="faces"></span><span data-i18n="joined">400+ joined</span></div>
+      <label class="lang">
+        <span class="lang__label" data-i18n="language">Language</span>
+        <select id="lang" aria-label="Language">
+          <option value="en">English</option>
+          <option value="si">සිංහල</option>
+          <option value="ta">தமிழ்</option>
+        </select>
+      </label>
     </div>
 
     <div class="rows">
-      <div class="row"><span>Target platforms</span><span class="icons" data-icons="insta tiktok"></span></div>
-      <div class="row"><span>Max earning per content</span><span>Rs. 100,000</span></div>
-      <div class="row"><span>Performance pricing</span><span>Rs. 2,000 / 1K views</span></div>
-      <div class="row"><span>Total budget</span><span>Rs. 1,000,000</span></div>
+      <div class="row"><span data-i18n="platforms">Target platforms</span><span class="icons" data-icons="insta tiktok"></span></div>
+      <div class="row"><span data-i18n="maxEarn">Max earning per content</span><span data-i18n="maxEarnVal">Rs. 100,000</span></div>
+      <div class="row"><span data-i18n="perf">Performance pricing</span><span data-i18n="perfVal">Rs. 2,000 / 1K views</span></div>
+      <div class="row"><span data-i18n="budget">Total budget</span><span data-i18n="budgetVal">Rs. 1,000,000</span></div>
       <div class="budget">
         <div class="bar"><b style="width:28.5%"></b></div>
-        <div class="legend"><span><strong>Rs. 284,536</strong> spent</span><span><strong>Rs. 715,464</strong> available</span></div>
+        <div class="legend"><span data-i18n="spent"><strong>Rs. 284,536</strong> spent</span><span data-i18n="available"><strong>Rs. 715,464</strong> available</span></div>
       </div>
     </div>
 
-    <div class="lineItem"><span>Who we're looking for</span></div>
+    <div class="lineItem"><span data-i18n="lookingFor">Who we're looking for</span></div>
     <div class="tags">
-      <span class="tag" data-icon="people">Females</span>
-      <span class="tag" data-icon="age">25–35 age</span>
-      <span class="tag" data-icon="pin">Colombo</span>
-      <span class="tag" data-icon="camera">Selfie</span>
-      <span class="tag" data-icon="video">Reels</span>
+      <span class="tag" data-icon="people"><span data-i18n="females">Females</span></span>
+      <span class="tag" data-icon="age"><span data-i18n="age">25–35 age</span></span>
+      <span class="tag" data-icon="pin"><span data-i18n="colombo">Colombo</span></span>
+      <span class="tag" data-icon="camera"><span data-i18n="selfie">Selfie</span></span>
+      <span class="tag" data-icon="video"><span data-i18n="reels">Reels</span></span>
     </div>
 
-    <h2>About this campaign</h2>
-    <p class="body clamp" id="briefShort"></p>
-    <a class="greyBtn" href="#about">Show more</a>
+    <h2 data-i18n="about">About this campaign</h2>
+    <p class="body clamp" id="briefShort" data-i18n="brief"></p>
+    <a class="greyBtn" href="#about" data-i18n="showMore">Show more</a>
 
-    <h3>Campaign created by</h3>
+    <h3 data-i18n="createdBy">Campaign created by</h3>
     <div class="creator">
       <div class="socials">
         <div><span class="ic"><img src="/campaigns/pickme/campaign/pickme-logo.png" alt=""><span class="badge" data-icon="insta" title="Instagram"></span></span>10K</div>
         <div><span class="ic"><img src="/campaigns/pickme/campaign/pickme-logo.png" alt=""><span class="badge" data-icon="tiktok" title="TikTok"></span></span>2.5K</div>
       </div>
-      <div class="stat"><strong>1</strong><span>Campaign</span></div>
+      <div class="stat"><strong>1</strong><span data-i18n="campaign">Campaign</span></div>
     </div>
   </section>
 
@@ -319,55 +345,55 @@
     <button type="button" class="backBtn" id="back" aria-label="Back">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
     </button>
-    <h1>About this campaign</h1>
+    <h1 data-i18n="about">About this campaign</h1>
 
-    <h3>The message we want to deliver</h3>
-    <p class="body">Wherever you're headed, PickMe gets you there.</p>
+    <h3 data-i18n="messageH">The message we want to deliver</h3>
+    <p class="body" data-i18n="message">Wherever you're headed, PickMe gets you there.</p>
 
-    <h3>Brief</h3>
-    <p class="body" id="briefFull"></p>
+    <h3 data-i18n="briefH">Brief</h3>
+    <p class="body" id="briefFull" data-i18n="brief"></p>
 
-    <h3>Required actions</h3>
+    <h3 data-i18n="actionsH">Required actions</h3>
     <ul class="bullets">
-      <li>Book a ride on the PickMe app: a tuk, car or bike, whichever you'd really take.</li>
-      <li>Show the booking screen: your pickup, the fare estimate and your driver on the way.</li>
-      <li>Film your pickup and a moment from the ride, and say how quickly your driver arrived.</li>
-      <li>End at where PickMe got you, whether that's work, class, dinner with friends or home.</li>
+      <li data-i18n="act1">Book a ride on the PickMe app: a tuk, car or bike, whichever you'd really take.</li>
+      <li data-i18n="act2">Show the booking screen: your pickup, the fare estimate and your driver on the way.</li>
+      <li data-i18n="act3">Film your pickup and a moment from the ride, and say how quickly your driver arrived.</li>
+      <li data-i18n="act4">End at where PickMe got you, whether that's work, class, dinner with friends or home.</li>
     </ul>
 
-    <h3>Requirements &amp; resources</h3>
+    <h3 data-i18n="reqH">Requirements &amp; resources</h3>
     <div class="grid">
-      <div class="cell"><span>Format</span><strong>Vertical 9:16</strong></div>
-      <div class="cell"><span>Duration</span><strong>30–45 seconds</strong></div>
-      <div class="cell"><span>Quality</span><strong>Min 1080p</strong></div>
-      <div class="cell"><span>Captions</span><strong>Required</strong></div>
-      <div class="cell wide"><span>Language</span><strong>English, Sinhala</strong></div>
-      <div class="cell wide"><span>Brand visibility</span><strong>PickMe app booking screen must be clearly visible</strong></div>
-      <div class="cell wide"><span>Reference files</span><strong>PickMe logo files, campaign whitepaper</strong></div>
+      <div class="cell"><span data-i18n="format">Format</span><strong data-i18n="formatVal">Vertical 9:16</strong></div>
+      <div class="cell"><span data-i18n="duration">Duration</span><strong data-i18n="durationVal">30–45 seconds</strong></div>
+      <div class="cell"><span data-i18n="quality">Quality</span><strong data-i18n="qualityVal">Min 1080p</strong></div>
+      <div class="cell"><span data-i18n="captions">Captions</span><strong data-i18n="captionsVal">Required</strong></div>
+      <div class="cell wide"><span data-i18n="language">Language</span><strong data-i18n="languageVal">English, Sinhala</strong></div>
+      <div class="cell wide"><span data-i18n="visibility">Brand visibility</span><strong data-i18n="visibilityVal">PickMe app booking screen must be clearly visible</strong></div>
+      <div class="cell wide"><span data-i18n="files">Reference files</span><strong data-i18n="filesVal">PickMe logo files, campaign whitepaper</strong></div>
     </div>
 
-    <h3>Platforms to post on</h3>
+    <h3 data-i18n="postOnH">Platforms to post on</h3>
     <div class="pills">
       <span class="pill" data-icon="insta">Instagram</span>
       <span class="pill" data-icon="tiktok">TikTok</span>
     </div>
 
-    <h3>Call-to-action ideas</h3>
-    <p class="quote">“Need a ride? Book a PickMe and get going in minutes.”</p>
-    <p class="quote">“Book your next trip on PickMe and see how fast your driver arrives.”</p>
-    <p class="quote">“Try PickMe for your next ride across town, any time of the day or night.”</p>
+    <h3 data-i18n="ctaH">Call-to-action ideas</h3>
+    <p class="quote" data-i18n="cta1">“Need a ride? Book a PickMe and get going in minutes.”</p>
+    <p class="quote" data-i18n="cta2">“Book your next trip on PickMe and see how fast your driver arrives.”</p>
+    <p class="quote" data-i18n="cta3">“Try PickMe for your next ride across town, any time of the day or night.”</p>
 
-    <h3>Restrictions</h3>
+    <h3 data-i18n="restrictH">Restrictions</h3>
     <ul class="bullets">
-      <li>No AI generated content</li>
-      <li>Face must be visible in the content</li>
-      <li>No competitor brands in the frame</li>
-      <li>Caption must tag the brand handle</li>
-      <li>Use only licensed or original audio</li>
+      <li data-i18n="r1">No AI generated content</li>
+      <li data-i18n="r2">Face must be visible in the content</li>
+      <li data-i18n="r3">No competitor brands in the frame</li>
+      <li data-i18n="r4">Caption must tag the brand handle</li>
+      <li data-i18n="r5">Use only licensed or original audio</li>
     </ul>
   </section>
 
-  <div class="actionbar"><a class="primary" id="joinBtn" href="https://creator.app.polysocial.cc/">Join campaign</a></div>
+  <div class="actionbar"><a class="primary" id="joinBtn" href="https://creator.app.polysocial.cc/" data-i18n="join">Join campaign</a></div>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -391,6 +417,139 @@
   $("faces").innerHTML = [1, 2, 3, 4].map(function (n) { return '<img src="/campaigns/pickme/campaign/creator-' + n + '.jpg" alt="">'; }).join("");
   $("briefShort").textContent = BRIEF;
   $("briefFull").textContent = BRIEF;
+
+  // Campaign page languages. English is read from the page itself; Sinhala and Tamil are below.
+  var T = {
+    si: {
+      title: "ගමන් සමාලෝචන ප්‍රචාරණය",
+      meta: "පැය 5කට පෙර පළ කෙරිණි<span>දින 10ක් ඉතිරියි</span>",
+      joined: "400+ දෙනෙක් එක්වී ඇත",
+      language: "භාෂාව",
+      platforms: "ඉලක්කගත වේදිකා",
+      maxEarn: "එක් අන්තර්ගතයකට උපරිම ඉපැයීම",
+      maxEarnVal: "රු. 100,000",
+      perf: "කාර්ය සාධනය අනුව ගෙවීම",
+      perfVal: "රු. 2,000 / බැලීම් 1K",
+      budget: "මුළු අයවැය",
+      budgetVal: "රු. 1,000,000",
+      spent: "<strong>රු. 284,536</strong> වැය වී ඇත",
+      available: "<strong>රු. 715,464</strong> ඉතිරියි",
+      lookingFor: "අප සොයන්නේ",
+      females: "කාන්තාවන්",
+      age: "වයස 25–35",
+      colombo: "කොළඹ",
+      selfie: "සෙල්ෆි",
+      reels: "රීල්ස්",
+      about: "මෙම ප්‍රචාරණය ගැන",
+      brief: "ඔබේ දවසේ සැබෑ ගමනක් පෙන්වන්න: රැකියාවට යන ගමනක්, පන්තියට යන ගමනක් හෝ මිතුරන් සමඟ රාත්‍රී ආහාරයට යන ගමනක්, PickMe යෙදුමෙන් වෙන් කළ එකක්. එය ස්වාභාවිකව, පිටපතකින් තොරව කරන්න; ගමන වෙන් කිරීම කොතරම් පහසු වූවාද, ඔබේ රියදුරා කොතරම් ඉක්මනින් පැමිණියාද යන්න ගැන කතා කරන්න.\n\nඔබේම ගිණුමෙන් පළ කරන, තත්පර 30 සිට 45 දක්වා දිග Instagram Reel එකක් හෝ TikTok එකක්. කැප්ෂන් එකේ සන්නාමය ටැග් කරන්න. අනුමත වූ අන්තර්ගතය සඳහා මූලික මිලත්, එයට ලැබෙන බැලීම් අනුව කාර්ය සාධන ගෙවීමත් ඔබට ලැබේ.",
+      showMore: "තවත් පෙන්වන්න",
+      createdBy: "ප්‍රචාරණය නිර්මාණය කළේ",
+      campaign: "ප්‍රචාරණය",
+      messageH: "අප ලබා දීමට අදහස් කරන පණිවිඩය",
+      message: "ඔබ කොහේ යන්නේ වුවත්, PickMe ඔබව එතැනට ගෙන යයි.",
+      briefH: "කෙටි විස්තරය",
+      actionsH: "කළ යුතු දේ",
+      act1: "PickMe යෙදුමෙන් ගමනක් වෙන් කරන්න: ඔබ සැබවින්ම භාවිත කරන ටුක්, කාර් හෝ බයික් එකක්.",
+      act2: "වෙන් කිරීමේ තිරය පෙන්වන්න: ඔබේ පිකප් ස්ථානය, ගාස්තු ඇස්තමේන්තුව සහ ඔබ වෙත එන රියදුරා.",
+      act3: "ඔබේ පිකප් එක සහ ගමනේ මොහොතක් රූගත කර, ඔබේ රියදුරා කොතරම් ඉක්මනින් පැමිණියාද කියන්න.",
+      act4: "PickMe ඔබව ගෙන ගිය තැනින් අවසන් කරන්න: රැකියාව, පන්තිය, මිතුරන් සමඟ රාත්‍රී ආහාරය හෝ නිවස.",
+      reqH: "අවශ්‍යතා සහ සම්පත්",
+      format: "ආකෘතිය", formatVal: "සිරස් 9:16",
+      duration: "කාලය", durationVal: "තත්පර 30–45",
+      quality: "ගුණත්වය", qualityVal: "අවම 1080p",
+      captions: "උපසිරැසි", captionsVal: "අනිවාර්යයි",
+      languageVal: "ඉංග්‍රීසි, සිංහල",
+      visibility: "සන්නාමය පෙනීම", visibilityVal: "PickMe යෙදුමේ වෙන් කිරීමේ තිරය පැහැදිලිව පෙනිය යුතුය",
+      files: "යොමු ගොනු", filesVal: "PickMe ලාංඡන ගොනු, ප්‍රචාරණ ලේඛනය",
+      postOnH: "පළ කළ යුතු වේදිකා",
+      ctaH: "ප්‍රේක්ෂකයන්ට කියන්න පුළුවන් දේ",
+      cta1: "“ගමනක් යන්න ඕනෙද? PickMe එකක් බුක් කරලා විනාඩි කිහිපයකින් පිටත් වෙන්න.”",
+      cta2: "“ඔබේ ඊළඟ ගමන PickMe එකෙන් බුක් කරලා, ඔබේ රියදුරා කොච්චර ඉක්මනින් එනවද බලන්න.”",
+      cta3: "“දිවා රෑ ඕනෑම වෙලාවක, නගරය හරහා යන ඔබේ ඊළඟ ගමනට PickMe උත්සාහ කරන්න.”",
+      restrictH: "සීමා කිරීම්",
+      r1: "AI මගින් සැකසූ අන්තර්ගත භාවිත නොකරන්න",
+      r2: "අන්තර්ගතයේ ඔබේ මුහුණ පෙනිය යුතුය",
+      r3: "තරඟකාරී සන්නාම රාමුවේ නොපෙනිය යුතුය",
+      r4: "කැප්ෂන් එකේ සන්නාමයේ හැන්ඩලය ටැග් කළ යුතුය",
+      r5: "බලපත්‍ර සහිත හෝ ඔබේම ශ්‍රව්‍ය පමණක් භාවිත කරන්න",
+      join: "ප්‍රචාරණයට එක්වන්න",
+      saved: "සුරැකිණි", removed: "සුරැකි ලැයිස්තුවෙන් ඉවත් කළා", copied: "සබැඳිය පිටපත් කළා",
+      saveLabel: "ප්‍රචාරණය සුරකින්න", shareLabel: "ප්‍රචාරණය බෙදාගන්න", backLabel: "ආපසු"
+    },
+    ta: {
+      title: "பயண மதிப்புரை பிரச்சாரம்",
+      meta: "5 மணிநேரம் முன்பு வெளியானது<span>10 நாட்கள் உள்ளன</span>",
+      joined: "400+ பேர் இணைந்துள்ளனர்",
+      language: "மொழி",
+      platforms: "இலக்கு தளங்கள்",
+      maxEarn: "ஒரு உள்ளடக்கத்திற்கான அதிகபட்ச வருமானம்",
+      maxEarnVal: "ரூ. 100,000",
+      perf: "செயல்திறன் அடிப்படையிலான கட்டணம்",
+      perfVal: "ரூ. 2,000 / 1K பார்வைகள்",
+      budget: "மொத்த பட்ஜெட்",
+      budgetVal: "ரூ. 1,000,000",
+      spent: "<strong>ரூ. 284,536</strong> செலவிடப்பட்டது",
+      available: "<strong>ரூ. 715,464</strong> மீதமுள்ளது",
+      lookingFor: "நாங்கள் தேடுவது",
+      females: "பெண்கள்",
+      age: "வயது 25–35",
+      colombo: "கொழும்பு",
+      selfie: "செல்ஃபி",
+      reels: "ரீல்ஸ்",
+      about: "இந்தப் பிரச்சாரம் பற்றி",
+      brief: "உங்கள் நாளின் ஒரு உண்மையான பயணத்தைக் காட்டுங்கள்: வேலைக்குச் செல்வது, வகுப்புக்குச் செல்வது அல்லது நண்பர்களுடன் இரவு உணவுக்குச் செல்வது, PickMe செயலியில் முன்பதிவு செய்த பயணம். இயல்பாகவும் ஸ்கிரிப்ட் இல்லாமலும் இருக்கட்டும்; முன்பதிவு செய்வது எவ்வளவு எளிதாக இருந்தது, உங்கள் ஓட்டுநர் எவ்வளவு விரைவாக வந்தார் என்பதைப் பற்றிப் பேசுங்கள்.\n\nஉங்கள் சொந்தக் கணக்கிலிருந்து வெளியிடப்படும், 30 முதல் 45 விநாடிகள் கொண்ட ஒரு Instagram Reel அல்லது TikTok. தலைப்பில் பிராண்டை டேக் செய்யுங்கள். அங்கீகரிக்கப்பட்ட உள்ளடக்கத்திற்கு அடிப்படை விலையும், அது பெறும் பார்வைகளுக்கு ஏற்ப செயல்திறன் கட்டணமும் கிடைக்கும்.",
+      showMore: "மேலும் காட்டு",
+      createdBy: "பிரச்சாரத்தை உருவாக்கியவர்",
+      campaign: "பிரச்சாரம்",
+      messageH: "நாங்கள் சொல்ல விரும்பும் செய்தி",
+      message: "நீங்கள் எங்கு சென்றாலும், PickMe உங்களை அங்கு கொண்டு சேர்க்கும்.",
+      briefH: "சுருக்கம்",
+      actionsH: "செய்ய வேண்டியவை",
+      act1: "PickMe செயலியில் ஒரு பயணத்தை முன்பதிவு செய்யுங்கள்: நீங்கள் உண்மையில் பயன்படுத்தும் டுக், கார் அல்லது பைக்.",
+      act2: "முன்பதிவுத் திரையைக் காட்டுங்கள்: உங்கள் பிக்அப் இடம், கட்டண மதிப்பீடு மற்றும் உங்களை நோக்கி வரும் ஓட்டுநர்.",
+      act3: "உங்கள் பிக்அப்பையும் பயணத்தின் ஒரு தருணத்தையும் படம்பிடித்து, உங்கள் ஓட்டுநர் எவ்வளவு விரைவாக வந்தார் என்று சொல்லுங்கள்.",
+      act4: "PickMe உங்களைக் கொண்டு சேர்த்த இடத்தில் முடியுங்கள்: வேலை, வகுப்பு, நண்பர்களுடன் இரவு உணவு அல்லது வீடு.",
+      reqH: "தேவைகள் மற்றும் ஆதாரங்கள்",
+      format: "வடிவம்", formatVal: "செங்குத்து 9:16",
+      duration: "நீளம்", durationVal: "30–45 விநாடிகள்",
+      quality: "தரம்", qualityVal: "குறைந்தது 1080p",
+      captions: "வசனங்கள்", captionsVal: "கட்டாயம்",
+      languageVal: "ஆங்கிலம், சிங்களம்",
+      visibility: "பிராண்ட் தெரிவுநிலை", visibilityVal: "PickMe செயலியின் முன்பதிவுத் திரை தெளிவாகத் தெரிய வேண்டும்",
+      files: "குறிப்புக் கோப்புகள்", filesVal: "PickMe லோகோ கோப்புகள், பிரச்சார ஆவணம்",
+      postOnH: "வெளியிட வேண்டிய தளங்கள்",
+      ctaH: "பார்வையாளர்களுக்குச் சொல்லக்கூடியவை",
+      cta1: "“பயணம் போகணுமா? PickMe-ஐ புக் செய்து சில நிமிடங்களில் கிளம்புங்கள்.”",
+      cta2: "“உங்கள் அடுத்த பயணத்தை PickMe-இல் புக் செய்து, உங்கள் ஓட்டுநர் எவ்வளவு விரைவாக வருகிறார் என்று பாருங்கள்.”",
+      cta3: "“இரவோ பகலோ, நகரத்தின் எந்தப் பகுதிக்கும் உங்கள் அடுத்த பயணத்திற்கு PickMe-ஐ முயற்சி செய்யுங்கள்.”",
+      restrictH: "கட்டுப்பாடுகள்",
+      r1: "AI மூலம் உருவாக்கப்பட்ட உள்ளடக்கம் கூடாது",
+      r2: "உள்ளடக்கத்தில் உங்கள் முகம் தெரிய வேண்டும்",
+      r3: "போட்டி பிராண்டுகள் காட்சியில் இருக்கக் கூடாது",
+      r4: "தலைப்பில் பிராண்டின் ஹேண்டிலை டேக் செய்ய வேண்டும்",
+      r5: "உரிமம் பெற்ற அல்லது உங்கள் சொந்த ஆடியோவை மட்டுமே பயன்படுத்துங்கள்",
+      join: "பிரச்சாரத்தில் இணையுங்கள்",
+      saved: "சேமிக்கப்பட்டது", removed: "சேமித்தவற்றிலிருந்து நீக்கப்பட்டது", copied: "இணைப்பு நகலெடுக்கப்பட்டது",
+      saveLabel: "பிரச்சாரத்தைச் சேமி", shareLabel: "பிரச்சாரத்தைப் பகிர்", backLabel: "பின்செல்"
+    }
+  };
+  var EN = { saved: "Saved", removed: "Removed from saved", copied: "Link copied", saveLabel: "Save campaign", shareLabel: "Share campaign", backLabel: "Back" };
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { if (!(el.dataset.i18n in EN)) EN[el.dataset.i18n] = el.innerHTML; });
+  var LANGS = { en: EN, si: T.si, ta: T.ta }, lang = "en";
+  function t(key) { return (LANGS[lang] && LANGS[lang][key]) || EN[key]; }
+  function setLang(l) {
+    lang = LANGS[l] ? l : "en";
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.innerHTML = t(el.dataset.i18n); });
+    $("like").setAttribute("aria-label", t("saveLabel"));
+    $("share").setAttribute("aria-label", t("shareLabel"));
+    $("back").setAttribute("aria-label", t("backLabel"));
+    $("lang").setAttribute("aria-label", t("language"));
+    $("lang").value = lang;
+    try { localStorage.setItem("pickmeLang", lang); } catch (e) {}
+  }
+  $("lang").addEventListener("change", function () { setLang(this.value); });
+  try { setLang(localStorage.getItem("pickmeLang") || "en"); } catch (e) { setLang("en"); }
 
   // Onboarding: welcome -> phone number -> campaign page.
   function step(name) {
@@ -444,12 +603,12 @@
   $("like").addEventListener("click", function () {
     var on = this.getAttribute("aria-pressed") !== "true";
     this.setAttribute("aria-pressed", String(on));
-    toast(on ? "Saved" : "Removed from saved");
+    toast(on ? t("saved") : t("removed"));
   });
   $("share").addEventListener("click", function () {
     var data = { title: "PickMe ride review campaign", url: "https://polysocial.cc/campaigns/pickme" };
     if (navigator.share) navigator.share(data).catch(function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { toast("Link copied"); }, function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { toast(t("copied")); }, function () {});
   });
 
 
