@@ -1662,19 +1662,67 @@ const mk=(id,o)=>{C[id]=Object.assign({},base,{logo:'ppLogo',abbr:'PP',cat:'Food
   platforms:['insta','tiktok'],visibility:'Patty Pop packaging must be clearly visible',
   ctas:['Grab yours at any Patty Pop in Colombo.','Order Patty Pop on PickMe Food and taste it for yourself.'],
   brandDesc:'Smash burgers, spicy wings and combo meals across Colombo.'},o);};
-mk('ppwings',{img:'ppBiteWide',title:'Spicy Pop Wings — Feel the heat',time:'3 d ago',right:'12 d left',progress:47,joined:'186 joined',joinedShort:'186',
+mk('ppwings',{img:'ppBiteWide',title:'Crispy Pop Chicken — Feel the crunch',time:'3 d ago',right:'12 d left',progress:47,joined:'186 joined',joinedShort:'186',
   money:'<span>Rs. 212,400 /</span><b>Rs. 450,000</b>',spent:'Rs. 212,400',available:'Rs. 237,600',budget:'Rs. 450,000',budgetN:450000,
   list:[['Base price per content','Rs. 3,500'],['Max earning per content','Rs. 60,000'],['Performance pricing','Rs. 1,500 / 1K views'],['Total budget','Rs. 450,000']],
   tags:[['Foodies','people'],['18-30 age','age'],['Colombo','pin'],['Reels','video']],
-  reqDesc:'Film your first bite of the Spicy Pop Wings and react honestly to the heat.'});
-mk('ppsmash',{img:'ppMeal',title:'Double Smash launch week',time:'1 d ago',right:'20 d left',progress:18,joined:'64 joined',joinedShort:'64',
+  reqDesc:'Film your first crunch of the Crispy Pop Chicken burger.'});
+mk('ppsmash',{img:'ppMeal',title:'Patty Pop family weekend',time:'1 d ago',right:'20 d left',progress:18,joined:'64 joined',joinedShort:'64',
   money:'<span>Rs. 54,000 /</span><b>Rs. 300,000</b>',spent:'Rs. 54,000',available:'Rs. 246,000',budget:'Rs. 300,000',budgetN:300000,
   list:[['Base price per content','Rs. 3,000'],['Max earning per content','Rs. 50,000'],['Performance pricing','Rs. 1,500 / 1K views'],['Total budget','Rs. 300,000']],
   tags:[['Foodies','people'],['18-35 age','age'],['Colombo','pin'],['Reels','video']],
-  reqDesc:'Show the new Double Smash from unwrap to last bite.'});
+  reqDesc:'Bring the family to Patty Pop on the weekend and film the table.'});
 EXPLORE.splice(0,EXPLORE.length,'ppwings','ppsmash');
-notifications.forEach(n=>{n.brand='Patty Pop';n.detail&&(n.detail='Spicy Pop Wings campaign');n.logo='ppLogo';});
+notifications.forEach(n=>{n.brand='Patty Pop';n.detail&&(n.detail='Crispy Pop Chicken campaign');n.logo='ppLogo';});
 })();
+
+/* Demo: the campaign the tour just requested, two weeks after it went live */
+Object.assign(A,{ugcBite:'img/ugc-bite.jpg',ugcSundae:'img/ugc-sundae.jpg',ugcHome:'img/ugc-home.jpg',ugcWrap:'img/ugc-wrap.jpg'});
+const CREW=[
+  ['Nethmi Perera','@nethmi.eats',[['insta','31K'],['tiktok','14.2K']],'Food writer turned creator. Reviews Colombo’s takeaway spots so you don’t have to gamble on dinner.','Micro'],
+  ['Dilan Fernando','@dilan.bites',[['tiktok','41K'],['insta','9.8K']],'Fast-food reviewer with zero chill. Big bites, honest scores, Colombo and suburbs.','Micro'],
+  ['Sachini Wickramasinghe','@sachini.w',[['insta','26.5K'],['tiktok','9.2K']],'Lifestyle creator sharing friends-and-food moments, unboxings and weekend plans.','Micro'],
+  ['Kavindu Jayasuriya','@kavindu.eats',[['tiktok','22K'],['insta','18.7K']],'Rating every new burger in Sri Lanka, one bite at a time.','Micro'],
+  ['Tharushi Gunawardena','@tharu.g',[['insta','8.4K'],['tiktok','5.1K']],'Uni student sharing budget eats and study-day snacks.','Nano'],
+  ['Isuru Bandara','@isuru.b',[['tiktok','27K'],['insta','11K']],'Road trips, hidden spots and a lot of food stops.','Micro'],
+  ['Hiruni Dissanayake','@hiruni.d',[['insta','35K'],['tiktok','12K']],'Home cook and takeaway taster. Quick recipes and honest reviews.','Micro'],
+  ['Pasindu Herath','@pasindu.h',[['tiktok','6.9K'],['insta','3.2K']],'Gym, meal prep and the odd cheat meal.','Nano'],
+  ['Shenali Hewage','@shenali.h_',[['insta','118K'],['tiktok','46K']],'Colombo food and lifestyle. If it’s new and tasty, I’ve tried it.','Mid'],
+  ['Chamodi Rajapaksha','@chamodi.r',[['insta','52K'],['tiktok','18K']],'Weekend plans, beach days and where to eat after.','Micro']
+].map(([name,handle,followers,bio,tier],i)=>{A['cr'+(i+1)]='img/cr'+(i+1)+'.jpg';return {name,handle,followers,bio,tier,av:'cr'+(i+1)};});
+function demoLaunch(o){
+  const flat=o.fee==='flat', r=rng('pattypop'+o.kind), RSN=n=>'Rs. '+Math.round(n).toLocaleString('en-US');
+  const posts=['ugcBite','ugcWrap','ugcSundae',o.cover,'ugcHome','ppBite','ugcBite','ppBiteWide','ugcWrap','ugcSundae'];
+  const kinds=['Reel','Post','Carousel'];
+  A.ppCover=o.coverSrc;
+  const approved=Array.from({length:o.approved},(_,i)=>{const p=CREW[(i*3)%8];
+    return {...p,img:posts[i%posts.length],kind:kinds[i%3],platform:p.followers[i%2][0],
+      views:Math.round(3000+r()*r()*60000),eng:+(3.5+r()*5.5).toFixed(1),posted:i?`${Math.min(13,1+Math.floor(i/2))} d ago`:'Yesterday'};});
+  const c={...C.ppwings,id:'ppnew',img:'ppCover',title:o.title,access:o.access,fee:o.fee,status:'active',time:'14 d ago',right:'7 d left',
+    joined:o.joined+' joined',joinedShort:String(o.joined),tags:o.tags||C.ppwings.tags,reqDesc:o.brief};
+  if(flat){Object.assign(c,{rate:o.rate,slots:o.count,filled:o.approved,
+      list:[['Flat fee per content',RSN(o.rate)],['Slots',String(o.count)],['Slots filled',String(o.approved)],['Total budget',RSN(o.rate*o.count)]],budgetN:o.rate*o.count});}
+  else c.list=[['Base price per content',RSN(o.base)],['Max earning per content',RSN(o.max)],['Performance pricing',RSN(o.per1k)+' / 1K views'],['Total budget',RSN(o.total)]],c.budgetN=o.total;
+  C.ppnew=c;
+  /* Keep the spend near 70% of the budget: two weeks into three */
+  let spent=approved.reduce((a,p)=>a+postPaid(c,p),0);
+  for(let n=0;spent>c.budgetN*.72&&n<40;n++){approved.forEach(p=>p.views=Math.round(p.views*.9));spent=approved.reduce((a,p)=>a+postPaid(c,p),0);}
+  Object.assign(c,{spent:RSN(spent),available:RSN(c.budgetN-spent),budget:RSN(c.budgetN),progress:Math.round(spent/c.budgetN*100),
+    money:`<span>${RSN(spent)} /</span><b>${RSN(c.budgetN)}</b>`});
+  /* Waiting for review: four posts from four creators */
+  SUB.ppnew={...CREW[8],posted:'12 min ago',media:{type:'reel',items:['ugcBite'],length:'0:28'},
+    caption:'First bite of the new one at Patty Pop and the cheese pull did not disappoint 🍔🔥 Worth the queue. #PattyPop #ad'};
+  MORE.ppnew=[
+    {...CREW[3],posted:'1 hr ago',media:{type:'image',items:['ugcWrap']},caption:'Unwrapped, rated, finished in four bites. 9/10 from me. #PattyPop #ad'},
+    {...CREW[4],posted:'3 hrs ago',media:{type:'reel',items:['ugcSundae'],length:'0:19'},caption:'Dessert first, burger second. Don’t judge me 🍦 #PattyPop #ad'},
+    {...CREW[0],posted:'5 hrs ago',media:{type:'carousel',items:[o.cover,'ppBite']},caption:'Swipe for the tray, then the bite. Patty Pop with the girls 🍔 #PattyPop #ad'}];
+  delete DASH.ppnew;const d=dash('ppnew');d.approved=approved;
+  if(!EXPLORE.includes('ppnew')) EXPLORE.unshift('ppnew');
+  /* Invite-only: the creators Patty Pop picked */
+  INVITE.splice(0,INVITE.length,...CREW.map((p,i)=>({...p,campaigns:4+i*3,views:(120+i*310)*1e3,email:p.name.toLowerCase().replace(' ','.')+'@gmail.com',pending:i===9})));
+  if(o.reviewed) d.pending=[];
+  return c;
+}
 
 const state={tab:'active',cat:'All',access:null,fee:null,q:'',searchOpen:false,loaded:false};
 
@@ -2080,7 +2128,7 @@ function secDetails(id){
   /* Budget figures from the posts: payout = base price + performance rate per 1K views, capped at the max earning */
   const subs=d.pending.length+d.approved.length, engs=Math.round(d.approved.reduce((a,p)=>a+p.views*p.eng/100,0));
   const [basePay,capPay,perfPay]=c.list.map(r=>num(String(r[1]).split('/')[0]));
-  const maxPaid=d.approved.reduce((m,p)=>Math.max(m,Math.min(capPay,basePay+Math.round(p.views/1000*perfPay))),0);
+  const maxPaid=c.fee==='flat'?(d.approved.length?c.rate:0):d.approved.reduce((m,p)=>Math.max(m,Math.min(capPay,basePay+Math.round(p.views/1000*perfPay))),0);
   const rs=n=>'Rs. '+n.toLocaleString('en-US');
   return `<section class="dcard">${dhead('Track performance','How this campaign is doing across every creator')}
       <div class="tiles">
@@ -2111,7 +2159,7 @@ function secDetails(id){
 }
 
 /* Approve and Reject wait HOLD ms before they go through, so the brand can change their mind */
-const HOLD=30000;
+const HOLD=3500;
 let sidN=0;const sid=s=>s.sid||(s.sid=++sidN);
 const holdLeft=s=>Math.max(0,Math.ceil((s.hold.at-Date.now())/1000));
 function actHTML(s){
@@ -2223,6 +2271,7 @@ function secApprovedFeed(id){
 const postReach=p=>Math.round(p.views*(.55+rng(p.name+p.views)()*.25));
 /* What a post earned: base price plus performance pay per 1K views, up to the max per content */
 function postPaid(c,p){
+  if(c.fee==='flat') return c.rate;
   const rs=i=>+c.list[i][1].match(/Rs\. ([\d,]+)/)[1].replace(/,/g,'');
   return Math.min(rs(0)+Math.round(p.views/1000*rs(2)),rs(1));
 }
