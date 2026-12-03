@@ -1698,7 +1698,7 @@ function demoLaunch(o){
   const kinds=['Reel','Post','Carousel'];
   A.ppCover=o.coverSrc;
   const approved=Array.from({length:o.approved},(_,i)=>{const p=CREW[(i*3)%8];
-    return {...p,img:posts[i],kind:kinds[i%3],platform:p.followers[i%2][0],
+    return {...p,img:posts[i],kind:kinds[i%3],platform:(o.plats||['insta'])[i%(o.plats||['insta']).length],
       views:Math.round(3000+r()*r()*60000),eng:+(3.5+r()*5.5).toFixed(1),posted:i?`${Math.min(13,1+Math.floor(i/2))} d ago`:'Yesterday'};});
   const c={...C.ppwings,id:'ppnew',img:'ppCover',title:o.title,access:o.access,fee:o.fee,status:'active',time:'14 d ago',right:'7 d left',
     joined:o.joined+' joined',joinedShort:String(o.joined),tags:o.tags||C.ppwings.tags,reqDesc:o.brief};
@@ -3155,7 +3155,7 @@ function toggleSearch(){
    Open campaigns are open to anyone, so only invite-only ones pick creators (on the Polysocial creator map).
    Hiring an expert is shown but disabled for now. The request is kept in local storage (brand.campaignRequest). */
 const CR_KEY='demo.pattypop.campaignRequest';
-const CR_MAP='/creator-map/celeste';
+const CR_MAP='/creator-map/pickme';
 const CHATIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>';
 const PLUSIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const PENIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';

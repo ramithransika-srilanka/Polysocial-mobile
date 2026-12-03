@@ -77,7 +77,7 @@ sub("socials:{insta:{handle:'@ubersrilanka',followers:10000},tiktok:{handle:'@ub
 sub("ref:'PS-UBER-2041'", "ref:'PS-PATTY-2041'")
 
 # The creator map is served by this same site.
-sub("const CR_MAP='https://polysocial.cc/creator-map/celeste';", "const CR_MAP='/creator-map/celeste';")
+sub("const CR_MAP='https://polysocial.cc/creator-map/celeste';", "const CR_MAP='/creator-map/pickme';")   # a Colombo map
 # Demo only (not in the real app yet): invite-only campaigns can pay a performance fee as well as a flat fee.
 sub("base:'',per1k:'',max:'',total:'',fee:'',count:''", "base:'',per1k:'',max:'',total:'',fee:'',count:'',pay:'flat'")
 sub("const crTotal=()=>CR.access==='open'?num(CR.total):num(CR.fee)*num(CR.count);", "const crPerf=()=>CR.access==='open'||CR.pay==='performance';\nconst crTotal=()=>crPerf()?num(CR.total):num(CR.fee)*num(CR.count);")
@@ -139,7 +139,7 @@ function demoLaunch(o){
   const kinds=['Reel','Post','Carousel'];
   A.ppCover=o.coverSrc;
   const approved=Array.from({length:o.approved},(_,i)=>{const p=CREW[(i*3)%8];
-    return {...p,img:posts[i],kind:kinds[i%3],platform:p.followers[i%2][0],
+    return {...p,img:posts[i],kind:kinds[i%3],platform:(o.plats||['insta'])[i%(o.plats||['insta']).length],
       views:Math.round(3000+r()*r()*60000),eng:+(3.5+r()*5.5).toFixed(1),posted:i?`${Math.min(13,1+Math.floor(i/2))} d ago`:'Yesterday'};});
   const c={...C.ppwings,id:'ppnew',img:'ppCover',title:o.title,access:o.access,fee:o.fee,status:'active',time:'14 d ago',right:'7 d left',
     joined:o.joined+' joined',joinedShort:String(o.joined),tags:o.tags||C.ppwings.tags,reqDesc:o.brief};
