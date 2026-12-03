@@ -1416,6 +1416,7 @@
     .cr-alloc{grid-template-columns:1fr;}.cr-alloc .op{display:none;}
     .cr-pop{width:min(320px,calc(100vw - 48px));}
   }
+.cr-done .ok.wait{background:var(--blue-500,#1548eb);}.cr-done-p{max-width:440px;font-size:15px;line-height:22px;color:#555;}
 html{scrollbar-gutter:auto;scrollbar-width:none;}html::-webkit-scrollbar{display:none;}
 </style>
 </head>
@@ -1656,18 +1657,18 @@ const notifications=[
 ];
 
 /* Demo account: Patty Pop campaigns */
-Object.assign(A,{ppBite:'img/ppBite.jpg',ppBiteWide:'img/ppBiteWide.jpg',ppMeal:'img/ppMeal.jpg',ppLogo:'img/pattypop.png',pfAvatar:'img/pattypop.png'});
+Object.assign(A,{ppBite:'img/ppBite.jpg',ppBiteWide:'img/ppBiteWide.jpg',ppMeal:'img/ppMeal.jpg',ppLogo:'img/pattypop.png',pfAvatar:'img/pattypop.png',ppChicken:'img/cover-chicken.jpg',ppFamily:'img/cover-family.jpg'});
 (()=>{const base=C.pickme;
 const mk=(id,o)=>{C[id]=Object.assign({},base,{logo:'ppLogo',abbr:'PP',cat:'Food',brand:'Patty Pop',status:'active',access:'open',fee:'performance',
   platforms:['insta','tiktok'],visibility:'Patty Pop packaging must be clearly visible',
   ctas:['Grab yours at any Patty Pop in Colombo.','Order Patty Pop on PickMe Food and taste it for yourself.'],
   brandDesc:'Smash burgers, spicy wings and combo meals across Colombo.'},o);};
-mk('ppwings',{img:'ppBiteWide',title:'Crispy Pop Chicken — Feel the crunch',time:'3 d ago',right:'12 d left',progress:47,joined:'186 joined',joinedShort:'186',
+mk('ppwings',{img:'ppChicken',title:'Crispy Pop Chicken — Feel the crunch',time:'3 d ago',right:'12 d left',progress:47,joined:'186 joined',joinedShort:'186',
   money:'<span>Rs. 212,400 /</span><b>Rs. 450,000</b>',spent:'Rs. 212,400',available:'Rs. 237,600',budget:'Rs. 450,000',budgetN:450000,
   list:[['Base price per content','Rs. 3,500'],['Max earning per content','Rs. 60,000'],['Performance pricing','Rs. 1,500 / 1K views'],['Total budget','Rs. 450,000']],
   tags:[['Foodies','people'],['18-30 age','age'],['Colombo','pin'],['Reels','video']],
   reqDesc:'Film your first crunch of the Crispy Pop Chicken burger.'});
-mk('ppsmash',{img:'ppMeal',title:'Patty Pop family weekend',time:'1 d ago',right:'20 d left',progress:18,joined:'64 joined',joinedShort:'64',
+mk('ppsmash',{img:'ppFamily',title:'Patty Pop family weekend',time:'1 d ago',right:'20 d left',progress:18,joined:'64 joined',joinedShort:'64',
   money:'<span>Rs. 54,000 /</span><b>Rs. 300,000</b>',spent:'Rs. 54,000',available:'Rs. 246,000',budget:'Rs. 300,000',budgetN:300000,
   list:[['Base price per content','Rs. 3,000'],['Max earning per content','Rs. 50,000'],['Performance pricing','Rs. 1,500 / 1K views'],['Total budget','Rs. 300,000']],
   tags:[['Foodies','people'],['18-35 age','age'],['Colombo','pin'],['Reels','video']],
@@ -1677,7 +1678,7 @@ notifications.forEach(n=>{n.brand='Patty Pop';n.detail&&(n.detail='Crispy Pop Ch
 })();
 
 /* Demo: the campaign the tour just requested, two weeks after it went live */
-Object.assign(A,{ugcBite:'img/ugc-bite.jpg',ugcSundae:'img/ugc-sundae.jpg',ugcHome:'img/ugc-home.jpg',ugcWrap:'img/ugc-wrap.jpg'});
+for(let i=1;i<=29;i++) A['post'+i]='img/post'+i+'.jpg';
 const CREW=[
   ['Nethmi Perera','@nethmi.eats',[['insta','31K'],['tiktok','14.2K']],'Food writer turned creator. Reviews Colombo’s takeaway spots so you don’t have to gamble on dinner.','Micro'],
   ['Dilan Fernando','@dilan.bites',[['tiktok','41K'],['insta','9.8K']],'Fast-food reviewer with zero chill. Big bites, honest scores, Colombo and suburbs.','Micro'],
@@ -1692,11 +1693,12 @@ const CREW=[
 ].map(([name,handle,followers,bio,tier],i)=>{A['cr'+(i+1)]='img/cr'+(i+1)+'.jpg';return {name,handle,followers,bio,tier,av:'cr'+(i+1)};});
 function demoLaunch(o){
   const flat=o.fee==='flat', r=rng('pattypop'+o.kind), RSN=n=>'Rs. '+Math.round(n).toLocaleString('en-US');
-  const posts=['ugcBite','ugcWrap','ugcSundae',o.cover,'ugcHome','ppBite','ugcBite','ppBiteWide','ugcWrap','ugcSundae'];
+  /* Every post its own photo: post1-5 wait for review, post6 on are live */
+  const posts=Array.from({length:24},(_,i)=>'post'+(i+6));
   const kinds=['Reel','Post','Carousel'];
   A.ppCover=o.coverSrc;
   const approved=Array.from({length:o.approved},(_,i)=>{const p=CREW[(i*3)%8];
-    return {...p,img:posts[i%posts.length],kind:kinds[i%3],platform:p.followers[i%2][0],
+    return {...p,img:posts[i],kind:kinds[i%3],platform:p.followers[i%2][0],
       views:Math.round(3000+r()*r()*60000),eng:+(3.5+r()*5.5).toFixed(1),posted:i?`${Math.min(13,1+Math.floor(i/2))} d ago`:'Yesterday'};});
   const c={...C.ppwings,id:'ppnew',img:'ppCover',title:o.title,access:o.access,fee:o.fee,status:'active',time:'14 d ago',right:'7 d left',
     joined:o.joined+' joined',joinedShort:String(o.joined),tags:o.tags||C.ppwings.tags,reqDesc:o.brief};
@@ -1710,13 +1712,17 @@ function demoLaunch(o){
   Object.assign(c,{spent:RSN(spent),available:RSN(c.budgetN-spent),budget:RSN(c.budgetN),progress:Math.round(spent/c.budgetN*100),
     money:`<span>${RSN(spent)} /</span><b>${RSN(c.budgetN)}</b>`});
   /* Waiting for review: four posts from four creators */
-  SUB.ppnew={...CREW[8],posted:'12 min ago',media:{type:'reel',items:['ugcBite'],length:'0:28'},
+  SUB.ppnew={...CREW[8],posted:'12 min ago',media:{type:'reel',items:['post1'],length:'0:28'},
     caption:'First bite of the new one at Patty Pop and the cheese pull did not disappoint 🍔🔥 Worth the queue. #PattyPop #ad'};
   MORE.ppnew=[
-    {...CREW[3],posted:'1 hr ago',media:{type:'image',items:['ugcWrap']},caption:'Unwrapped, rated, finished in four bites. 9/10 from me. #PattyPop #ad'},
-    {...CREW[4],posted:'3 hrs ago',media:{type:'reel',items:['ugcSundae'],length:'0:19'},caption:'Dessert first, burger second. Don’t judge me 🍦 #PattyPop #ad'},
-    {...CREW[0],posted:'5 hrs ago',media:{type:'carousel',items:[o.cover,'ppBite']},caption:'Swipe for the tray, then the bite. Patty Pop with the girls 🍔 #PattyPop #ad'}];
+    {...CREW[3],posted:'1 hr ago',media:{type:'image',items:['post2']},caption:'Held it up to the sky because it deserves it. Stacked, crispy, unreal. #PattyPop #ad'},
+    {...CREW[4],posted:'3 hrs ago',media:{type:'reel',items:['post3'],length:'0:19'},caption:'Shake in one hand, burger on the table. Perfect Saturday at Patty Pop 🍔🥤 #PattyPop #ad'},
+    {...CREW[0],posted:'5 hrs ago',media:{type:'carousel',items:['post4','post5']},caption:'Swipe for the tray, then the bite. Patty Pop with the girls 🍔 #PattyPop #ad'}];
   delete DASH.ppnew;const d=dash('ppnew');d.approved=approved;
+  /* One submission per creator, so no photo shows twice */
+  d.pending=d.pending.filter(s=>s.part===1).map(s=>({...s,parts:1,other:undefined}));
+  /* Messages from the campaign's own creators */
+  d.threads[0].who=CREW[8];d.threads[1].who=CREW[5];d.threads[2].who=CREW[2];
   if(!EXPLORE.includes('ppnew')) EXPLORE.unshift('ppnew');
   /* Invite-only: the creators Patty Pop picked */
   INVITE.splice(0,INVITE.length,...CREW.map((p,i)=>({...p,campaigns:4+i*3,views:(120+i*310)*1e3,email:p.name.toLowerCase().replace(' ','.')+'@gmail.com',pending:i===9})));
@@ -2159,7 +2165,7 @@ function secDetails(id){
 }
 
 /* Approve and Reject wait HOLD ms before they go through, so the brand can change their mind */
-const HOLD=3500;
+const HOLD=12000;
 let sidN=0;const sid=s=>s.sid||(s.sid=++sidN);
 const holdLeft=s=>Math.max(0,Math.ceil((s.hold.at-Date.now())/1000));
 function actHTML(s){
@@ -3311,7 +3317,7 @@ function crGolive(){
 }
 function crDone(){
   const s=new Date(CR.start+'T00:00');
-  return `<section class="dcard"><div class="cr-done"><span class="ok">${OKIC}</span><h1>Scheduled to go live</h1>
+  return `<section class="dcard"><div class="cr-done">${CR.psOk?`<span class="ok">${OKIC}</span><h1>Approved · scheduled to go live</h1><p class="cr-done-p">Polysocial approved your campaign. It goes live on this date.</p>`:`<span class="ok wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h1>Waiting for Polysocial approval</h1><p class="cr-done-p">The Polysocial team checks every campaign before it goes live, usually within one working day. Once approved, it goes live on this date.</p>`}
     <div class="cr-date" style="text-align:left"><div class="cal"><small>${s.toLocaleDateString('en-US',{month:'short'})}</small><b>${s.getDate()}</b></div><div class="tx"><b>${crDate(CR.start)} · ${crTime(CR.time)}</b><span>Ends ${crDate(CR.end)}</span></div></div>
     <div class="row"><a class="btn btn-pri" href="#/active">Back to campaigns</a><button class="btn btn-sec" type="button" data-cr="view-as">${EYEIC}View as creator</button><button class="btn btn-sec" type="button" data-cr="edits-modal">Request edits</button></div></div></section>`;
 }

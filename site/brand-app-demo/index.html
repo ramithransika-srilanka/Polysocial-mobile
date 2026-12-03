@@ -66,6 +66,10 @@ a{color:inherit;}
   transition:left .45s var(--ease),top .45s var(--ease),width .45s var(--ease),height .45s var(--ease),opacity .3s ease;}
 .spot.full{left:0!important;top:0!important;width:100%!important;height:100%!important;outline-color:transparent;border-radius:0;box-shadow:none;background:rgba(18,18,18,.38);}
 .spot.off{opacity:0;}
+/* The campaign menu item of the current step: lifted out of the scrim (brightness undoes its 38% dim) */
+.spot2{position:absolute;border-radius:10px;backdrop-filter:brightness(1.613);-webkit-backdrop-filter:brightness(1.613);outline:2px solid #fff;outline-offset:2px;pointer-events:none;opacity:0;
+  transition:left .45s var(--ease),top .45s var(--ease),width .45s var(--ease),height .45s var(--ease),opacity .3s ease;}
+.spot2.on{opacity:1;}
 .card{position:absolute;width:320px;padding:18px 18px 14px;border-radius:16px;background:var(--blue);color:#fff;box-shadow:0 18px 44px rgba(21,72,235,.35);
   transition:left .45s var(--ease),top .45s var(--ease),opacity .25s ease,transform .25s ease;}
 .card.hide{opacity:0;transform:translateY(6px);pointer-events:none;}
@@ -133,7 +137,6 @@ a{color:inherit;}
 <header class="head">
   <a class="back" href="/brands">← Polysocial for brands</a>
   <h1>Take a tour of the Polysocial Brand App</h1>
-  <p>See how a brand runs a creator campaign on Polysocial: create it from a brief, review what creators send in, then see how it performs. Everything here is a demo: no real campaign, payment or creator is involved.</p>
 </header>
 
 <div class="ctl"><span>Campaign type</span>
@@ -150,6 +153,7 @@ a{color:inherit;}
     <iframe id="app" src="app/index.html#/active" title="Polysocial brand app (demo)" tabindex="-1"></iframe>
     <div class="tour" id="tour">
       <div class="spot full" id="spot"></div>
+      <div class="spot2" id="spot2"></div>
       <div class="cursor" id="cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.7L10 18.5z" fill="#121212" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
       <div class="card hide" id="card" role="dialog" aria-live="polite"></div>
     </div>
@@ -240,9 +244,9 @@ const sec=s=>()=>q(s)?.closest('.dcard');
 const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
 const ADM='#/campaign/ppnew/admin/';
 const menu=k=>`.dsh-menu a[href$="/admin/${k}"]`;
-/* Approve/Reject wait a few seconds so the brand can undo: wait them out, or settle them at once when replaying */
+/* Approve/Reject wait a few seconds so the brand can undo; the tour ends the wait when it moves on */
 const settle=()=>ev('holding.forEach(x=>x.s.hold.at=0);tickHold()');
-async function waitHold(){if(fast){settle();return;}await until(()=>!ev('holding.length'),9000);await sleep(500);}
+async function waitHold(){await sleep(700);settle();await sleep(400);}
 const firstBtn=a=>q(`.pitem .ppost [data-act="${a}"]`);
 
 function buildSteps(kind){
@@ -307,16 +311,18 @@ function buildSteps(kind){
    {el:sec('[data-f="fund"]'),h:'Allocate from your brand budget',p:'Or pay by bank transfer and upload the slip.'},
    {el:()=>q('#cr-alloc'),h:'What’s left',p:'Available, minus this campaign, is what stays free for the next one.'},
    {el:()=>q('#cr-next'),h:'Continue',p:'One last step.',act:()=>click('#cr-next')}]),
-  P('Go live',`<p>Check the go-live date and see the campaign exactly as creators will see it in the Polysocial app. Need a change? <b>Request edits</b>. Otherwise accept the terms and <b>confirm</b>.</p>`,
+  P('Go live',`<p>Check the go-live date and see the campaign exactly as creators will see it in the Polysocial app. Need a change? <b>Request edits</b>. Otherwise accept the terms and <b>confirm</b>: the campaign goes to Polysocial for approval.</p>`,
    {hash:'#/create/golive',cr:funded},[
    {el:()=>q('.cr-date')?.closest('.dcard'),h:'Go-live date',p:'Change it any time before you confirm.'},
    {el:()=>q('[data-cr="view-as"]'),h:'View as creator',p:'See what creators will see.',act:()=>click('[data-cr="view-as"]')},
    {el:()=>D.getElementById('cd-panel'),h:'What creators see',p:'Pay, best suited for, the brief and your brand, in the creator app.',act:async()=>{ev('closeCampaignDrawer()');await sleep(400);}},
    {el:sec('#cr-terms'),h:'Accept the terms',p:'',run:()=>click('#cr-terms')},
-   {el:()=>q('#cr-next'),h:'Confirm & go live',p:'',act:()=>click('#cr-next')}]),
-  P('It’s scheduled',`<p>The campaign is scheduled and goes live on its date. ${invite?'The creators Patty Pop picked get their invites.':'Every creator on Polysocial can find it and join.'}</p>`,
+   {el:()=>q('#cr-next'),h:'Confirm & go live',p:'It goes to Polysocial for approval.',act:()=>click('#cr-next')}]),
+  P('Polysocial approves it',`<p>Every campaign is checked by the Polysocial team before it goes live. Once it’s approved, it goes live on its date${invite?' and the creators Patty Pop picked get their invites':' and every creator on Polysocial can find it and join'}.</p>`,
    {hash:'#/create/done',cr:{...funded,terms:true,scheduled:true}},[
-   {el:()=>q('.cr-done'),h:'Scheduled to go live',p:'Next: what happens once creators start posting.'}]));
+   {el:()=>q('.cr-done'),h:'Waiting for approval',p:'The Polysocial team checks the campaign, usually within one working day.'},
+   {el:()=>q('.cr-done'),h:'Approved by Polysocial',p:'Scheduled to go live on its date. Next: what happens once creators start posting.',
+    run:async()=>{await sleep(500);ev('CR.psOk=true;crSave();crRender()');await sleep(500);}}]));
 
   /* The jump in time: the campaign has been live for two weeks */
   const later=P('Two weeks later',`<p><b>${L.title}</b> has been live for two weeks. ${L.joined} creators have joined, ${L.approved} posts are live and new submissions are waiting for review. It sits at the top of Active campaigns.</p>`,
@@ -350,9 +356,9 @@ function buildSteps(kind){
    {hash:ADM+'pending',launch:'fresh'},[
    {el:()=>q('.pitem .adm-center'),h:'Watch the submission',p:'Reels play right here, as they’ll look on the platform.'},
    {el:()=>q('.pitem .adm-right'),h:'Who sent it',p:'Followers and tier on that platform, the caption and the creator’s bio.'},
-   {el:()=>firstBtn('approve')?.closest('.adm-act'),h:'Approve it',p:'On brief, wrapper in shot. Approve.',
+   {stay:1,el:()=>firstBtn('approve')?.closest('.adm-act'),h:'Approve it',p:'On brief, wrapper in shot. Approve.',
     act:async()=>{await click(firstBtn('approve'));const b=q('.pitem')?.querySelector('.ppost[data-p="1"] [data-act="approve"]');if(b) b.click();}},
-   {el:()=>q('.adm-timer'),h:'Changed your mind?',p:'Tap to undo before the countdown ends. Then the creator is told.',act:waitHold},
+   {stay:1,el:()=>q('.adm-timer'),h:'Changed your mind?',p:'Tap to undo before the countdown ends. Then the creator is told.',act:waitHold},
    {el:()=>firstBtn('reject')?.closest('.pitem'),h:'Not on brief? Reject it',p:'Rejected posts aren’t published as part of the campaign, or paid.',
     act:async()=>{await click(firstBtn('reject'));await waitHold();}},
    {el:()=>q('.pitem'),h:'Approve the rest',p:'Decide on as many as you like at once.',
@@ -381,7 +387,7 @@ function buildSteps(kind){
    {hash:ADM+'details',launch:'decided'},[
    {el:sec('.tiles'),h:'Track performance',p:'Content submitted, waiting, approved and total views.',run:()=>click(menu('details'))},
    {el:sec('.adm-budget'),h:'Budget and cost',p:'Spent and remaining, then the cost per post, per 1,000 reach and per engagement.'},
-   {big:1,h:'That’s the Polysocial Brand App',p:'From a brief to a live campaign, approved posts and the numbers behind them. Try another campaign type from the menu above the window.',next:'Start again',restart:1}])];
+   {big:1,h:`That’s how you run an ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them. Try another campaign type from the menu above the window.',next:'Start again',restart:1}])];
 
   const steps=[
    {t:'Create a campaign',d:`<p>Patty Pop writes a brief, comments on the design Polysocial makes from it, ${invite?'picks the creators, ':''}sets the budget and schedules the campaign.</p>`,parts:create},
@@ -404,8 +410,8 @@ function countUp(sel){
 }
 /* Launch state: none (creating), fresh (two weeks in, submissions waiting) or decided (all reviewed) */
 let LS='';
-function setLaunch(l){
-  if(l===LS) return;LS=l;
+function setLaunch(l,force){
+  if(l===LS&&!force) return;LS=l;
   ev('holding.forEach(x=>delete x.s.hold);holding=[];');
   if(!l){ev("{const i=EXPLORE.indexOf('ppnew');if(i>=0)EXPLORE.splice(i,1)}");return;}
   const T=TYPES[TYPE];
@@ -446,10 +452,17 @@ function placeCard(sub,r){
   else {x=r.x-g-cw;y=r.y+r.h/2-ch/2;}
   card.style.left=Math.max(12,Math.min(SW-cw-12,x))+'px';card.style.top=Math.max(12,Math.min(SH-ch-12,y))+'px';
 }
+function menuSpot(el){
+  const m=!fast&&q('.dsh-menu a.on'), s2=$('spot2');
+  if(!m||!el||el.contains(m)){s2.classList.remove('on');return;}
+  const r=rectOf(m),p=3;
+  Object.assign(s2.style,{left:r.x-p+'px',top:r.y-p+'px',width:r.w+2*p+'px',height:r.h+2*p+'px'});s2.classList.add('on');
+}
 async function show(){
   const sub=S[pos.mi].subs[pos.si];
   const el=sub.el&&sub.el();
-  if(el){await reveal(el);const r=rectOf(el),p=8;
+  menuSpot(el);
+  if(el){if(sub.stay) W.scrollTo({top:0,behavior:'instant'}); else await reveal(el);const r=rectOf(el),p=8;
     spot.className='spot';Object.assign(spot.style,{left:r.x-p+'px',top:r.y-p+'px',width:r.w+2*p+'px',height:r.h+2*p+'px'});
     placeCard(sub,{x:r.x-p,y:r.y-p,w:r.w+2*p,h:r.h+2*p});}
   else {spot.className='spot full';placeCard(sub,null);}
@@ -458,15 +471,15 @@ async function show(){
 /* ---------- running ---------- */
 async function enter(t){
   const sub=S[pos.mi].subs[pos.si];
-  card.classList.add('hide');tourEl.classList.add('busy');
+  card.classList.add('hide');tourEl.classList.add('busy');$('spot2').classList.remove('on');
   if(sub.run){spot.className='spot off';await sub.run();}
   if(t!==token) return;
   cur.classList.remove('on');tourEl.classList.remove('busy');
   drawDesc();await show();
 }
-async function applyPre(pre){
+async function applyPre(pre,force){
   if(pre.cr) setCR(Object.fromEntries(Object.entries(pre.cr).map(([k,v])=>[k,v==='soon'?Date.now()+1800:v])));
-  setLaunch(pre.launch||'');
+  setLaunch(pre.launch||'',force);
   W.scrollTo(0,0);go(pre.hash);
   await new Promise(r=>setTimeout(r,30));
 }
@@ -474,7 +487,7 @@ async function jump(mi,si=0){
   const t=++token;fast=true;
   const m=S[mi], pt=m.subs[si].part, from=m.subs.findIndex(s=>s.part===pt);
   pos={mi,si:from};
-  await applyPre(pt.pre);
+  await applyPre(pt.pre,true);
   for(let i=from;i<si;i++){const s=m.subs[i];if(s.run) await s.run();if(s.act) await s.act();if(t!==token) return;}
   fast=false;pos={mi,si};drawDesc();await enter(t);
 }
@@ -482,7 +495,7 @@ async function next(){
   const sub=S[pos.mi].subs[pos.si];
   if(sub.restart) return jump(0,1);
   const t=++token;
-  card.classList.add('hide');tourEl.classList.add('busy');
+  card.classList.add('hide');tourEl.classList.add('busy');$('spot2').classList.remove('on');
   if(sub.act){spot.className='spot off';await sub.act();if(t!==token) return;}
   if(pos.si<S[pos.mi].subs.length-1) pos.si++;
   else if(pos.mi<S.length-1) pos={mi:pos.mi+1,si:0};
