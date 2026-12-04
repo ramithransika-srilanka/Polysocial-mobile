@@ -440,10 +440,10 @@ function buildSteps(kind){
    {el:()=>q('.cardwrap'),h:'In Scheduled until it goes live',p:'Next: what happens once creators start posting.',
     run:async()=>{go('#/upcoming');await until(()=>q('.cardwrap'));await sleep(400);}}])];
 
-  /* The jump in time: the campaign has been live for two weeks */
-  const later=P('Two weeks later',`<p><b>${L.title}</b> has been live for two weeks. ${L.joined} creators have joined, ${L.approved} posts are live and new submissions are waiting for review. It sits at the top of Active campaigns.</p>`,
+  /* The jump in time: the day the campaign goes live */
+  const later=P('Your campaign goes live',`<p>It’s the day <b>${L.title}</b> goes live. ${L.joined} creators have joined, ${L.approved} posts are live and new submissions are waiting for review. It sits at the top of Active campaigns.</p>`,
    {hash:'#/active',launch:'fresh'},[
-   {big:1,h:'Two weeks later…',p:`${L.title} is live. ${L.joined} creators joined and the posts are coming in.`,next:'See it'},
+   {big:1,h:'On the day your campaign goes live',p:`${L.title} is live. ${L.joined} creators joined and the posts are coming in.`,next:'See it'},
    {el:()=>q('.cardwrap'),h:'Your new campaign',p:'Live, with the budget spent so far and the creators who joined. Open it to manage it.',act:async()=>{await click('.cardwrap .ctitle');await until(()=>q('.dsh-side'));}}]);
 
   /* ===== 2. Manage creators (invite only) ===== */
@@ -507,8 +507,8 @@ function buildSteps(kind){
 
   const steps=[
    {t:'Create a campaign',d:`<p>Patty Pop writes a brief and sends the request. Polysocial creates the campaign from it, and Patty Pop looks it over, accepts the quotation and approves it to go live.</p>`,parts:create},
-   ...(invite?[{t:'Manage creators',d:`<p>Two weeks in. The campaign is invite only, so Patty Pop keeps track of who’s in: who accepted, who hasn’t${perf?'':' and what each creator agreed to'}.</p>`,parts:crew}]:[]),
-   {t:'Review content',d:`<p>${invite?'':'Two weeks in. '}Creators post and send in their content. Nothing counts for the campaign or gets paid until Patty Pop approves it.</p>`,parts:review},
+   ...(invite?[{t:'Manage creators',d:`<p>The campaign is live. It’s invite only, so Patty Pop keeps track of who’s in: who accepted, who hasn’t${perf?'':' and what each creator agreed to'}.</p>`,parts:crew}]:[]),
+   {t:'Review content',d:`<p>${invite?'':'The campaign is live. '}Creators post and send in their content. Nothing counts for the campaign or gets paid until Patty Pop approves it.</p>`,parts:review},
    {t:'Review analytics',d:`<p>Every approved post is tracked once it’s live: views, reach, engagement and what it cost.</p>`,parts:stats}];
   steps.forEach(m=>m.subs=m.parts.flatMap(pt=>pt.subs.map(s=>(s.part=pt,s))));
   return steps;
@@ -526,13 +526,13 @@ function countUp(sel){
       if(k<1) requestAnimationFrame(f); else n.textContent=t;};
     requestAnimationFrame(f);});
 }
-/* Launch state: none (creating), fresh (two weeks in, submissions waiting) or decided (all reviewed) */
+/* Launch state: none (creating), fresh (live, submissions waiting) or decided (all reviewed) */
 let LS='';
 function setLaunch(l,force){
   if(l===LS&&!force) return;LS=l;
   ev('holding.forEach(x=>delete x.s.hold);holding=[];');
   if(!l){ev("{const i=EXPLORE.indexOf('ppnew');if(i>=0)EXPLORE.splice(i,1)}");return;}
-  ev("{const i=EXPLORE.indexOf('ppreq');if(i>=0)EXPLORE.splice(i,1)}");   // two weeks on, the scheduled campaign is the live one
+  ev("{const i=EXPLORE.indexOf('ppreq');if(i>=0)EXPLORE.splice(i,1)}");   // once it's live, the scheduled campaign is the live one
   const T=TYPES[TYPE];
   ev(`demoLaunch(${JSON.stringify({kind:TYPE,fee:T.pay==='flat'&&T.access==='invite'?'flat':'performance',access:T.access,brief:T.brief,...T.launch})})`);
   if(l==='decided') ev(`{const d=dash('ppnew'), rej=d.pending.find(s=>s.name==='Kavindu Jayasuriya');
