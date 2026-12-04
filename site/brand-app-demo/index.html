@@ -354,6 +354,13 @@ const TYPES={
     product:'Patty Pop is launching the Double Smash. Say what it is, who it’s for and what creators must show.',
     budget:{total:'300000',base:'3000',per1k:'300',max:'30000'},
     launch:{title:'Double Smash: worth the queue',cover:'ppMeal',coverSrc:'img/ppMeal.jpg',plats:['insta','tiktok'],joined:38,approved:24,base:3000,per1k:300,max:30000,total:300000}},
+  'link-performance':{label:'Join link campaign',fee:'Performance fee',access:'link',pay:'flat',
+    desc:'A join link campaign: only creators who open its link or scan its QR code can see the campaign and join. Polysocial makes the link the day it goes live, for your website, your store or your packaging. Creators earn a base price for each post, plus more for its views.',
+    brief:'Bring the Double Smash to our regulars. Put a QR code on every Patty Pop tray and table in Colombo so creators who eat with us can join. Film the first bite in the restaurant, show the tray and the Patty Pop wrapper, and say what makes it worth coming back.',
+    photos:[{name:'double-smash.jpg',src:'img/ppMeal.jpg'},{name:'first-bite.jpg',src:'img/ppBite.jpg'}],
+    product:'Patty Pop wants the creators who already eat there. Say what it is, who it’s for and what creators must show.',
+    budget:{total:'200000',base:'2500',per1k:'250',max:'20000'},
+    launch:{title:'Double Smash: scan the tray',cover:'ppBite',coverSrc:'img/ppBite.jpg',plats:['insta','tiktok'],joined:10,approved:12,base:2500,per1k:250,max:20000,total:200000}},
   'invite-flat':{label:'Invite only campaign',fee:'Flat fee',access:'invite',pay:'flat',
     desc:'An invite only campaign: only the creators you invite can see it and join. Each creator gets the same flat fee for every post.',
     brief:'Combo Tuesdays at Patty Pop: two combo meals for the price of one, every Tuesday in Colombo. Bring a friend, fill the table and film the moment the trays land. The Patty Pop wrapper must be visible in every video. Warm, fun and real. Instagram Reels.',
@@ -371,7 +378,7 @@ const TYPES={
 };
 let TYPE='open-performance';
 /* Flows offered in the menu. The invite-only tours are built and tested but hidden for now. */
-const SHOWN=['open-performance'];
+const SHOWN=['open-performance','link-performance'];
 const sec=s=>()=>q(s)?.closest('.dcard');
 const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
 const ADM='#/campaign/ppnew/admin/';
@@ -387,7 +394,7 @@ const apOpen=()=>{const k=W.location.hash.split('/').pop();return D.querySelecto
 const apLive=live=>[...D.querySelectorAll('.ap')].find(a=>/\d/.test(a.querySelector('.ap-views')?.textContent||'')===live);
 
 function buildSteps(kind){
-  const T=TYPES[kind], invite=T.access==='invite', perf=T.pay==='performance'||!invite, B=T.budget, L=T.launch;
+  const T=TYPES[kind], invite=T.access==='invite', link=T.access==='link', perf=T.pay==='performance'||!invite, B=T.budget, L=T.launch;
   const base={brief:T.brief,files:T.photos,access:T.access,pay:T.pay};
   const designed={...base,sent:true,ready:0,version:2,approved:true,creatorsOk:true};
   const funded={...designed,...B};
@@ -408,10 +415,10 @@ function buildSteps(kind){
    {hash:'#/create/basics',cr:{}},[
    {el:sec('textarea[data-crf="brief"]'),h:'Write the brief',p:T.product,run:()=>type('textarea[data-crf="brief"]',T.brief)},
    {el:()=>q('.cr-files'),h:'Add product photos',p:'They become the cover of the campaign.',run:async()=>{await point(q('.cr-add'));ev(`CR.files=${JSON.stringify(T.photos)};crSave();crRender()`);await sleep(300);}}]),
-  P('Choose who joins',`<p><b>Open campaign:</b> any creator on Polysocial can join. <b>Invite only:</b> you pick the creators. ${invite?'Patty Pop wants to choose its creators for this one, so it’s invite only.':'Patty Pop wants as many creators as possible on the launch, so it’s open.'} Then set the dates and send the request.</p>`,
+  P('Choose who joins',`<p><b>Open campaign:</b> any creator on Polysocial can join. <b>Invite only:</b> you pick the creators. <b>Join link:</b> only creators who open the campaign’s link or scan its QR code. ${invite?'Patty Pop wants to choose its creators for this one, so it’s invite only.':link?'Patty Pop wants the creators who already eat there, so it’s a join link: a QR code on every tray.':'Patty Pop wants as many creators as possible on the launch, so it’s open.'} Then set the dates and send the request.</p>`,
    {hash:'#/create/basics',cr:{brief:T.brief,files:T.photos}},[
    {el:sec('[data-f="design"]'),h:'Who designs it?',p:'“We’ll design it”: Polysocial designs the campaign from your brief.'},
-   {el:sec('[data-f="access"]'),h:'Who can join?',p:invite?'Patty Pop picks Invite only: you choose the creators.':'Patty Pop keeps it open, so every creator can join.',run:()=>click(`[data-f="access"][data-v="${T.access}"]`)},
+   {el:sec('[data-f="access"]'),h:'How can creators join?',p:invite?'Patty Pop picks Invite only: you choose the creators.':link?'Patty Pop picks Join link: only creators with the link or QR code can join.':'Patty Pop keeps it open, so every creator can join.',run:()=>click(`[data-f="access"][data-v="${T.access}"]`)},
    {el:sec('[data-crf="start"]'),h:'Pick the dates',p:'Go live a week from today and run for three weeks.'},
    {el:()=>q('#cr-next'),h:'Send the request',p:'It goes to Polysocial.',act:async()=>{await click('#cr-next');await until(()=>q('.rq-head'));}}]),
   P('Your request',`<p>A sent request waits under <b>Requests</b>, the new icon in the top menu, while Polysocial reads the brief. Until Polysocial accepts it you can take it back and change it. If Polysocial has a question, it shows up in the remarks, and you get a notification.</p>`,
@@ -440,7 +447,7 @@ function buildSteps(kind){
    {el:()=>q('.rq-act .wn-go'),h:'Review the quotation',p:'',act:async()=>{await click('.rq-act .wn-go');await until(()=>q('.rq-tbl'));}},
    {el:()=>q('.rq-tbl'),h:`Quotation: ${rs(total)}`,p:'Creator payouts, design and management included, no platform fee.'},
    {el:()=>q('[data-rq="quote-ok"]'),h:'Accept it',p:'Or request changes, and Polysocial makes them.',act:async()=>{await click('[data-rq="quote-ok"]');await until(()=>q('[data-rq="approve"]'));}}]),
-  P('Approve and schedule',`<p>With the quotation accepted, <b>approve the campaign</b>. Confirm the terms and it’s scheduled: it goes live on its start date${invite?' and the creators Patty Pop picked get their invites':' and every creator on Polysocial can find it and join'}. It moves to <b>Scheduled</b> until then.</p>`,
+  P('Approve and schedule',`<p>With the quotation accepted, <b>approve the campaign</b>. Confirm the terms and it’s scheduled: it goes live on its start date${invite?' and the creators Patty Pop picked get their invites':link?' and Polysocial makes its join link and QR code':' and every creator on Polysocial can find it and join'}. It moves to <b>Scheduled</b> until then.</p>`,
    {hash:REQ+'news',cr:{...readyFull,quoteOk:true}},[
    {el:()=>q('[data-rq="approve"]'),h:'Approve campaign',p:'The quotation is accepted. Now approve the campaign.',act:async()=>{await click('[data-rq="approve"]');await until(()=>D.querySelector('.rq-modal'));}},
    {el:()=>D.querySelector('.rq-modal'),h:'Confirm',p:'It goes live on its start date. Until then its budget is held.',run:()=>click('#rq-terms')},
@@ -470,8 +477,16 @@ function buildSteps(kind){
    {el:()=>q('.neg-grid')?.closest('.dcard'),h:'Price limits',p:'Opening offer, target and the maximum you’d pay.'},
    {el:()=>q('.neg-opts')?.closest('.dcard'),h:'Time limit',p:'Every negotiation closes at the deadline, with or without a deal.'}]));
 
+  /* Join link campaigns: the link made on go-live day, and the creators who joined through it */
+  const joinLink=P('Your join link',`<p>Polysocial made the campaign’s <b>join link</b> the day it went live. Only creators who open it or scan its QR code can see the campaign and join, so Patty Pop puts the QR code on every tray. <b>Creators</b> lists everyone who joined through it.</p>`,
+   {hash:ADM+'news',launch:'fresh'},[
+   {el:()=>q('.rq-jl'),h:'Your join link',p:'Made the day the campaign went live. Nobody without it can see the campaign.'},
+   {el:()=>q('.rq-lrow'),h:'Share it',p:'Copy the link for your website, or download the QR code for your store and packaging.'},
+   {el:()=>q(menu('join')),h:'Its own page',p:'The link and QR code also have their own page in the campaign menu.'},
+   {el:()=>q('.inv-list'),h:'Who joined through the link',p:'Everyone who opened the link and joined. Their posts arrive in Pending approvals.',run:async()=>{await click(menu('creators'));await until(()=>q('.inv-list'));}}]);
+
   /* ===== 3. Review content ===== */
-  const review=[...(invite?[]:[later]),
+  const review=[...(invite?[]:[later]),...(link?[joinLink]:[]),
   P('What’s new',`<p>The campaign admin opens on <b>What’s new</b>: what changed since the last visit (creators joined, posts live, the top post, the budget spent) and what’s waiting on you.</p>`,
    {hash:ADM+'news',launch:'fresh'},[
    {el:()=>q('.dsh-side'),h:'One menu per campaign',p:'Details, creators, submissions, analytics and the inbox.',run:()=>click(menu('news'))},
@@ -513,7 +528,7 @@ function buildSteps(kind){
    {hash:ADM+'details',launch:'decided'},[
    {el:sec('.tiles'),h:'Track performance',p:'Content submitted, waiting, approved and total views.',run:()=>click(menu('details'))},
    {el:sec('.adm-budget'),h:'Budget and cost',p:'Spent and remaining, then the cost per post, per 1,000 reach and per engagement.'},
-   {big:1,h:`That’s how you run an ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them.',next:'Start again',restart:1}])];
+   {big:1,h:`That’s how you run ${/^[AEIOU]/.test(T.label)?'an':'a'} ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them.',next:'Start again',restart:1}])];
 
   const steps=[
    {t:'Create a campaign',d:`<p>Patty Pop writes a brief and sends the request. Polysocial creates the campaign from it, and Patty Pop looks it over, accepts the quotation and approves it to go live.</p>`,parts:create},

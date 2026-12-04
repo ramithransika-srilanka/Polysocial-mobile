@@ -185,7 +185,7 @@ s = s.replace('</style>', '.cr-done .ok.wait{background:var(--blue-500,#1548eb);
 # quotation and approves it, and it is scheduled to go live.
 REQ = r"""
 /* ================= Demo: campaign requests ================= */
-const QREF='PS-Q-2026-028', CREF='PS-CMP-PATTY-2026-000076';
+const QREF='PS-Q-2026-028', CREF='PS-CMP-PATTY-2026-000076', JOINURL='https://creator.app.polysocial.cc/j/pP7vKq2WxZr9LmT4nB8sYc3HdF6gJu1EaQ5o';
 const RQ_PILL={sent:['Sent to Polysocial','Polysocial is reading your brief','amber'],accepted:['Accepted · Polysocial is creating it','Polysocial is creating the campaign','blue'],
   ready:['Waiting for your approval','Review it · approve it, or ask for changes','blue'],scheduled:['Scheduled','Goes live on its start date','green']};
 const rqRS=n=>'Rs. '+Math.round(n).toLocaleString('en-US');
@@ -225,13 +225,13 @@ function viewRequest(){
       <form class="rq-form" data-rq-form="1"><input id="rq-input" placeholder="Add a note for Polysocial" autocomplete="off" aria-label="Add a note for Polysocial"><button type="submit" aria-label="Send">${OKIC}</button></form></section>
     <section class="dcard"><h2>Basics</h2><p class="rq-brief">${esc(CR.brief)}</p>${kv([['Goes live',crDate(CR.start)+' '+crTime(CR.time)],['Ends',crDate(CR.end)]])}</section>
     <section class="dcard"><h2>Details &amp; creators</h2>${kv([['Platforms',d.plats.map(p=>PLATNAME[p]).join(', ')],['Creator persona',esc(persona)],['Creator tiers','Nano, Micro'],
-      ['How creators join',CR.access==='invite'?'Only the creators you invite':'Open · any creator on Polysocial can join']])}</section>
+      ['How creators join',{invite:'Only the creators you invite',link:'Join link · only creators who open the link or scan the QR code'}[CR.access]||'Open · any creator on Polysocial can join']])}</section>
   </div>`;
 }
 /* The pending campaign's What's new: the approval card */
 function rqNews(){
   const c=C.ppreq, sch=CR.req==='scheduled', say=t=>`<div class="bub them">${t}</div>`;
-  const card=sch?'':`<div class="bub them act rq-act"><b>Approve this campaign to launch it</b><span>Polysocial set it up for you. Look it over as a creator sees it, then approve it or ask for changes. Approving schedules it to go live on its start date.</span>
+  const card=sch?'':`<div class="bub them act rq-act"><b>Approve this campaign to launch it</b><span>Polysocial set it up for you. Look it over as a creator sees it, then approve it or ask for changes. Approving schedules it to go live on its start date${CR.access==='link'?'. Its join link and QR code are made the day it goes live':''}.</span>
     <div class="rq-btns">${CR.quoteOk?'<button class="wn-go" type="button" data-rq="approve">Approve campaign</button>':'<a class="wn-go" href="#/campaign/ppreq/admin/quote">Review quotation</a>'}<button class="rq-ghost" type="button" data-rq="changes"${CR.quoteOk?' disabled':''}>Request changes</button>
     <a class="rq-ghost" href="#/campaign/ppreq" data-cdrawer="ppreq">View as creator</a></div></div>`;
   return `<section class="dcard wn"><div class="wn-msgs" id="wn-msgs"><p class="wn-sess">Today</p>
@@ -252,6 +252,20 @@ function rqQuote(){
       <tr class="tot"><td>Total</td><td>${rqRS(t)}</td></tr></table>
     <p class="rq-mut">The budget is held from your brand budget when you approve the campaign and paid out only for content you approve. Whatever isn’t spent comes back to you. The invoice follows when the campaign ends.</p>
     <div class="rq-row" id="rq-qact">${CR.quoteOk?'<span class="rq-pill green">Quotation accepted</span>':'<button class="btn btn-pri" type="button" data-rq="quote-ok">Accept quotation</button><button class="btn btn-sec" type="button" data-rq="changes">Request changes</button>'}</div></section>`;
+}
+/* Join link campaigns: a QR code look-alike and the link creators join through */
+function rqQR(){const n=25,r=rng('pattypop-join');let o='';
+  const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#121212"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#121212"/>`;
+  const inF=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++) if(!inF(x,y)&&r()<.48) o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#121212"/>`;
+  return `<svg viewBox="-1 -1 27 27" shape-rendering="crispEdges" aria-label="QR code"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/>${o}${fin(0,0)}${fin(18,0)}${fin(0,18)}</svg>`;}
+function rqJoin(id){
+  const c=C[id], n=+c.joinedShort||0;
+  return `<section class="dcard rq-jl">${dhead('Join link','Put this link on your website, or show its QR code. Creators who open it sign up or log in to Polysocial and land on this campaign. Nobody else can see it.')}
+    <div class="rq-join"><div class="rq-qr">${rqQR()}</div><div class="rq-jr">
+      <div class="rq-lrow"><div class="rq-link">${JOINURL}</div><button class="btn btn-pri" type="button" data-act="copy" data-v="${JOINURL}" data-done="Join link copied">${COPYIC}Copy link</button></div>
+      <div class="rq-row"><span class="rq-pill green">Link on</span><span class="rq-mut">${n?n+' creators joined.':'No creators have joined yet.'}</span></div>
+      <div class="rq-row"><button class="btn btn-sec" type="button" data-act="soon">Download QR code</button><button class="btn btn-sec" type="button" data-act="soon">Turn off</button><button class="btn btn-sec" type="button" data-act="soon">Reset link</button></div></div></div></section>`;
 }
 function rqModal(){
   const c=C.ppreq, m=document.createElement('div');m.className='cr-scrim';m.id='rq-modal';
@@ -316,6 +330,15 @@ RQCSS = """
 .rq-mh{padding:14px 18px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);}
 .rq-mb{padding:18px;font-size:14px;line-height:20px;}.rq-mb ul{margin:10px 0 14px 18px;color:var(--grey-700);font-size:13px;}.rq-mb li+li{margin-top:6px;}
 .rq-mf{justify-content:flex-end;margin:0;padding:0 18px 18px;}
+.rq-join{display:flex;gap:20px;align-items:center;margin-top:12px;}
+.rq-qr{width:140px;height:140px;padding:8px;border:1px solid var(--line);border-radius:12px;flex:none;}.rq-qr svg{width:100%;height:100%;display:block;}
+.rq-jr{flex:1;min-width:0;}
+.rq-lrow{display:flex;gap:10px;align-items:center;}
+.rq-link{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;}
+.rq-lrow .btn{flex:none;display:inline-flex;align-items:center;gap:6px;}.rq-lrow .btn svg{width:16px;height:16px;}
+.rq-jr .rq-row{margin-top:12px;}
+.rq-jl+.wn{margin-top:16px;}
+.inv-joined{color:#1a7f37!important;}
 """
 s = s.replace('</style>', RQCSS + '</style>', 1)
 
@@ -340,9 +363,10 @@ sub("return crHead('What is the campaign about?')+", "return crHead('Request to 
 # The pending campaign: status label, its own sections, hidden from the lists until it is scheduled
 sub("<span class=\"dsh-status ${c.status}\">${c.status}</span>", "<span class=\"dsh-status ${c.status}\">${c.statusLabel||c.status}</span>")
 sub("const SECTIONS=[['news','What’s new'],", "const SECTIONS=[['quote','Quotation & invoice'],['news','What’s new'],")
-sub("const SECWHEN={", "const SECWHEN={quote:c=>c.id==='ppreq',")
+sub("['creators','Creators'],", "['join','Join link'],['creators','Creators'],")
+sub("const SECWHEN={", "const SECWHEN={quote:c=>c.id==='ppreq',join:c=>c.access==='link'&&c.status==='active',")
 sub("function secNews(id){\n", "function secNews(id){\n  if(id==='ppreq') return rqNews();\n")
-sub("const body={news:secNews,", "const body={quote:rqQuote,news:secNews,")
+sub("const body={news:secNews,", "const body={quote:rqQuote,join:rqJoin,news:id=>(C[id].access==='link'&&C[id].status==='active'?rqJoin(id):'')+secNews(id),")
 # The campaign tabs of the live app: Active, Pending action (waiting on the brand), Scheduled, Completed
 sub('''  <a href="#/active" data-tab="active">Active</a>
   <a href="#/completed" data-tab="completed">Completed</a>
@@ -354,6 +378,23 @@ sub("const TABS={active:'Active campaigns',completed:'Completed campaigns',upcom
     "const TABS={active:'Active campaigns',pending:'Pending action',upcoming:'Scheduled campaigns',completed:'Completed campaigns'};")
 sub("<h2>No ${state.tab} campaigns yet</h2>", "<h2>No ${{upcoming:'scheduled'}[state.tab]||state.tab} campaigns yet</h2>")
 sub("{active:'Campaigns that are live right now show up here.',", "{active:'Campaigns that are live right now show up here.',pending:'Campaigns Polysocial created for you wait here for your approval.',")
+
+# A third way to join, as in the live app: a join link (with a QR code) that only those who open it can use
+LINKIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 006.4 0l3.2-3.2a4.5 4.5 0 00-6.4-6.4L11.8 5.8"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3.2 3.2a4.5 4.5 0 006.4 6.4l1.4-1.4"/></svg>'
+sub("const ACCESS={open:'Open',invite:'Invite only'};", "const ACCESS={open:'Open',invite:'Invite only',link:'Link only'};\nconst LINKIC='" + LINKIC + "';")
+sub("${c.access==='invite'?LOCK:UNLOCK}", "${c.access==='open'?UNLOCK:LOCK}", -1)
+sub("${c.access==='invite'?'Invite only':'Open campaign'}", "${{invite:'Invite only',link:'Link only'}[c.access]||'Open campaign'}")
+sub("<h2>Who can join? <span class=\"cr-req\">Required</span></h2>", "<h2>How can creators join? <span class=\"cr-req\">Required</span></h2>")
+sub("${rc('access','invite','Invite only','Only creators you select.',LOCK)}",
+    "${rc('access','invite','Invite only','Only creators you select.',LOCK)}${rc('access','link','Join link','Only creators who open the link or scan its QR code.',LINKIC)}")
+sub("const crPerf=()=>CR.access==='open'||CR.pay==='performance';", "const crPerf=()=>CR.access!=='invite'||CR.pay==='performance';")
+sub("const crDetailsOk=()=>CR.sent&&CR.approved&&(CR.access==='open'||CR.creatorsOk);", "const crDetailsOk=()=>CR.sent&&CR.approved&&(CR.access!=='invite'||CR.creatorsOk);")
+sub("crBar('#/create/'+(CR.access==='open'?'details':'creators'),", "crBar('#/create/'+(CR.access!=='invite'?'details':'creators'),")
+
+sub("creators:c=>c.access==='invite'||c.fee==='flat',", "creators:c=>c.access==='invite'||c.fee==='flat'||c.access==='link'&&c.status==='active',")
+sub("    ${c.pending?`<div class=\"inv-pend\">", "    ${C[id].access==='link'?'<div class=\"inv-pend\"><span class=\"inv-joined\">Joined through the link</span></div>':c.pending?`<div class=\"inv-pend\">")
+
+s = s.replace('</style>', '.cr-rc:has([data-f="access"]){grid-template-columns:repeat(3,minmax(0,1fr));}\n</style>', 1)
 
 # Fresh state on every load of the demo
 sub("<script>\nfunction fallback(img){", "<script>\ntry{Object.keys(localStorage).filter(k=>k.startsWith('demo.pattypop')).forEach(k=>localStorage.removeItem(k));}catch(e){}\nfunction fallback(img){")
