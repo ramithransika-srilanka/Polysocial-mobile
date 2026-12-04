@@ -198,7 +198,7 @@ function rqCampaign(){
   const d=crDesign(), perf=crPerf(), t=crTotal(), sch=CR.req==='scheduled';
   A.ppReqCover=CR.files[0]?.src||A.ppMeal;
   C.ppreq=Object.assign({},C.ppwings,{id:'ppreq',img:'ppReqCover',title:CR.title||d.title,access:CR.access,fee:perf?'performance':'flat',
-    status:'upcoming',statusLabel:sch?'Scheduled':'Pending',reqHide:!sch,time:sch?'Goes live on '+rqStart():'Sent '+rqAgo(),right:crWeeks()+' run',
+    status:sch?'upcoming':'pending',statusLabel:sch?'Scheduled':'Pending',time:sch?'Goes live on '+rqStart():'Sent '+rqAgo(),right:crWeeks()+' run',
     progress:0,joined:'0 joined',joinedShort:'0',spent:'Rs. 0',available:rqRS(t),budget:rqRS(t),budgetN:t,money:`<span>Rs. 0 /</span><b>${rqRS(t)}</b>`,
     list:perf?[['Base price per content',rqRS(num(CR.base))],['Max earning per content',rqRS(num(CR.max))],['Performance pricing',rqRS(num(CR.per1k))+' / 1K views'],['Total budget',rqRS(t)]]
              :[['Flat fee per content',rqRS(num(CR.fee))],['Slots',String(num(CR.count))],['Slots filled','0'],['Total budget',rqRS(t)]],
@@ -237,7 +237,7 @@ function rqNews(){
   return `<section class="dcard wn"><div class="wn-msgs" id="wn-msgs"><p class="wn-sess">Today</p>
     ${say(`Polysocial sent you quotation ${QREF} for ${esc(c.title)} · review and approve it <a class="rq-a" href="#/campaign/ppreq/admin/quote">Open</a>`)}
     ${say('No creators have joined yet.')}${say(`You’ve spent Rs. 0 of your ${c.budget} budget (0%).`)}
-    ${sch?say(`Approved. It goes live on ${rqStart()}; until then it waits under Upcoming campaigns.`)+say('You’re all caught up. Nothing needs your attention right now.'):say('1 thing needs your attention.')+card}
+    ${sch?say(`Approved. It goes live on ${rqStart()}; until then it waits under Scheduled.`)+say('You’re all caught up. Nothing needs your attention right now.'):say('1 thing needs your attention.')+card}
   </div><form class="ib-form" id="wn-form"><input id="wn-input" placeholder="Ask Polysocial about this campaign…" autocomplete="off" aria-label="Message about this campaign"><button class="btn btn-pri" type="submit">Send</button></form></section>`;
 }
 function rqQuote(){
@@ -269,7 +269,7 @@ function rqModal(){
   const c=C.ppreq, m=document.createElement('div');m.className='cr-scrim';m.id='rq-modal';
   m.innerHTML=`<div class="cr-modal rq-modal" role="dialog" aria-modal="true" aria-label="Go live"><div class="rq-mh">Go live · ${esc(c.title)}</div>
     <div class="rq-mb"><b>Before “${esc(c.title)}” goes live, please confirm:</b><ul>
-      <li>It goes live for creators on its start date, ${rqStart()} · until then it waits under Upcoming campaigns and its budget is held.</li>
+      <li>It goes live for creators on its start date, ${rqStart()} · until then it waits under Scheduled and its budget is held.</li>
       <li>Creators are paid from your brand budget for the content you approve, on the campaign’s pay terms and budget.</li>
       <li>You’ve checked the campaign · its design, creators and budget · and it’s right.</li></ul>
       <label class="cr-ck"><input type="checkbox" id="rq-terms"><span>I accept the Polysocial Terms &amp; Conditions and the Campaign Owner terms for this campaign.</span></label></div>
@@ -359,7 +359,17 @@ sub("const SECTIONS=[['news','What’s new'],", "const SECTIONS=[['quote','Quota
 sub("const SECWHEN={", "const SECWHEN={quote:c=>c.id==='ppreq',join:c=>c.id==='ppreq'&&CR.req==='scheduled',")
 sub("function secNews(id){\n", "function secNews(id){\n  if(id==='ppreq') return rqNews();\n")
 sub("const body={news:secNews,", "const body={quote:rqQuote,join:rqJoin,news:secNews,")
-sub("let ids=EXPLORE.filter(id=>{const c=C[id];", "let ids=EXPLORE.filter(id=>{const c=C[id];if(c.reqHide) return false;")
+# The campaign tabs of the live app: Active, Pending action (waiting on the brand), Scheduled, Completed
+sub('''  <a href="#/active" data-tab="active">Active</a>
+  <a href="#/completed" data-tab="completed">Completed</a>
+  <a href="#/upcoming" data-tab="upcoming">Upcoming</a>''', '''  <a href="#/active" data-tab="active">Active</a>
+  <a href="#/pending" data-tab="pending">Pending action</a>
+  <a href="#/upcoming" data-tab="upcoming">Scheduled</a>
+  <a href="#/completed" data-tab="completed">Completed</a>''')
+sub("const TABS={active:'Active campaigns',completed:'Completed campaigns',upcoming:'Upcoming campaigns'};",
+    "const TABS={active:'Active campaigns',pending:'Pending action',upcoming:'Scheduled campaigns',completed:'Completed campaigns'};")
+sub("<h2>No ${state.tab} campaigns yet</h2>", "<h2>No ${{upcoming:'scheduled'}[state.tab]||state.tab} campaigns yet</h2>")
+sub("{active:'Campaigns that are live right now show up here.',", "{active:'Campaigns that are live right now show up here.',pending:'Campaigns Polysocial created for you wait here for your approval.',")
 
 # Fresh state on every load of the demo
 sub("<script>\nfunction fallback(img){", "<script>\ntry{Object.keys(localStorage).filter(k=>k.startsWith('demo.pattypop')).forEach(k=>localStorage.removeItem(k));}catch(e){}\nfunction fallback(img){")

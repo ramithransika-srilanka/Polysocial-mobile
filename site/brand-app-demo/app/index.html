@@ -1484,8 +1484,9 @@ html{scrollbar-gutter:auto;scrollbar-width:none;}html::-webkit-scrollbar{display
 </header>
 <nav class="subnav" id="subnav" aria-label="Campaign status">
   <a href="#/active" data-tab="active">Active</a>
+  <a href="#/pending" data-tab="pending">Pending action</a>
+  <a href="#/upcoming" data-tab="upcoming">Scheduled</a>
   <a href="#/completed" data-tab="completed">Completed</a>
-  <a href="#/upcoming" data-tab="upcoming">Upcoming</a>
 </nav>
 <div class="viewbar"><span class="msg" role="status" id="viewbar-msg">You are viewing this page as a creator</span><a class="viewbar-btn" id="viewbar-switch" href="#/active">Switch to admin</a></div>
 <main class="content" id="view"></main>
@@ -1676,7 +1677,7 @@ const FIXEDIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 /* Only PickMe is shown. The other campaigns stay in C; add their ids back here to show them again:
    'uber','eats','hiru','starbucks','burgerking','dominos','kfc','shakira' */
 const EXPLORE=['pickme'];
-const TABS={active:'Active campaigns',completed:'Completed campaigns',upcoming:'Upcoming campaigns'};
+const TABS={active:'Active campaigns',pending:'Pending action',upcoming:'Scheduled campaigns',completed:'Completed campaigns'};
 
 /* PickMe ride review campaign: the same photos and logo as polysocial.cc/campaigns/pickme */
 Object.assign(A,{pickmeRider:'images/pickme/rider-main.jpg',pickmeRider2:'images/pickme/rider-2.jpg',pickmeRider3:'images/pickme/rider-3.jpg',pickmeBadge:'images/pickme/pickme-logo.png'});
@@ -1845,7 +1846,7 @@ function renderFeed(){
     setTimeout(()=>{state.loaded=true;renderFeed();},600);return;
   }
   const q=state.q.trim().toLowerCase();
-  let ids=EXPLORE.filter(id=>{const c=C[id];if(c.reqHide) return false;
+  let ids=EXPLORE.filter(id=>{const c=C[id];
     if(c.status!==state.tab) return false;
     if(!['All','Price'].includes(state.cat)&&c.cat!==state.cat) return false;
     if(state.access&&c.access!==state.access) return false;
@@ -1853,7 +1854,7 @@ function renderFeed(){
     return !q||(c.title+' '+c.brand).toLowerCase().includes(q);});
   if(state.cat==='Price') ids=[...ids].sort((a,b)=>C[b].budgetN-C[a].budgetN);
   f.innerHTML=ids.length?ids.map((id,i)=>cardHTML(id).replace('class="cardwrap"',`class="cardwrap" style="--i:${i}"`)).join('')
-    :!q&&state.cat==='All'&&!state.access&&!state.fee?`<div class="ph"><div class="tag2">No campaigns</div><h2>No ${state.tab} campaigns yet</h2><p>${{active:'Campaigns that are live right now show up here.',completed:'Campaigns move here once they end.',upcoming:'Scheduled campaigns show up here before they go live.'}[state.tab]}</p></div>`
+    :!q&&state.cat==='All'&&!state.access&&!state.fee?`<div class="ph"><div class="tag2">No campaigns</div><h2>No ${{upcoming:'scheduled'}[state.tab]||state.tab} campaigns yet</h2><p>${{active:'Campaigns that are live right now show up here.',pending:'Campaigns Polysocial created for you wait here for your approval.',completed:'Campaigns move here once they end.',upcoming:'Scheduled campaigns show up here before they go live.'}[state.tab]}</p></div>`
     :`<div class="ph"><div class="tag2">No campaigns</div><h2>Nothing matches “${esc(state.q||[state.access&&ACCESS[state.access],state.fee&&FEE[state.fee]].filter(Boolean).join(' · ')||state.cat)}”</h2><p>Try another brand name or clear the search to see every ${state.tab} campaign.</p><div class="tag" data-act="clear">Clear filters</div></div>`;
   bindAssets(f);
 }
@@ -3480,7 +3481,7 @@ function rqCampaign(){
   const d=crDesign(), perf=crPerf(), t=crTotal(), sch=CR.req==='scheduled';
   A.ppReqCover=CR.files[0]?.src||A.ppMeal;
   C.ppreq=Object.assign({},C.ppwings,{id:'ppreq',img:'ppReqCover',title:CR.title||d.title,access:CR.access,fee:perf?'performance':'flat',
-    status:'upcoming',statusLabel:sch?'Scheduled':'Pending',reqHide:!sch,time:sch?'Goes live on '+rqStart():'Sent '+rqAgo(),right:crWeeks()+' run',
+    status:sch?'upcoming':'pending',statusLabel:sch?'Scheduled':'Pending',time:sch?'Goes live on '+rqStart():'Sent '+rqAgo(),right:crWeeks()+' run',
     progress:0,joined:'0 joined',joinedShort:'0',spent:'Rs. 0',available:rqRS(t),budget:rqRS(t),budgetN:t,money:`<span>Rs. 0 /</span><b>${rqRS(t)}</b>`,
     list:perf?[['Base price per content',rqRS(num(CR.base))],['Max earning per content',rqRS(num(CR.max))],['Performance pricing',rqRS(num(CR.per1k))+' / 1K views'],['Total budget',rqRS(t)]]
              :[['Flat fee per content',rqRS(num(CR.fee))],['Slots',String(num(CR.count))],['Slots filled','0'],['Total budget',rqRS(t)]],
@@ -3519,7 +3520,7 @@ function rqNews(){
   return `<section class="dcard wn"><div class="wn-msgs" id="wn-msgs"><p class="wn-sess">Today</p>
     ${say(`Polysocial sent you quotation ${QREF} for ${esc(c.title)} · review and approve it <a class="rq-a" href="#/campaign/ppreq/admin/quote">Open</a>`)}
     ${say('No creators have joined yet.')}${say(`You’ve spent Rs. 0 of your ${c.budget} budget (0%).`)}
-    ${sch?say(`Approved. It goes live on ${rqStart()}; until then it waits under Upcoming campaigns.`)+say('You’re all caught up. Nothing needs your attention right now.'):say('1 thing needs your attention.')+card}
+    ${sch?say(`Approved. It goes live on ${rqStart()}; until then it waits under Scheduled.`)+say('You’re all caught up. Nothing needs your attention right now.'):say('1 thing needs your attention.')+card}
   </div><form class="ib-form" id="wn-form"><input id="wn-input" placeholder="Ask Polysocial about this campaign…" autocomplete="off" aria-label="Message about this campaign"><button class="btn btn-pri" type="submit">Send</button></form></section>`;
 }
 function rqQuote(){
@@ -3551,7 +3552,7 @@ function rqModal(){
   const c=C.ppreq, m=document.createElement('div');m.className='cr-scrim';m.id='rq-modal';
   m.innerHTML=`<div class="cr-modal rq-modal" role="dialog" aria-modal="true" aria-label="Go live"><div class="rq-mh">Go live · ${esc(c.title)}</div>
     <div class="rq-mb"><b>Before “${esc(c.title)}” goes live, please confirm:</b><ul>
-      <li>It goes live for creators on its start date, ${rqStart()} · until then it waits under Upcoming campaigns and its budget is held.</li>
+      <li>It goes live for creators on its start date, ${rqStart()} · until then it waits under Scheduled and its budget is held.</li>
       <li>Creators are paid from your brand budget for the content you approve, on the campaign’s pay terms and budget.</li>
       <li>You’ve checked the campaign · its design, creators and budget · and it’s right.</li></ul>
       <label class="cr-ck"><input type="checkbox" id="rq-terms"><span>I accept the Polysocial Terms &amp; Conditions and the Campaign Owner terms for this campaign.</span></label></div>
