@@ -13,7 +13,7 @@
  * totals still count Instagram `followers` only.
  *
  * `cost` is the price a brand pays for one Instagram reel from the creator,
- * in Rs., inclusive of the Polysocial commission.
+ * in Rs., inclusive of the Polysocial fees.
  *
  * `personas` and `styles` (content creation style) are lists: a creator can
  * carry several tags in each.

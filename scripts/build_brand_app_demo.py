@@ -247,7 +247,7 @@ function rqQuote(){
     <table class="rq-tbl"><tr><th>Item</th><th>Amount</th></tr>
       <tr><td>Creator payouts<small>${pay} · paid only for content you approve</small></td><td>${rqRS(t)}</td></tr>
       <tr><td>Campaign design and management<small>The brief, script, creators and approvals, by Polysocial</small></td><td>Included</td></tr>
-      <tr><td>Platform fee<small>None: Polysocial only takes a commission on creator payouts</small></td><td>Rs. 0</td></tr>
+      <tr><td>Platform fee<small>Campaign Owners pay no platform fee</small></td><td>Rs. 0</td></tr>
       <tr class="tot"><td>Total</td><td>${rqRS(t)}</td></tr></table>
     <p class="rq-mut">The budget is held from your brand budget when you approve the campaign and paid out only for content you approve. Whatever isn’t spent comes back to you. The invoice follows when the campaign ends.</p>
     <div class="rq-row" id="rq-qact">${CR.quoteOk?'<span class="rq-pill green">Quotation accepted</span>':'<button class="btn btn-pri" type="button" data-rq="quote-ok">Accept quotation</button><button class="btn btn-sec" type="button" data-rq="changes">Request changes</button>'}</div></section>`;
