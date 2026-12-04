@@ -99,6 +99,10 @@ a{color:inherit;}
 .card{position:absolute;width:320px;padding:18px 18px 14px;border-radius:16px;background:var(--blue);color:#fff;box-shadow:0 18px 44px rgba(21,72,235,.35);
   transition:left .45s var(--ease),top .45s var(--ease),opacity .25s ease,transform .25s ease;}
 .card.hide{opacity:0;transform:translateY(6px);pointer-events:none;}
+/* Every card can be dragged out of the way; the next step puts it back in its default place */
+.card{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;}
+.card .b{cursor:pointer;}
+.card.drag{cursor:grabbing;transition:opacity .25s ease,transform .25s ease;box-shadow:0 24px 56px rgba(21,72,235,.42);}
 .card .lbl{font-size:12px;line-height:16px;font-weight:500;opacity:.75;}
 .card h3{margin-top:4px;font-size:16px;line-height:22px;font-weight:600;}
 .card p{margin-top:6px;font-size:14px;line-height:20px;opacity:.92;}
@@ -599,6 +603,22 @@ function placeCard(sub,r){
   else {x=r.x-g-cw;y=r.y+r.h/2-ch/2;}
   card.style.left=Math.max(12,Math.min(SW-cw-12,x))+'px';card.style.top=Math.max(12,Math.min(SH-ch-12,y))+'px';
 }
+/* Drag a card anywhere inside the window. Moves are in the window's own 1200 x 750 space, so divide by its scale. */
+(function dragCard(){
+  let d=null;
+  card.addEventListener('pointerdown',e=>{
+    if(e.button!==0||e.target.closest('button,a')) return;
+    const k=card.getBoundingClientRect().width/card.offsetWidth||1;
+    d={id:e.pointerId,x:e.clientX,y:e.clientY,l:card.offsetLeft,t:card.offsetTop,k};
+    card.setPointerCapture(e.pointerId);card.classList.add('drag');e.preventDefault();});
+  card.addEventListener('pointermove',e=>{
+    if(!d||e.pointerId!==d.id) return;
+    const SW=1200,SH=750,M=8;
+    card.style.left=Math.max(M,Math.min(SW-card.offsetWidth-M,d.l+(e.clientX-d.x)/d.k))+'px';
+    card.style.top=Math.max(M,Math.min(SH-card.offsetHeight-M,d.t+(e.clientY-d.y)/d.k))+'px';});
+  const end=e=>{if(!d||e.pointerId!==d.id) return;d=null;card.classList.remove('drag');};
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+})();
 function menuSpot(el){
   const m=!fast&&q('.dsh-menu a.on'), s2=$('spot2');
   if(!m||!el||el.contains(m)){s2.classList.remove('on');return;}
