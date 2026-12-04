@@ -18,15 +18,24 @@ body{font-family:var(--font);color:var(--ink);background:#fff;min-width:1280px;}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;}
 a{color:inherit;}
 
-/* ---------- page head ---------- */
-.head{max-width:var(--page);margin:0 auto;padding:40px 0 28px;}
-.head .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--grey);text-decoration:none;margin-bottom:18px;}
-.head .back:hover{color:var(--ink);}
-.head h1{font-size:40px;line-height:46px;font-weight:600;letter-spacing:-.02em;}
-.head p{margin-top:10px;font-size:16px;line-height:24px;color:var(--grey);}
+/* ---------- site nav (same as the rest of polysocial.cc, desktop layout) ---------- */
+#siteNav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:center;gap:32px;padding:14px 40px 12px;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);}
+#siteNav .logo{display:block;line-height:0;}
+#siteNav .logo svg{width:24px;height:16.8px;display:block;}
+#deskNav{display:flex;align-items:center;gap:32px;white-space:nowrap;}
+#deskNav a{color:#121212;font-weight:500;font-size:14px;line-height:1;letter-spacing:-.01em;text-decoration:none;transition:color .15s ease;}
+#deskNav a:hover,#deskNav a[aria-current]{color:#1845E7;}
+.getAppBtn{display:inline-flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border:1px solid #1548EB;border-radius:100px;color:#1548EB;font-weight:500;font-size:14px;line-height:normal;white-space:nowrap;text-decoration:none;transition:transform .16s ease-out;}
+.getAppBtn:active{transform:scale(.97);}
+.getAppBtn svg{width:18px;height:18px;display:block;flex:none;}
+
+/* ---------- page head: title and demo flow menu on one row ---------- */
+.head{max-width:max(var(--w,var(--page)),960px);white-space:nowrap;margin:0 auto;padding:16px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:10;}
+.head h1{font-size:clamp(22px,2vw,28px);line-height:34px;font-weight:600;letter-spacing:-.02em;}
 
 /* ---------- campaign type menu (above the window) ---------- */
-.ctl{max-width:var(--page);margin:0 auto 14px;display:flex;align-items:center;justify-content:flex-start;gap:10px;position:relative;z-index:10;}
+.ctl{display:flex;align-items:center;gap:10px;}
 .ctl>span{font-size:14px;color:var(--grey);}
 .dd{position:relative;}
 .dd-btn{height:40px;padding:0 14px 0 16px;border-radius:100px;box-shadow:inset 0 0 0 1px #d9d9d9;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff;transition:background .2s ease;}
@@ -34,7 +43,7 @@ a{color:inherit;}
 .dd-btn em{font-style:normal;font-weight:400;color:var(--grey);}
 .dd-btn svg{width:16px;height:16px;transition:transform .2s ease;}
 .dd.open .dd-btn svg{transform:rotate(180deg);}
-.dd-menu{position:absolute;left:0;top:calc(100% + 8px);width:340px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #ececec,0 16px 40px rgba(18,18,18,.14);
+.dd-menu{position:absolute;right:0;top:calc(100% + 8px);width:340px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #ececec,0 16px 40px rgba(18,18,18,.14);
   opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .18s ease,transform .18s var(--ease);}
 .dd.open .dd-menu{opacity:1;transform:none;pointer-events:auto;}
 .dd-menu button{width:100%;display:grid;grid-template-columns:1fr 18px;align-items:center;gap:2px 10px;padding:10px 12px;border-radius:10px;text-align:left;}
@@ -46,7 +55,10 @@ a{color:inherit;}
 .dd-menu i svg{width:18px;height:18px;display:block;}
 
 /* ---------- browser window ---------- */
-.win{position:relative;max-width:var(--page);margin:0 auto;border-radius:12px;overflow:hidden;background:#fff;
+/* Scaled down as one piece (--s, set by fitWin) so the whole window fits the viewport under the nav and title.
+   All tour coordinates live inside it, so the transform doesn't disturb them. */
+.winbox{position:relative;width:var(--page);height:calc(797px * var(--s,1));margin:0 auto;}
+.win{position:absolute;left:0;top:0;width:var(--page);transform:scale(var(--s,1));transform-origin:50% 0;border-radius:12px;overflow:hidden;background:#fff;
   box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 24px 60px rgba(18,18,18,.16);}
 .bar{height:46px;display:grid;grid-template-columns:120px 1fr 120px;align-items:center;padding:0 14px;background:#f6f6f6;border-bottom:1px solid #e2e2e2;}
 .lights{display:flex;gap:8px;}
@@ -101,7 +113,7 @@ a{color:inherit;}
 @keyframes tap{0%{transform:scale(.3);opacity:1;}100%{transform:scale(2.2);opacity:0;}}
 
 /* ---------- step description (under the window) ---------- */
-.desc{max-width:var(--page);margin:28px auto 96px;}
+.desc{max-width:var(--w,var(--page));margin:28px auto 96px;}
 .prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;}
 .prog button{height:28px;display:flex;align-items:flex-end;padding:0;}
 .prog button i{display:block;width:100%;height:4px;border-radius:100px;background:#e4e4e4;overflow:hidden;position:relative;transition:background .3s ease;}
@@ -134,16 +146,26 @@ a{color:inherit;}
 </head>
 <body>
 
-<header class="head">
-  <a class="back" href="/brands">← Polysocial for brands</a>
-  <h1>Take a tour of the Polysocial Brand App</h1>
+<header id="siteNav">
+  <a class="logo" href="/" aria-label="Polysocial home"><svg viewBox="0 0 269 184" fill="none" aria-hidden="true"><path d="M121.556 4.06404C141.556 -7.48297 166.556 6.9505 166.556 30.0445C166.556 31.0921 165.899 32.0212 164.936 32.4319C152.062 37.9179 143.037 50.6867 143.037 65.564V116.564C143.037 131.086 151.636 143.598 164.02 149.29C165.519 149.979 166.556 151.435 166.556 153.085C166.555 176.178 141.556 190.612 121.556 179.065L15 117.545C-5 105.998 -5 77.1306 15 65.5836L121.556 4.06404Z" fill="#000"/><path d="M227.969 0.278931C250.418 0.27893 268.617 18.478 268.617 40.9274V140.409C268.617 162.858 250.418 181.056 227.969 181.056C210.666 181.056 195.891 170.245 190.025 155.01C189.233 152.955 190.505 150.769 192.546 149.942C205.734 144.6 215.037 131.669 215.037 116.564V65.5641C215.037 50.3684 205.621 37.3734 192.306 32.0911C190.279 31.2867 188.994 29.1414 189.737 27.0903C195.397 11.453 210.378 0.278951 227.969 0.278931Z" fill="#000"/></svg></a>
+  <nav id="deskNav" aria-label="Primary">
+    <a href="/creators.html">Creators</a>
+    <a href="/brands.html" aria-current="page">Brands</a>
+    <a href="/partner.html">Partner</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/about.html">Our Story</a>
+  </nav>
+  <a class="getAppBtn" href="https://creator.app.polysocial.cc/">Get App<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1745E7"/><path d="M8 4.67V11.33M5.33 8.67L8 11.33L10.67 8.67" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 
-<div class="ctl"><span>Select Demo Flow</span>
-  <div class="dd" id="dd"><button class="dd-btn" id="dd-btn" aria-haspopup="menu" aria-expanded="false"></button><div class="dd-menu" id="dd-menu" role="menu"></div></div>
+<div class="head">
+  <h1>Take a tour of the Polysocial Brand App</h1>
+  <div class="ctl"><span>Select Demo Flow</span>
+    <div class="dd" id="dd"><button class="dd-btn" id="dd-btn" aria-haspopup="menu" aria-expanded="false"></button><div class="dd-menu" id="dd-menu" role="menu"></div></div>
+  </div>
 </div>
 
-<section class="win" aria-label="The Polysocial brand app, running the tour">
+<div class="winbox" id="winbox"><section class="win" aria-label="The Polysocial brand app, running the tour">
   <div class="bar">
     <div class="lights"><i></i><i></i><i></i></div>
     <div class="url"><svg viewBox="0 0 12 14" fill="#3c3c43" aria-hidden="true"><path d="M2 6V4a4 4 0 018 0v2h.5A1.5 1.5 0 0112 7.5v5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 010 12.5v-5A1.5 1.5 0 011.5 6H2zm1.5 0h5V4a2.5 2.5 0 00-5 0v2z"/></svg>brand.app.polysocial.cc</div>
@@ -158,7 +180,7 @@ a{color:inherit;}
       <div class="card hide" id="card" role="dialog" aria-live="polite"></div>
     </div>
   </div>
-</section>
+</section></div>
 
 <section class="desc" aria-label="About this step">
   <div class="prog" id="prog"></div>
@@ -179,6 +201,16 @@ a{color:inherit;}
    tour; the bar under the window jumps to any main step.
    =================================================================== */
 const K=1200/1440;
+/* Fit the window into the viewport, under the nav and the title row (never larger than full size). */
+(function fitWin(){
+  const box=document.getElementById('winbox'), win=box.firstElementChild;
+  const fit=()=>{const top=document.getElementById('siteNav').offsetHeight+document.querySelector('.head').offsetHeight;
+    const s=Math.max(.5,Math.min(1,(innerHeight-top-20)/win.offsetHeight));
+    box.style.height=(win.offsetHeight*s)+'px';win.style.setProperty('--s',s);
+    document.body.style.setProperty('--w',Math.round(1200*s)+'px');};
+  fit();addEventListener('resize',fit);addEventListener('load',fit);
+  if(document.fonts) document.fonts.ready.then(fit);
+})();
 const $=id=>document.getElementById(id);
 const frame=$('app'), tourEl=$('tour'), spot=$('spot'), card=$('card'), cur=$('cursor');
 let W=null, D=null;                 // the app's window and document
