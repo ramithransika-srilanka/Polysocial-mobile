@@ -31,22 +31,26 @@ a{color:inherit;}
 .getAppBtn svg{width:18px;height:18px;display:block;flex:none;}
 
 /* ---------- page head ---------- */
-.head{max-width:var(--w,var(--page));margin:0 auto;padding:40px 0 28px;}
+.head{max-width:var(--w,var(--page));margin:0 auto;padding:48px 0 24px;}
 .head h1{font-size:40px;line-height:46px;font-weight:600;letter-spacing:-.02em;}
 
 /* ---------- campaign type menu (above the window) ---------- */
-.ctl{max-width:var(--w,var(--page));margin:0 auto 14px;display:flex;align-items:center;justify-content:flex-start;gap:10px;position:relative;z-index:10;}
-.ctl>span{font-size:14px;color:var(--grey);}
+.ctl{max-width:var(--w,var(--page));margin:0 auto 24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;position:relative;z-index:10;}
+.ctl>label{font-size:15px;line-height:20px;color:var(--ink);}
+.dd-desc{align-self:stretch;margin-top:4px;font-size:14px;line-height:21px;color:var(--grey);}
 .dd{position:relative;}
-.dd-btn{height:40px;padding:0 14px 0 16px;border-radius:100px;box-shadow:inset 0 0 0 1px #d9d9d9;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff;transition:background .2s ease;}
-.dd-btn:hover{background:#f6f6f6;}
-.dd-btn em{font-style:normal;font-weight:400;color:var(--grey);}
-.dd-btn svg{width:16px;height:16px;transition:transform .2s ease;}
+.dd-btn{width:380px;height:40px;padding:0 12px 0 14px;border-radius:6px;box-shadow:inset 0 0 0 1px #b8b8bd;display:grid;grid-template-columns:1fr 16px;align-items:center;gap:12px;
+  font-size:15px;font-weight:400;text-align:left;color:var(--ink);background:#fff;transition:box-shadow .15s ease;}
+.dd-btn:hover{box-shadow:inset 0 0 0 1px #8e8e93;}
+.dd-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--blue),0 0 0 3px rgba(21,72,235,.18);}
+.dd.open .dd-btn{box-shadow:inset 0 0 0 1px #8e8e93;}
+.dd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dd-btn svg{width:16px;height:16px;color:#6e6e73;transition:transform .2s ease;}
 .dd.open .dd-btn svg{transform:rotate(180deg);}
-.dd-menu{position:absolute;left:0;top:calc(100% + 8px);width:340px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #ececec,0 16px 40px rgba(18,18,18,.14);
+.dd-menu{position:absolute;left:0;top:calc(100% + 6px);width:380px;padding:6px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #ececec,0 16px 40px rgba(18,18,18,.14);
   opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .18s ease,transform .18s var(--ease);}
 .dd.open .dd-menu{opacity:1;transform:none;pointer-events:auto;}
-.dd-menu button{width:100%;display:grid;grid-template-columns:1fr 18px;align-items:center;gap:2px 10px;padding:10px 12px;border-radius:10px;text-align:left;}
+.dd-menu button{width:100%;display:grid;grid-template-columns:1fr 18px;align-items:center;gap:2px 10px;padding:10px 12px;border-radius:6px;text-align:left;}
 .dd-menu button:hover{background:#f6f6f6;}
 .dd-menu b{font-size:14px;line-height:20px;font-weight:600;}
 .dd-menu small{grid-column:1;font-size:13px;line-height:18px;color:var(--grey);}
@@ -95,6 +99,10 @@ a{color:inherit;}
 .card{position:absolute;width:320px;padding:18px 18px 14px;border-radius:16px;background:var(--blue);color:#fff;box-shadow:0 18px 44px rgba(21,72,235,.35);
   transition:left .45s var(--ease),top .45s var(--ease),opacity .25s ease,transform .25s ease;}
 .card.hide{opacity:0;transform:translateY(6px);pointer-events:none;}
+/* Every card can be dragged out of the way; the next step puts it back in its default place */
+.card{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;}
+.card .b{cursor:pointer;}
+.card.drag{cursor:grabbing;transition:opacity .25s ease,transform .25s ease;box-shadow:0 24px 56px rgba(21,72,235,.42);}
 .card .lbl{font-size:12px;line-height:16px;font-weight:500;opacity:.75;}
 .card h3{margin-top:4px;font-size:16px;line-height:22px;font-weight:600;}
 .card p{margin-top:6px;font-size:14px;line-height:20px;opacity:.92;}
@@ -123,7 +131,7 @@ a{color:inherit;}
 @keyframes tap{0%{transform:scale(.3);opacity:1;}100%{transform:scale(2.2);opacity:0;}}
 
 /* ---------- step description (under the window) ---------- */
-.desc{max-width:var(--w,var(--page));margin:28px auto 96px;}
+.desc{max-width:var(--w,var(--page));margin:16px auto 120px;}
 .prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;}
 .prog button{height:28px;display:flex;align-items:flex-end;padding:0;}
 .prog button i{display:block;width:100%;height:4px;border-radius:100px;background:#e4e4e4;overflow:hidden;position:relative;transition:background .3s ease;}
@@ -154,8 +162,8 @@ a{color:inherit;}
 @media(prefers-reduced-motion:reduce){.spot,.card,.cursor,.prog b{transition:none!important;}.fade{animation:none;}}
 
 /* ---------- site footer (same as the rest of polysocial.cc, desktop layout) ---------- */
-#siteFooter{padding:72px 40px 52px!important;border-top:0;}
-#siteFooter > div{max-width:1024px!important;margin:0 auto!important;}
+#siteFooter{padding:0 40px 56px!important;border-top:0;}
+#siteFooter > div{max-width:var(--w,var(--page))!important;margin:0 auto!important;}
 #siteFooter a{text-decoration:none;}
 #siteFooter img[alt="polysocial"]{width:152px!important;height:28px!important;}
 #siteFooter span[style*="Monetizing"],#siteFooter p[style*="call us"],#siteFooter nav a{font-size:14px!important;}
@@ -180,8 +188,9 @@ a{color:inherit;}
   <h1>Take a tour of the Polysocial Brand App</h1>
 </div>
 
-<div class="ctl"><span>Select Demo Flow</span>
+<div class="ctl"><label for="dd-btn">Select demo flow:</label>
   <div class="dd" id="dd"><button class="dd-btn" id="dd-btn" aria-haspopup="menu" aria-expanded="false"></button><div class="dd-menu" id="dd-menu" role="menu"></div></div>
+  <p class="dd-desc" id="dd-desc"></p>
 </div>
 
 <div class="winbox" id="winbox"><section class="win" aria-label="The Polysocial brand app, running the tour">
@@ -277,7 +286,7 @@ a{color:inherit;}
    tour; the bar under the window jumps to any main step.
    =================================================================== */
 const K=1200/1440;
-/* Size the window so that, scrolled to it, it fits the viewport under the sticky nav with a small gap
+/* Size the window so that, scrolled to it, it fits the viewport under the sticky nav with 24px clear
    above and below (never larger than full size). */
 (function fitWin(){
   const box=document.getElementById('winbox'), win=box.firstElementChild;
@@ -287,8 +296,8 @@ const K=1200/1440;
       const s=Math.min(innerWidth/1200,innerHeight/h);box.classList.add('fs');
       win.style.setProperty('--s',s);win.style.top=((innerHeight-h*s)/2)+'px';return;}
     box.classList.remove('fs');win.style.top='0';
-    const nav=document.getElementById('siteNav').offsetHeight, GAP=16;
-    const s=Math.max(.5,Math.min(1,(innerHeight-nav-2*GAP)/h));
+    const nav=document.getElementById('siteNav').offsetHeight, GAP=24, SIDE=40;
+    const s=Math.max(.5,Math.min(1,(innerHeight-nav-2*GAP)/h,(document.documentElement.clientWidth-2*SIDE)/1200));
     box.style.scrollMarginTop=(nav+GAP)+'px';
     box.style.height=(h*s)+'px';win.style.setProperty('--s',s);
     document.body.style.setProperty('--w',Math.round(1200*s)+'px');};
@@ -343,18 +352,28 @@ async function submit(sel){const f=q(sel);if(!f) return;f.dispatchEvent(new W.Ev
 /* ---------- the three tours ---------- */
 const TYPES={
   'open-performance':{label:'Open campaign',fee:'Performance fee',access:'open',pay:'flat',
+    desc:'An open campaign for anyone to join: the campaign is visible to every creator on Polysocial. Creators earn a base price for each post, plus more for its views.',
     brief:'Launch the new Double Smash burger for students and young professionals in Colombo, aged 18-30. Film the first bite and the cheese pull, and tell people what makes it worth the queue. The Patty Pop wrapper must be visible in every video. Fun, hungry and honest. Instagram Reels and TikTok.',
     photos:[{name:'double-smash.jpg',src:'img/ppMeal.jpg'},{name:'first-bite.jpg',src:'img/ppBite.jpg'}],
     product:'Patty Pop is launching the Double Smash. Say what it is, who it’s for and what creators must show.',
     budget:{total:'300000',base:'3000',per1k:'300',max:'30000'},
     launch:{title:'Double Smash: worth the queue',cover:'ppMeal',coverSrc:'img/ppMeal.jpg',plats:['insta','tiktok'],joined:38,approved:24,base:3000,per1k:300,max:30000,total:300000}},
+  'link-performance':{label:'Join link campaign',fee:'Performance fee',access:'link',pay:'flat',
+    desc:'A join link campaign: only creators who open its link or scan its QR code can see the campaign and join. Polysocial makes the link the day it goes live, for your website, your store or your packaging. Creators earn a base price for each post, plus more for its views.',
+    brief:'Bring the Double Smash to our regulars. Put a QR code on every Patty Pop tray and table in Colombo so creators who eat with us can join. Film the first bite in the restaurant, show the tray and the Patty Pop wrapper, and say what makes it worth coming back.',
+    photos:[{name:'double-smash.jpg',src:'img/ppMeal.jpg'},{name:'first-bite.jpg',src:'img/ppBite.jpg'}],
+    product:'Patty Pop wants the creators who already eat there. Say what it is, who it’s for and what creators must show.',
+    budget:{total:'200000',base:'2500',per1k:'250',max:'20000'},
+    launch:{title:'Double Smash: scan the tray',cover:'ppBite',coverSrc:'img/ppBite.jpg',plats:['insta','tiktok'],joined:10,approved:12,base:2500,per1k:250,max:20000,total:200000}},
   'invite-flat':{label:'Invite only campaign',fee:'Flat fee',access:'invite',pay:'flat',
+    desc:'An invite only campaign: only the creators you invite can see it and join. Each creator gets the same flat fee for every post.',
     brief:'Combo Tuesdays at Patty Pop: two combo meals for the price of one, every Tuesday in Colombo. Bring a friend, fill the table and film the moment the trays land. The Patty Pop wrapper must be visible in every video. Warm, fun and real. Instagram Reels.',
     photos:[{name:'combo-tuesday.jpg',src:'img/ppMeal.jpg'}],
     product:'Patty Pop wants Combo Tuesdays to fill the tables. Say what the offer is and what creators must show.',
     budget:{fee:'20000',count:'20'},
     launch:{title:'Combo Tuesdays at Patty Pop',cover:'ppMeal',coverSrc:'img/ppMeal.jpg',plats:['insta'],joined:18,approved:14,rate:20000,count:20}},
   'invite-performance':{label:'Invite only campaign',fee:'Performance fee',access:'invite',pay:'performance',
+    desc:'An invite only campaign: only the creators you invite can see it and join. Creators earn a base price for each post, plus more for its views.',
     brief:'Spicy Pop Wings are back and hotter than ever, for spice lovers aged 18-30 in Colombo. Film your first bite and your honest reaction to the heat. The Patty Pop box must be visible in every video. Bold, funny and honest. TikTok and Instagram Reels.',
     photos:[{name:'spicy-pop-wings.jpg',src:'img/ppBite.jpg'},{name:'combo.jpg',src:'img/ppMeal.jpg'}],
     product:'Patty Pop is bringing back the Spicy Pop Wings. Say what it is, who it’s for and what creators must show.',
@@ -363,7 +382,7 @@ const TYPES={
 };
 let TYPE='open-performance';
 /* Flows offered in the menu. The invite-only tours are built and tested but hidden for now. */
-const SHOWN=['open-performance'];
+const SHOWN=['open-performance','link-performance'];
 const sec=s=>()=>q(s)?.closest('.dcard');
 const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
 const ADM='#/campaign/ppnew/admin/';
@@ -373,9 +392,13 @@ const menu=k=>`.dsh-menu a[href$="/admin/${k}"]`;
 const settle=()=>ev('holding.forEach(x=>x.s.hold.at=0);tickHold()');
 async function waitHold(){await sleep(700);settle();await sleep(400);}
 const firstBtn=a=>q(`.pitem .ppost [data-act="${a}"]`);
+/* Approved posts: a live one has a view count; one just approved shows Going live until it's posted */
+/* The post opened from the grid, in the feed of every approved post */
+const apOpen=()=>{const k=W.location.hash.split('/').pop();return D.querySelector(`.ppost[data-k="${k}"]`)?.closest('.pitem');};
+const apLive=live=>[...D.querySelectorAll('.ap')].find(a=>/\d/.test(a.querySelector('.ap-views')?.textContent||'')===live);
 
 function buildSteps(kind){
-  const T=TYPES[kind], invite=T.access==='invite', perf=T.pay==='performance'||!invite, B=T.budget, L=T.launch;
+  const T=TYPES[kind], invite=T.access==='invite', link=T.access==='link', perf=T.pay==='performance'||!invite, B=T.budget, L=T.launch;
   const base={brief:T.brief,files:T.photos,access:T.access,pay:T.pay};
   const designed={...base,sent:true,ready:0,version:2,approved:true,creatorsOk:true};
   const funded={...designed,...B};
@@ -396,10 +419,10 @@ function buildSteps(kind){
    {hash:'#/create/basics',cr:{}},[
    {el:sec('textarea[data-crf="brief"]'),h:'Write the brief',p:T.product,run:()=>type('textarea[data-crf="brief"]',T.brief)},
    {el:()=>q('.cr-files'),h:'Add product photos',p:'They become the cover of the campaign.',run:async()=>{await point(q('.cr-add'));ev(`CR.files=${JSON.stringify(T.photos)};crSave();crRender()`);await sleep(300);}}]),
-  P('Choose who joins',`<p><b>Open campaign:</b> any creator on Polysocial can join. <b>Invite only:</b> you pick the creators. ${invite?'Patty Pop wants to choose its creators for this one, so it’s invite only.':'Patty Pop wants as many creators as possible on the launch, so it’s open.'} Then set the dates and send the request.</p>`,
+  P('Choose who joins',`<p><b>Open campaign:</b> any creator on Polysocial can join. <b>Invite only:</b> you pick the creators. <b>Join link:</b> only creators who open the campaign’s link or scan its QR code. ${invite?'Patty Pop wants to choose its creators for this one, so it’s invite only.':link?'Patty Pop wants the creators who already eat there, so it’s a join link: a QR code on every tray.':'Patty Pop wants as many creators as possible on the launch, so it’s open.'} Then set the dates and send the request.</p>`,
    {hash:'#/create/basics',cr:{brief:T.brief,files:T.photos}},[
    {el:sec('[data-f="design"]'),h:'Who designs it?',p:'“We’ll design it”: Polysocial designs the campaign from your brief.'},
-   {el:sec('[data-f="access"]'),h:'Who can join?',p:invite?'Patty Pop picks Invite only: you choose the creators.':'Patty Pop keeps it open, so every creator can join.',run:()=>click(`[data-f="access"][data-v="${T.access}"]`)},
+   {el:sec('[data-f="access"]'),h:'How can creators join?',p:invite?'Patty Pop picks Invite only: you choose the creators.':link?'Patty Pop picks Join link: only creators with the link or QR code can join.':'Patty Pop keeps it open, so every creator can join.',run:()=>click(`[data-f="access"][data-v="${T.access}"]`)},
    {el:sec('[data-crf="start"]'),h:'Pick the dates',p:'Go live a week from today and run for three weeks.'},
    {el:()=>q('#cr-next'),h:'Send the request',p:'It goes to Polysocial.',act:async()=>{await click('#cr-next');await until(()=>q('.rq-head'));}}]),
   P('Your request',`<p>A sent request waits under <b>Requests</b>, the new icon in the top menu, while Polysocial reads the brief. Until Polysocial accepts it you can take it back and change it. If Polysocial has a question, it shows up in the remarks, and you get a notification.</p>`,
@@ -428,7 +451,7 @@ function buildSteps(kind){
    {el:()=>q('.rq-act .wn-go'),h:'Review the quotation',p:'',act:async()=>{await click('.rq-act .wn-go');await until(()=>q('.rq-tbl'));}},
    {el:()=>q('.rq-tbl'),h:`Quotation: ${rs(total)}`,p:'Creator payouts, design and management included, no platform fee.'},
    {el:()=>q('[data-rq="quote-ok"]'),h:'Accept it',p:'Or request changes, and Polysocial makes them.',act:async()=>{await click('[data-rq="quote-ok"]');await until(()=>q('[data-rq="approve"]'));}}]),
-  P('Approve and schedule',`<p>With the quotation accepted, <b>approve the campaign</b>. Confirm the terms and it’s scheduled: it goes live on its start date${invite?' and the creators Patty Pop picked get their invites':' and every creator on Polysocial can find it and join'}. It moves to <b>Scheduled</b> until then.</p>`,
+  P('Approve and schedule',`<p>With the quotation accepted, <b>approve the campaign</b>. Confirm the terms and it’s scheduled: it goes live on its start date${invite?' and the creators Patty Pop picked get their invites':link?' and Polysocial makes its join link and QR code':' and every creator on Polysocial can find it and join'}. It moves to <b>Scheduled</b> until then.</p>`,
    {hash:REQ+'news',cr:{...readyFull,quoteOk:true}},[
    {el:()=>q('[data-rq="approve"]'),h:'Approve campaign',p:'The quotation is accepted. Now approve the campaign.',act:async()=>{await click('[data-rq="approve"]');await until(()=>D.querySelector('.rq-modal'));}},
    {el:()=>D.querySelector('.rq-modal'),h:'Confirm',p:'It goes live on its start date. Until then its budget is held.',run:()=>click('#rq-terms')},
@@ -437,10 +460,10 @@ function buildSteps(kind){
    {el:()=>q('.cardwrap'),h:'In Scheduled until it goes live',p:'Next: what happens once creators start posting.',
     run:async()=>{go('#/upcoming');await until(()=>q('.cardwrap'));await sleep(400);}}])];
 
-  /* The jump in time: the campaign has been live for two weeks */
-  const later=P('Two weeks later',`<p><b>${L.title}</b> has been live for two weeks. ${L.joined} creators have joined, ${L.approved} posts are live and new submissions are waiting for review. It sits at the top of Active campaigns.</p>`,
+  /* The jump in time: the day the campaign goes live */
+  const later=P('Your campaign goes live',`<p>It’s the day <b>${L.title}</b> goes live. ${L.joined} creators have joined, ${L.approved} posts are live and new submissions are waiting for review. It sits at the top of Active campaigns.</p>`,
    {hash:'#/active',launch:'fresh'},[
-   {big:1,h:'Two weeks later…',p:`${L.title} is live. ${L.joined} creators joined and the posts are coming in.`,next:'See it'},
+   {big:1,h:'On the day your campaign goes live',p:`${L.title} is live. ${L.joined} creators joined and the posts are coming in.`,next:'See it'},
    {el:()=>q('.cardwrap'),h:'Your new campaign',p:'Live, with the budget spent so far and the creators who joined. Open it to manage it.',act:async()=>{await click('.cardwrap .ctitle');await until(()=>q('.dsh-side'));}}]);
 
   /* ===== 2. Manage creators (invite only) ===== */
@@ -458,8 +481,16 @@ function buildSteps(kind){
    {el:()=>q('.neg-grid')?.closest('.dcard'),h:'Price limits',p:'Opening offer, target and the maximum you’d pay.'},
    {el:()=>q('.neg-opts')?.closest('.dcard'),h:'Time limit',p:'Every negotiation closes at the deadline, with or without a deal.'}]));
 
+  /* Join link campaigns: the link made on go-live day, and the creators who joined through it */
+  const joinLink=P('Your join link',`<p>Polysocial made the campaign’s <b>join link</b> the day it went live. Only creators who open it or scan its QR code can see the campaign and join, so Patty Pop puts the QR code on every tray. <b>Creators</b> lists everyone who joined through it.</p>`,
+   {hash:ADM+'news',launch:'fresh'},[
+   {el:()=>q('.rq-jl'),h:'Your join link',p:'Made the day the campaign went live. Nobody without it can see the campaign.'},
+   {el:()=>q('.rq-lrow'),h:'Share it',p:'Copy the link for your website, or download the QR code for your store and packaging.'},
+   {el:()=>q(menu('join')),h:'Its own page',p:'The link and QR code also have their own page in the campaign menu.'},
+   {el:()=>q('.inv-list'),h:'Who joined through the link',p:'Everyone who opened the link and joined. Their posts arrive in Pending approvals.',run:async()=>{await click(menu('creators'));await until(()=>q('.inv-list'));}}]);
+
   /* ===== 3. Review content ===== */
-  const review=[...(invite?[]:[later]),
+  const review=[...(invite?[]:[later]),...(link?[joinLink]:[]),
   P('What’s new',`<p>The campaign admin opens on <b>What’s new</b>: what changed since the last visit (creators joined, posts live, the top post, the budget spent) and what’s waiting on you.</p>`,
    {hash:ADM+'news',launch:'fresh'},[
    {el:()=>q('.dsh-side'),h:'One menu per campaign',p:'Details, creators, submissions, analytics and the inbox.',run:()=>click(menu('news'))},
@@ -480,9 +511,10 @@ function buildSteps(kind){
   P('Approved content',`<p><b>Approved content</b> collects every live post, grouped by platform, with its views. Open any post to see how it’s doing.</p>`,
    {hash:ADM+'approved',launch:'decided'},[
    {el:()=>q('.aps'),h:'Approved content',p:'Every live post for this campaign, grouped by platform.',run:()=>click(menu('approved'))},
-   {el:()=>q('.ap-kind.new')?.closest('.ap'),h:'Just approved',p:'Views show up as soon as it goes live.'},
-   {el:()=>[...D.querySelectorAll('.ap')].find(a=>!a.querySelector('.ap-kind.new')),h:'Open any post',p:'',act:async()=>{await click([...D.querySelectorAll('.ap')].find(a=>!a.querySelector('.ap-kind.new')));await until(()=>q('.pitem'));}},
-   {el:()=>q('.pitem .adm-right'),h:'How the post is doing',p:'Views, engagement, the caption and the creator.'}])];
+   {el:()=>apLive(false),h:'Just approved',p:'Views show up as soon as it goes live.'},
+   {el:()=>apLive(true),h:'Open any post',p:'',act:async()=>{await click(apLive(true));await until(()=>apOpen());}},
+   {el:()=>apOpen()?.querySelector('.adm-side'),h:'How the post is doing',p:'Views, engagement, the caption and the creator.',
+    run:async()=>{apOpen()?.querySelector('.ppost').scrollIntoView({block:'start',behavior:'instant'});await sleep(250);}}])];
 
   /* ===== 4. Review analytics ===== */
   const stats=[
@@ -500,12 +532,12 @@ function buildSteps(kind){
    {hash:ADM+'details',launch:'decided'},[
    {el:sec('.tiles'),h:'Track performance',p:'Content submitted, waiting, approved and total views.',run:()=>click(menu('details'))},
    {el:sec('.adm-budget'),h:'Budget and cost',p:'Spent and remaining, then the cost per post, per 1,000 reach and per engagement.'},
-   {big:1,h:`That’s how you run an ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them.',next:'Start again',restart:1}])];
+   {big:1,h:`That’s how you run ${/^[AEIOU]/.test(T.label)?'an':'a'} ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them.',next:'Start again',restart:1}])];
 
   const steps=[
    {t:'Create a campaign',d:`<p>Patty Pop writes a brief and sends the request. Polysocial creates the campaign from it, and Patty Pop looks it over, accepts the quotation and approves it to go live.</p>`,parts:create},
-   ...(invite?[{t:'Manage creators',d:`<p>Two weeks in. The campaign is invite only, so Patty Pop keeps track of who’s in: who accepted, who hasn’t${perf?'':' and what each creator agreed to'}.</p>`,parts:crew}]:[]),
-   {t:'Review content',d:`<p>${invite?'':'Two weeks in. '}Creators post and send in their content. Nothing counts for the campaign or gets paid until Patty Pop approves it.</p>`,parts:review},
+   ...(invite?[{t:'Manage creators',d:`<p>The campaign is live. It’s invite only, so Patty Pop keeps track of who’s in: who accepted, who hasn’t${perf?'':' and what each creator agreed to'}.</p>`,parts:crew}]:[]),
+   {t:'Review content',d:`<p>${invite?'':'The campaign is live. '}Creators post and send in their content. Nothing counts for the campaign or gets paid until Patty Pop approves it.</p>`,parts:review},
    {t:'Review analytics',d:`<p>Every approved post is tracked once it’s live: views, reach, engagement and what it cost.</p>`,parts:stats}];
   steps.forEach(m=>m.subs=m.parts.flatMap(pt=>pt.subs.map(s=>(s.part=pt,s))));
   return steps;
@@ -523,13 +555,13 @@ function countUp(sel){
       if(k<1) requestAnimationFrame(f); else n.textContent=t;};
     requestAnimationFrame(f);});
 }
-/* Launch state: none (creating), fresh (two weeks in, submissions waiting) or decided (all reviewed) */
+/* Launch state: none (creating), fresh (live, submissions waiting) or decided (all reviewed) */
 let LS='';
 function setLaunch(l,force){
   if(l===LS&&!force) return;LS=l;
   ev('holding.forEach(x=>delete x.s.hold);holding=[];');
   if(!l){ev("{const i=EXPLORE.indexOf('ppnew');if(i>=0)EXPLORE.splice(i,1)}");return;}
-  ev("{const i=EXPLORE.indexOf('ppreq');if(i>=0)EXPLORE.splice(i,1)}");   // two weeks on, the scheduled campaign is the live one
+  ev("{const i=EXPLORE.indexOf('ppreq');if(i>=0)EXPLORE.splice(i,1)}");   // once it's live, the scheduled campaign is the live one
   const T=TYPES[TYPE];
   ev(`demoLaunch(${JSON.stringify({kind:TYPE,fee:T.pay==='flat'&&T.access==='invite'?'flat':'performance',access:T.access,brief:T.brief,...T.launch})})`);
   if(l==='decided') ev(`{const d=dash('ppnew'), rej=d.pending.find(s=>s.name==='Kavindu Jayasuriya');
@@ -571,6 +603,22 @@ function placeCard(sub,r){
   else {x=r.x-g-cw;y=r.y+r.h/2-ch/2;}
   card.style.left=Math.max(12,Math.min(SW-cw-12,x))+'px';card.style.top=Math.max(12,Math.min(SH-ch-12,y))+'px';
 }
+/* Drag a card anywhere inside the window. Moves are in the window's own 1200 x 750 space, so divide by its scale. */
+(function dragCard(){
+  let d=null;
+  card.addEventListener('pointerdown',e=>{
+    if(e.button!==0||e.target.closest('button,a')) return;
+    const k=card.getBoundingClientRect().width/card.offsetWidth||1;
+    d={id:e.pointerId,x:e.clientX,y:e.clientY,l:card.offsetLeft,t:card.offsetTop,k};
+    card.setPointerCapture(e.pointerId);card.classList.add('drag');e.preventDefault();});
+  card.addEventListener('pointermove',e=>{
+    if(!d||e.pointerId!==d.id) return;
+    const SW=1200,SH=750,M=8;
+    card.style.left=Math.max(M,Math.min(SW-card.offsetWidth-M,d.l+(e.clientX-d.x)/d.k))+'px';
+    card.style.top=Math.max(M,Math.min(SH-card.offsetHeight-M,d.t+(e.clientY-d.y)/d.k))+'px';});
+  const end=e=>{if(!d||e.pointerId!==d.id) return;d=null;card.classList.remove('drag');};
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+})();
 function menuSpot(el){
   const m=!fast&&q('.dsh-menu a.on'), s2=$('spot2');
   if(!m||!el||el.contains(m)){s2.classList.remove('on');return;}
@@ -640,11 +688,12 @@ function drawProg(){
 drawProg();
 
 /* ---------- campaign type menu ---------- */
-const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
 function drawMenu(){
   const T=TYPES[TYPE];
-  $('dd-btn').innerHTML=`${T.label} <em>· ${T.fee}</em>${CHEV}`;
+  $('dd-btn').innerHTML=`<span>${T.label} · ${T.fee}</span>${CHEV}`;
+  $('dd-desc').textContent=T.desc;
   $('dd-menu').innerHTML=Object.entries(TYPES).filter(([k])=>SHOWN.includes(k)).map(([k,t])=>`<button role="menuitemradio" aria-checked="${k===TYPE}" data-type="${k}"><b>${t.label}</b><small>${t.fee}</small><i>${TICK}</i></button>`).join('');
 }
 function setMenu(open){$('dd').classList.toggle('open',open);$('dd-btn').setAttribute('aria-expanded',open);}
