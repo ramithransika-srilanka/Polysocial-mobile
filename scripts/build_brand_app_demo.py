@@ -180,6 +180,187 @@ sub("<div class=\"cr-done\"><span class=\"ok\">${OKIC}</span><h1>Scheduled to go
     ":`<span class=\"ok wait\">" + CLOCK + "</span><h1>Waiting for Polysocial approval</h1><p class=\"cr-done-p\">The Polysocial team checks every campaign before it goes live, usually within one working day. Once approved, it goes live on this date.</p>`}")
 s = s.replace('</style>', '.cr-done .ok.wait{background:var(--blue-500,#1548eb);}.cr-done-p{max-width:440px;font-size:15px;line-height:22px;color:#555;}\n</style>', 1)
 
+# Demo: the request flow of the live brand app (not in brand-web-app yet). A sent request waits on a Requests page while
+# Polysocial reads it, accepts it and builds the campaign; the brand then reviews the pending campaign, accepts the
+# quotation and approves it, and it is scheduled to go live.
+REQ = r"""
+/* ================= Demo: campaign requests ================= */
+const QREF='PS-Q-2026-028', CREF='PS-CMP-PATTY-2026-000076', JOINURL='https://creator.app.polysocial.cc/j/pattypop-076';
+const RQ_PILL={sent:['Sent to Polysocial','Polysocial is reading your brief','amber'],accepted:['Accepted · Polysocial is creating it','Polysocial is creating the campaign','blue'],
+  ready:['Waiting for your approval','Review it · approve it, or ask for changes','blue'],scheduled:['Scheduled','Goes live on its start date','green']};
+const rqRS=n=>'Rs. '+Math.round(n).toLocaleString('en-US');
+const rqAgo=()=>{const m=Math.max(0,Math.round((Date.now()-(CR.reqAt||Date.now()))/6e4));return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' hrs ago';};
+const rqStart=()=>new Date(CR.start+'T00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
+function rqSet(st,patch){Object.assign(CR,patch||{});CR.req=st;lastDash=null;if(st==='ready'||st==='scheduled') rqCampaign();crSave();
+  const h=location.hash;if(h.startsWith('#/request')||h.startsWith('#/campaign/ppreq')) route();}
+/* The campaign Polysocial builds from the request */
+function rqCampaign(){
+  const d=crDesign(), perf=crPerf(), t=crTotal(), sch=CR.req==='scheduled';
+  A.ppReqCover=CR.files[0]?.src||A.ppMeal;
+  C.ppreq=Object.assign({},C.ppwings,{id:'ppreq',img:'ppReqCover',title:CR.title||d.title,access:CR.access,fee:perf?'performance':'flat',
+    status:'upcoming',statusLabel:sch?'Scheduled':'Pending',reqHide:!sch,time:sch?'Goes live on '+rqStart():'Sent '+rqAgo(),right:crWeeks()+' run',
+    progress:0,joined:'0 joined',joinedShort:'0',spent:'Rs. 0',available:rqRS(t),budget:rqRS(t),budgetN:t,money:`<span>Rs. 0 /</span><b>${rqRS(t)}</b>`,
+    list:perf?[['Base price per content',rqRS(num(CR.base))],['Max earning per content',rqRS(num(CR.max))],['Performance pricing',rqRS(num(CR.per1k))+' / 1K views'],['Total budget',rqRS(t)]]
+             :[['Flat fee per content',rqRS(num(CR.fee))],['Slots',String(num(CR.count))],['Slots filled','0'],['Total budget',rqRS(t)]],
+    tags:d.tags,reqDesc:d.brief,platforms:d.plats,visibility:d.visible,ctas:[d.hook.replace(/[“”]/g,''),d.cta],ref:CREF});
+  DASH.ppreq={pending:[],approved:[],threads:[],thread:0,dismissed:new Set(),plats:{an:'all',eg:'all',cm:'views',cp:'all'}};
+  if(!EXPLORE.includes('ppreq')) EXPLORE.push('ppreq');
+}
+function viewRequest(){
+  if(!CR.req) return `<div class="cr rq">${crHead('Requests')}<section class="dcard">${empty('No requests yet','Request a campaign and it shows up here while Polysocial works on it.')}<div class="rq-row"><a class="btn btn-pri" href="#/create">Request to create a campaign</a></div></section></div>`;
+  const d=crDesign(), st=CR.req, c=C.ppreq, built=st==='ready'||st==='scheduled', [pill,sub,tone]=RQ_PILL[st];
+  const kv=rows=>`<dl class="rq-kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+  const note={
+    sent:`<section class="dcard rq-note"><b>Polysocial has your request.</b><p>It reads the brief and creates the campaign · questions show below. You can take it back to change it until then.</p><div class="rq-row"><button class="btn btn-sec" type="button" data-rq="edit">Take back to edit</button></div></section>`,
+    accepted:`<section class="dcard rq-note"><b>Polysocial accepted your request.</b><p>It builds the whole campaign from your brief · the design, the creators and the budget · and sends it to you to review in one go. Anything to add? Say so in the remarks below.</p></section>`,
+    ready:`<section class="dcard rq-wait"><h2>Waiting for your approval</h2><p>Polysocial sent you <b>${esc(c?.title||'')}</b> with a budget of ${rqRS(crTotal())} (quotation ${QREF}). Review it, accept the quotation and approve it to go live on the campaign’s page · or ask for changes there, with a remark, and Polysocial makes them.</p><div class="rq-row"><a class="btn btn-pri" id="rq-open" href="#/campaign/ppreq/admin/news">Open the pending campaign</a></div></section>`,
+    scheduled:`<section class="dcard rq-wait"><h2>Scheduled to go live</h2><p>You approved <b>${esc(c?.title||'')}</b>. It goes live on ${rqStart()} and creators can join from then.</p><div class="rq-row"><a class="btn btn-pri" href="#/campaign/ppreq/admin/news">Open the campaign</a></div></section>`}[st];
+  const persona=d.tags.filter(t=>t[1]!=='video').map(t=>t[0]).join(' · ')||'Creators who fit the brief';
+  return `<div class="cr rq">
+    <section class="dcard rq-head"><div><h1>${built?esc(c.title):'Campaign request'}</h1><p>Sent ${rqAgo()} by ${esc(PROF.email)}${built?` · <span class="rq-ref">${CREF}</span>`:''}</p></div>
+      <div class="rq-st"><span class="rq-pill ${tone}">${pill}</span><small>${sub}</small></div></section>
+    ${note}
+    <section class="dcard"><h2>Remarks from Polysocial</h2><p class="rq-mut">If Polysocial has a concern or needs something clarified, it shows here · you’ll get a notification too.</p>
+      ${(CR.remarks||[]).map(m=>`<div class="rq-msg ${m.who}"><b>${m.who==='you'?'You':'Polysocial'}</b>${esc(m.text)}</div>`).join('')}
+      <form class="rq-form" data-rq-form="1"><input id="rq-input" placeholder="Add a note for Polysocial" autocomplete="off" aria-label="Add a note for Polysocial"><button type="submit" aria-label="Send">${OKIC}</button></form></section>
+    <section class="dcard"><h2>Basics</h2><p class="rq-brief">${esc(CR.brief)}</p>${kv([['Goes live',crDate(CR.start)+' '+crTime(CR.time)],['Ends',crDate(CR.end)]])}</section>
+    <section class="dcard"><h2>Details &amp; creators</h2>${kv([['Platforms',d.plats.map(p=>PLATNAME[p]).join(', ')],['Creator persona',esc(persona)],['Creator tiers','Nano, Micro'],
+      ['How creators join',CR.access==='invite'?'Only the creators you invite':'Open · any creator on Polysocial can join']])}</section>
+  </div>`;
+}
+/* The pending campaign's What's new: the approval card */
+function rqNews(){
+  const c=C.ppreq, sch=CR.req==='scheduled', say=t=>`<div class="bub them">${t}</div>`;
+  const card=sch?'':`<div class="bub them act rq-act"><b>Approve this campaign to launch it</b><span>Polysocial set it up for you. Look it over as a creator sees it, then approve it or ask for changes. Approving gives you its join link and QR code for your website · before it goes live.</span>
+    <div class="rq-btns">${CR.quoteOk?'<button class="wn-go" type="button" data-rq="approve">Approve campaign</button>':'<a class="wn-go" href="#/campaign/ppreq/admin/quote">Review quotation</a>'}<button class="rq-ghost" type="button" data-rq="changes"${CR.quoteOk?' disabled':''}>Request changes</button>
+    <a class="rq-ghost" href="#/campaign/ppreq" data-cdrawer="ppreq">View as creator</a></div></div>`;
+  return `<section class="dcard wn"><div class="wn-msgs" id="wn-msgs"><p class="wn-sess">Today</p>
+    ${say(`Polysocial sent you quotation ${QREF} for ${esc(c.title)} · review and approve it <a class="rq-a" href="#/campaign/ppreq/admin/quote">Open</a>`)}
+    ${say('No creators have joined yet.')}${say(`You’ve spent Rs. 0 of your ${c.budget} budget (0%).`)}
+    ${sch?say(`Approved. It goes live on ${rqStart()}; until then it waits under Upcoming campaigns.`)+say('You’re all caught up. Nothing needs your attention right now.'):say('1 thing needs your attention.')+card}
+  </div><form class="ib-form" id="wn-form"><input id="wn-input" placeholder="Ask Polysocial about this campaign…" autocomplete="off" aria-label="Message about this campaign"><button class="btn btn-pri" type="submit">Send</button></form></section>`;
+}
+function rqQuote(){
+  const c=C.ppreq, t=crTotal(), perf=crPerf();
+  const pay=perf?`${rqRS(num(CR.base))} per post, ${rqRS(num(CR.per1k))} per 1,000 views, up to ${rqRS(num(CR.max))} a post`:`${rqRS(num(CR.fee))} a post for ${num(CR.count)} creators`;
+  return `<section class="dcard">${dhead('Quotation &amp; invoice','Polysocial’s quotation for this campaign. Accept it, then approve the campaign to go live.')}
+    <div class="rq-qh"><div><small>Quotation</small><b>${QREF}</b></div><div><small>For</small><b>${esc(c.title)}</b></div><div><small>To</small><b>${esc(PROF.bankHolder||PROF.name)}</b></div></div>
+    <table class="rq-tbl"><tr><th>Item</th><th>Amount</th></tr>
+      <tr><td>Creator payouts<small>${pay} · paid only for content you approve</small></td><td>${rqRS(t)}</td></tr>
+      <tr><td>Campaign design and management<small>The brief, script, creators and approvals, by Polysocial</small></td><td>Included</td></tr>
+      <tr><td>Platform fee<small>Campaign Owners pay no platform fee</small></td><td>Rs. 0</td></tr>
+      <tr class="tot"><td>Total</td><td>${rqRS(t)}</td></tr></table>
+    <p class="rq-mut">The budget is held from your brand budget when you approve the campaign and paid out only for content you approve. Whatever isn’t spent comes back to you. The invoice follows when the campaign ends.</p>
+    <div class="rq-row" id="rq-qact">${CR.quoteOk?'<span class="rq-pill green">Quotation accepted</span>':'<button class="btn btn-pri" type="button" data-rq="quote-ok">Accept quotation</button><button class="btn btn-sec" type="button" data-rq="changes">Request changes</button>'}</div></section>`;
+}
+/* A QR code look-alike for the join link */
+function rqQR(){const n=25,r=rng('pattypop-join');let o='';
+  const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#121212"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#121212"/>`;
+  const inF=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++) if(!inF(x,y)&&r()<.48) o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#121212"/>`;
+  return `<svg viewBox="-1 -1 27 27" shape-rendering="crispEdges" aria-label="QR code"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/>${o}${fin(0,0)}${fin(18,0)}${fin(0,18)}</svg>`;}
+function rqJoin(){
+  return `<section class="dcard">${dhead('Join link','Put this link on your website, or show its QR code, so creators can join this campaign.')}
+    <div class="rq-join"><div class="rq-qr">${rqQR()}</div><div class="rq-jr"><div class="rq-link">${JOINURL}</div>
+      <div class="rq-row"><span class="rq-pill green">Link on</span><span class="rq-mut">No creators have joined yet.</span></div>
+      <div class="rq-row"><button class="btn btn-sec" type="button" data-act="copy" data-v="${JOINURL}" data-done="Join link copied">Copy link</button><button class="btn btn-sec" type="button" data-act="soon">Download QR code</button></div></div></div></section>`;
+}
+function rqModal(){
+  const c=C.ppreq, m=document.createElement('div');m.className='cr-scrim';m.id='rq-modal';
+  m.innerHTML=`<div class="cr-modal rq-modal" role="dialog" aria-modal="true" aria-label="Go live"><div class="rq-mh">Go live · ${esc(c.title)}</div>
+    <div class="rq-mb"><b>Before “${esc(c.title)}” goes live, please confirm:</b><ul>
+      <li>It goes live for creators on its start date, ${rqStart()} · until then it waits under Upcoming campaigns and its budget is held.</li>
+      <li>Creators are paid from your brand budget for the content you approve, on the campaign’s pay terms and budget.</li>
+      <li>You’ve checked the campaign · its design, creators and budget · and it’s right.</li></ul>
+      <label class="cr-ck"><input type="checkbox" id="rq-terms"><span>I accept the Polysocial Terms &amp; Conditions and the Campaign Owner terms for this campaign.</span></label></div>
+    <div class="rq-row rq-mf"><button class="btn btn-sec" type="button" data-rq="modal-x">Cancel</button><button class="btn btn-pri" type="button" data-rq="schedule" id="rq-sched" disabled>Accept &amp; schedule</button></div></div>`;
+  document.body.appendChild(m);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-rq]');if(!b) return;const a=b.dataset.rq;
+  if(a==='edit'){CR.req=null;CR.sent=false;crSave();location.hash='#/create/basics';return;}
+  if(a==='quote-ok'){CR.quoteOk=true;crSave();toast('Quotation accepted');location.hash='#/campaign/ppreq/admin/news';return;}
+  if(a==='changes'){toast('Say what should change in the remarks · Polysocial makes it');return;}
+  if(a==='approve'){rqModal();return;}
+  if(a==='modal-x'){document.getElementById('rq-modal')?.remove();return;}
+  if(a==='schedule'){if(!document.getElementById('rq-terms')?.checked) return;document.getElementById('rq-modal')?.remove();lastDash=null;rqSet('scheduled');toast('Scheduled to go live on '+rqStart());location.hash='#/campaign/ppreq/admin/join';return;}
+});
+document.addEventListener('change',e=>{if(e.target.id==='rq-terms'){const b=document.getElementById('rq-sched');if(b) b.disabled=!e.target.checked;}});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-rq-form]');if(!f) return;e.preventDefault();
+  const i=document.getElementById('rq-input'), v=i.value.trim();if(!v) return;(CR.remarks=CR.remarks||[]).push({who:'you',text:v});crSave();route();toast('Note sent to Polysocial');});
+"""
+sub("\n/* ================= Router =================", REQ + "\n/* ================= Router =================")
+RQCSS = """
+.rq .dcard h2{font-size:17px;font-weight:600;line-height:24px;margin-bottom:10px;}
+.rq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.rq-head h1{font-size:20px;font-weight:600;line-height:26px;letter-spacing:-.01em;}
+.rq-head p,.rq-mut{font-size:13px;line-height:19px;color:var(--grey-600);}
+.rq-ref{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.04em;}
+.rq-st{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;}
+.rq-st small{font-size:12px;color:var(--grey-600);}
+.rq-pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:100px;font-size:12px;font-weight:600;white-space:nowrap;}
+.rq-pill.amber{background:#fdf1d8;color:#9a5b00;}.rq-pill.blue{background:var(--blue-100);color:var(--blue-600);}.rq-pill.green{background:#e3f4ea;color:var(--good);}
+.rq-note{border-left:3px solid var(--blue-500)!important;}
+.rq-note b{display:block;font-size:15px;line-height:22px;}.rq-note p,.rq-wait p{margin-top:4px;font-size:14px;line-height:21px;color:var(--grey-700);}
+.rq-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.rq-form{display:flex;align-items:center;gap:8px;margin-top:12px;padding:4px 4px 4px 16px;border:1px solid var(--grey-300,#cfcfcf);border-radius:100px;}
+.rq-form input{flex:1;border:0;outline:0;font:inherit;font-size:14px;height:36px;background:none;}
+.rq-form button{width:34px;height:34px;border-radius:100px;display:grid;place-items:center;background:var(--grey-200,#e8e8e8);color:var(--grey-600);}
+.rq-form button svg{width:16px;height:16px;}
+.rq-msg{margin-top:10px;font-size:14px;line-height:20px;color:var(--grey-800);}.rq-msg b{display:block;font-size:12px;color:var(--grey-600);}
+.rq-brief{font-size:15px;line-height:23px;color:var(--grey-800);}
+.rq-kv{display:grid;grid-template-columns:180px 1fr;gap:10px 16px;margin-top:14px;font-size:14px;line-height:20px;}
+.rq-kv dt{color:var(--grey-600);}.rq-kv dd{color:var(--grey-800);font-weight:500;}
+.rq-act{max-width:440px;}
+.rq-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}.rq-btns .wn-go{margin-top:0;border:0;}
+.rq-ghost{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:100px;border:1px solid var(--blue-500);color:var(--blue-500);font-size:13px;font-weight:600;background:#fff;}
+.rq-ghost[disabled]{opacity:.45;cursor:default;}
+.rq-a{color:inherit;font-weight:600;text-decoration:underline;}
+.rq-qh{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--page-bg);}
+.rq-qh small{display:block;font-size:12px;color:var(--grey-600);}.rq-qh b{font-size:14px;font-weight:600;}
+.rq-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;}
+.rq-tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--grey-600);padding:8px 0;border-bottom:1px solid var(--line);}
+.rq-tbl th:last-child,.rq-tbl td:last-child{text-align:right;white-space:nowrap;}
+.rq-tbl td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:500;}
+.rq-tbl td small{display:block;font-weight:400;font-size:12px;color:var(--grey-600);margin-top:2px;}
+.rq-tbl tr.tot td{font-weight:700;font-size:15px;border-bottom:0;}
+.rq-modal{padding:0!important;gap:0!important;width:min(420px,100%)!important;overflow:hidden;}
+.rq-mh{padding:14px 18px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);}
+.rq-mb{padding:18px;font-size:14px;line-height:20px;}.rq-mb ul{margin:10px 0 14px 18px;color:var(--grey-700);font-size:13px;}.rq-mb li+li{margin-top:6px;}
+.rq-mf{justify-content:flex-end;margin:0;padding:0 18px 18px;}
+.rq-join{display:flex;gap:20px;align-items:center;margin-top:12px;}
+.rq-qr{width:140px;height:140px;padding:8px;border:1px solid var(--line);border-radius:12px;flex:none;}.rq-qr svg{width:100%;height:100%;display:block;}
+.rq-link{font-size:14px;font-weight:500;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--page-bg);}
+.rq-jr .rq-row{margin-top:10px;}
+"""
+s = s.replace('</style>', RQCSS + '</style>', 1)
+
+# Requests in the top menu and the router
+sub("const items=[['campaigns','#/active',ICON.explore,'Campaigns'],", "const items=[['campaigns','#/active',ICON.explore,'Campaigns'],['requests','#/request',DOCIC,'Requests'],")
+sub("  if(root==='create') return {root,id:null,admin:false,cstep:id||''};", "  if(root==='create') return {root,id:null,admin:false,cstep:id||''};\n  if(root==='request') return {root,id:null,admin:false};")
+sub("  const create=!campaign&&root==='create';", "  const create=!campaign&&root==='create';\n  const req=!campaign&&root==='request';")
+sub("if(!campaign&&!notifs&&!fin&&!prof&&!create) state.tab=", "if(!campaign&&!notifs&&!fin&&!prof&&!create&&!req) state.tab=")
+sub("create?viewCreate(cstep):viewExplore();", "create?viewCreate(cstep):req?viewRequest():viewExplore();")
+sub("document.body.classList.toggle('dash',admin||fin||prof||create);", "document.body.classList.toggle('dash',admin||fin||prof||create||req);")
+sub("document.body.classList.toggle('explore',!campaign&&!notifs&&!fin&&!prof&&!create);", "document.body.classList.toggle('explore',!campaign&&!notifs&&!fin&&!prof&&!create&&!req);")
+sub("sb.hidden=campaign||notifs||fin||prof||create;", "sb.hidden=campaign||notifs||fin||prof||create||req;")
+sub("if(campaign||notifs||fin||prof||create) sb.classList.remove('on');", "if(campaign||notifs||fin||prof||create||req) sb.classList.remove('on');")
+sub("document.title=(create?'Request to create a campaign':", "document.title=(req?'Campaign request':create?'Request to create a campaign':")
+sub("n.dataset.root===(fin?'financials':'campaigns')", "n.dataset.root===(fin?'financials':req||id==='ppreq'?'requests':'campaigns')")
+# Sending the request lands on the Requests page (the design, budget and go-live steps are now Polysocial's)
+sub("    Object.assign(CR,{sent:true,ready:Date.now()+1800,version:1,threads:{},pop:null,approved:false,creatorsOk:false,terms:false});crSave();location.hash='#/create/details';return;}",
+    "    Object.assign(CR,{sent:true,req:'sent',reqAt:Date.now(),quoteOk:false,remarks:[]});crSave();location.hash='#/request';return;}")
+sub("${CR.sent?'Update request':'Send request'}", "Send request")
+sub("return `<div class=\"cr\">${crStepper(step)}${body}</div>`;", "return `<div class=\"cr\">${step==='basics'?'':crStepper(step)}${body}</div>`;")
+sub("return crHead('What is the campaign about?')+", "return crHead('Request to create a campaign')+")
+# The pending campaign: status label, its own sections, hidden from the lists until it is scheduled
+sub("<span class=\"dsh-status ${c.status}\">${c.status}</span>", "<span class=\"dsh-status ${c.status}\">${c.statusLabel||c.status}</span>")
+sub("const SECTIONS=[['news','What’s new'],", "const SECTIONS=[['quote','Quotation & invoice'],['news','What’s new'],['join','Join link'],")
+sub("const SECWHEN={", "const SECWHEN={quote:c=>c.id==='ppreq',join:c=>c.id==='ppreq'&&CR.req==='scheduled',")
+sub("function secNews(id){\n", "function secNews(id){\n  if(id==='ppreq') return rqNews();\n")
+sub("const body={news:secNews,", "const body={quote:rqQuote,join:rqJoin,news:secNews,")
+sub("let ids=EXPLORE.filter(id=>{const c=C[id];", "let ids=EXPLORE.filter(id=>{const c=C[id];if(c.reqHide) return false;")
+
 # Fresh state on every load of the demo
 sub("<script>\nfunction fallback(img){", "<script>\ntry{Object.keys(localStorage).filter(k=>k.startsWith('demo.pattypop')).forEach(k=>localStorage.removeItem(k));}catch(e){}\nfunction fallback(img){")
 s = s.replace('</style>', 'html{scrollbar-gutter:auto;scrollbar-width:none;}html::-webkit-scrollbar{display:none;}\n</style>', 1)

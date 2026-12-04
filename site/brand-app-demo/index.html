@@ -369,6 +369,7 @@ const SHOWN=['open-performance'];
 const sec=s=>()=>q(s)?.closest('.dcard');
 const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
 const ADM='#/campaign/ppnew/admin/';
+const REQ='#/campaign/ppreq/admin/';
 const menu=k=>`.dsh-menu a[href$="/admin/${k}"]`;
 /* Approve/Reject wait a few seconds so the brand can undo; the tour ends the wait when it moves on */
 const settle=()=>ev('holding.forEach(x=>x.s.hold.at=0);tickHold()');
@@ -380,6 +381,10 @@ function buildSteps(kind){
   const base={brief:T.brief,files:T.photos,access:T.access,pay:T.pay};
   const designed={...base,sent:true,ready:0,version:2,approved:true,creatorsOk:true};
   const funded={...designed,...B};
+  const total=B.total?+B.total:B.fee*B.count;
+  const sentCR={...base,sent:true,req:'sent',reqAt:'ago',remarks:[]};
+  const readyCR={title:L.title,...B};
+  const readyFull={...sentCR,...readyCR,req:'ready'};
   const P=(t,d,pre,subs)=>({t,d,pre,subs});
 
   /* ===== 1. Create a campaign ===== */
@@ -389,66 +394,47 @@ function buildSteps(kind){
    {big:1,h:'Take a tour with Patty Pop',p:`${T.label} · ${T.fee}. Create a campaign, review what creators send in, then see how it performs.`,next:'Let’s go'},
    {el:()=>q('.cardwrap'),h:'Your live campaigns',p:'Each card shows what it pays, the budget spent so far and the creators who joined.'},
    {el:()=>q('a.btn-pri[href="#/create"]'),h:'Request a new campaign',p:'Every campaign starts here.',act:()=>click('a.btn-pri[href="#/create"]')}]),
-  P('Write the brief',`<p>The request has 4 steps: <b>Basics, Details${invite?' & creators':''}, Budget</b> and <b>Go live</b>. It starts with the brief, in your own words: what you’re promoting, who it’s for, what must be shown and the tone. Add product photos and they become the campaign cover. Polysocial writes the title from the brief.</p>`,
+  P('Write the brief',`<p>A campaign starts as a request, and the request starts with the brief, in your own words: what you’re promoting, who it’s for, what must be shown and the tone. Add product photos and they become the campaign cover. Polysocial designs the campaign from it.</p>`,
    {hash:'#/create/basics',cr:{}},[
-   {el:()=>q('.cr-steps'),h:'4 steps, every time',p:'Basics, Details, Budget and Go live. You can always go back to an earlier step.'},
    {el:sec('textarea[data-crf="brief"]'),h:'Write the brief',p:T.product,run:()=>type('textarea[data-crf="brief"]',T.brief)},
    {el:()=>q('.cr-files'),h:'Add product photos',p:'They become the cover of the campaign.',run:async()=>{await point(q('.cr-add'));ev(`CR.files=${JSON.stringify(T.photos)};crSave();crRender()`);await sleep(300);}}]),
-  P('Choose who joins',`<p><b>Open campaign:</b> any creator on Polysocial can join. <b>Invite only:</b> you pick the creators on the Polysocial creator map. ${invite?'Patty Pop wants to choose its creators for this one, so it’s invite only.':'Patty Pop wants as many creators as possible on the launch, so it’s open.'} Then set the dates and send the request.</p>`,
+  P('Choose who joins',`<p><b>Open campaign:</b> any creator on Polysocial can join. <b>Invite only:</b> you pick the creators. ${invite?'Patty Pop wants to choose its creators for this one, so it’s invite only.':'Patty Pop wants as many creators as possible on the launch, so it’s open.'} Then set the dates and send the request.</p>`,
    {hash:'#/create/basics',cr:{brief:T.brief,files:T.photos}},[
-   {el:sec('[data-f="design"]'),h:'Who designs it?',p:'“We’ll design it”: Polysocial prepares the design and you comment on it.'},
+   {el:sec('[data-f="design"]'),h:'Who designs it?',p:'“We’ll design it”: Polysocial designs the campaign from your brief.'},
    {el:sec('[data-f="access"]'),h:'Who can join?',p:invite?'Patty Pop picks Invite only: you choose the creators.':'Patty Pop keeps it open, so every creator can join.',run:()=>click(`[data-f="access"][data-v="${T.access}"]`)},
    {el:sec('[data-crf="start"]'),h:'Pick the dates',p:'Go live a week from today and run for three weeks.'},
-   {el:()=>q('#cr-next'),h:'Send the request',p:'Polysocial starts on the design right away.',act:()=>click('#cr-next')}]),
-  P('Review the design',`<p>Polysocial turns the brief into a full campaign design, ready for creators: a title, the hook, a second-by-second script, the deliverable, the platforms, who it’s best suited for, what must be visible and the call to action.</p>`,
-   {hash:'#/create/details',cr:{...base,sent:true,ready:'soon'}},[
-   {el:()=>q('.cr-prep')||q('.cr-doc'),h:'Preparing the design',p:'It takes a moment.',run:()=>until(()=>q('.cr-doc'),fast?0:6000).then(()=>fast&&(ev('CR.ready=0;crRender()')))},
-   {el:()=>q('.cr-doc .cr-sec'),h:'Title, written for you',p:'Your photos on top, then the title and the brief.'},
-   {el:()=>q('.cr-beats')?.closest('.cr-sec'),h:'A script creators can follow',p:'What to show, second by second.'},
-   {el:()=>[...D.querySelectorAll('.cr-doc .cr-sec')].find(s=>/Best suited for/.test(s.textContent)),h:'Best suited for',p:'Ages, cities and audiences, picked up from the brief.'}]),
-  P('Comment and approve',`<p>Every section of the design has a comment button. <b>Request edits</b> sends your comments to Polysocial, who answers with a new version. When the design is right, resolve the comments and <b>approve</b> it.</p>`,
-   {hash:'#/create/details',cr:{...base,sent:true,ready:0}},[
-   {el:()=>q('[data-k="hook"]')?.closest('.cr-sec'),h:'Comment on any section',p:'Patty Pop wants a stronger hook.',
-    run:async()=>{await click('.cr-cbtn[data-k="hook"]');await type('#cr-reply','Can the hook open on the first bite?',22);await submit('form[data-k="hook"]');}},
-   {el:()=>q('[data-cr="edits"]'),h:'Request edits',p:'Your open comments go to Polysocial.',act:async()=>{await click('[data-cr="edits"]');if(fast) ev('CR.version=2;CR.threads.hook.msgs.push({who:"ps",text:"Updated in version 2."});crSave();crRender()');}},
-   {el:()=>q('.cr-ver'),h:'Version 2 is back',p:'Polysocial replied on your comment.',run:async()=>{await until(()=>/Version 2/.test(q('.cr-ver')?.textContent||''),fast?0:4000);await click('.cr-pin[data-k="hook"]');}},
-   {el:()=>q('.cr-pop'),h:'Resolve the comment',p:'Happy with the change? Resolve it.',act:()=>click('[data-cr="resolve"]')},
-   {el:()=>q('[data-cr="approve"]'),h:'Approve the design',p:invite?'Next, pick the creators.':'On to the budget.',act:()=>click('[data-cr="approve"]')}])];
-  if(invite) create.push(
-  P('Pick the creators',`<p>Invite-only campaigns add a <b>Creators</b> tab to the design: the Polysocial creator map, with every creator’s followers, audience, location, persona and price. Filter, compare and add the creators you want. Only they are invited.</p>`,
-   {hash:'#/create/creators',cr:{...base,sent:true,ready:0,version:2,approved:true}},[
-   {el:()=>q('.cr-seg'),h:'Design and Creators',p:'Invite-only campaigns get a second tab.'},
-   {el:()=>q('.cr-map')?.closest('.dcard'),h:'The Polysocial creator map',p:'Filter by audience, location, persona and price, then add creators to your list.',run:()=>sleep(1200)},
-   {el:()=>q('[data-cr="creators-ok"]'),h:'Continue with your creators',p:'On to the budget.',act:()=>click('[data-cr="creators-ok"]')}]));
-  create.push(
-  P('Set the budget',invite&&!perf
-   ?`<p>On a flat-fee campaign every creator gets the same fixed price for each post you approve. The budget is the fee times the number of creators.</p>`
-   :`<p>${invite?'Patty Pop pays its invited creators on performance: ':'Creators on an open campaign earn '}a <b>base price</b> for every post you approve, plus <b>performance pay</b> for every 1,000 views, up to a <b>max earning</b> per post. The <b>total budget</b> is the most the campaign can ever cost.</p>`,
-   {hash:'#/create/budget',cr:designed},[
-   ...(invite?[{el:sec('[data-f="pay"]'),h:'How creators are paid',p:perf?'Performance fee: a base price plus pay per 1,000 views.':'Flat fee: a fixed price for every approved post.',run:()=>click(`[data-f="pay"][data-v="${T.pay}"]`)}]:[]),
-   ...(invite&&!perf
-    ?[{el:()=>q('.cr-3'),h:'Fee and creators',p:`${rs(B.fee)} a post for ${B.count} creators: ${rs(B.fee*B.count)} in total.`,
-       run:async()=>{await type('[data-crf="fee"]',B.fee,90);await type('[data-crf="count"]',B.count,120);}}]
-    :[{el:()=>q('[data-crf="total"]')?.closest('.fl'),h:'Total budget',p:`${rs(B.total)} for the campaign.`,run:()=>type('[data-crf="total"]',B.total,90)},
-      {el:()=>q('.cr-2'),h:'Pay per post and per view',p:`${rs(B.base)} per post, ${rs(B.per1k)} per 1,000 views, up to ${rs(B.max)} a post.`,
-       run:async()=>{await type('[data-crf="base"]',B.base,90);await type('[data-crf="per1k"]',B.per1k,90);await type('[data-crf="max"]',B.max,90);}}])]),
-  P('Fund it',`<p>Fund the campaign from your brand budget, or send a bank transfer and upload the slip. The budget is held while the campaign runs and paid out only for content you approve. Whatever isn’t spent comes back to you.</p>`,
-   {hash:'#/create/budget',cr:funded},[
-   {el:sec('[data-f="fund"]'),h:'Allocate from your brand budget',p:'Or pay by bank transfer and upload the slip.'},
-   {el:()=>q('#cr-alloc'),h:'What’s left',p:'Available, minus this campaign, is what stays free for the next one.'},
-   {el:()=>q('#cr-next'),h:'Continue',p:'One last step.',act:()=>click('#cr-next')}]),
-  P('Go live',`<p>Check the go-live date and see the campaign exactly as creators will see it in the Polysocial app. Need a change? <b>Request edits</b>. Otherwise accept the terms and <b>confirm</b>: the campaign goes to Polysocial for approval.</p>`,
-   {hash:'#/create/golive',cr:funded},[
-   {el:()=>q('.cr-date')?.closest('.dcard'),h:'Go-live date',p:'Change it any time before you confirm.'},
-   {el:()=>q('[data-cr="view-as"]'),h:'View as creator',p:'See what creators will see.',act:()=>click('[data-cr="view-as"]')},
-   {el:()=>D.getElementById('cd-panel'),h:'What creators see',p:'Pay, best suited for, the brief and your brand, in the creator app.',act:async()=>{ev('closeCampaignDrawer()');await sleep(400);}},
-   {el:sec('#cr-terms'),h:'Accept the terms',p:'',run:()=>click('#cr-terms')},
-   {el:()=>q('#cr-next'),h:'Confirm & go live',p:'It goes to Polysocial for approval.',act:()=>click('#cr-next')}]),
-  P('Polysocial approves it',`<p>Every campaign is checked by the Polysocial team before it goes live. Once it’s approved, it goes live on its date${invite?' and the creators Patty Pop picked get their invites':' and every creator on Polysocial can find it and join'}.</p>`,
-   {hash:'#/create/done',cr:{...funded,terms:true,scheduled:true}},[
-   {el:()=>q('.cr-done'),h:'Waiting for approval',p:'The Polysocial team checks the campaign, usually within one working day.'},
-   {el:()=>q('.cr-done'),h:'Approved by Polysocial',p:'Scheduled to go live on its date. Next: what happens once creators start posting.',
-    run:async()=>{await sleep(500);ev('CR.psOk=true;crSave();crRender()');await sleep(500);}}]));
+   {el:()=>q('#cr-next'),h:'Send the request',p:'It goes to Polysocial.',act:async()=>{await click('#cr-next');await until(()=>q('.rq-head'));}}]),
+  P('Your request',`<p>A sent request waits under <b>Requests</b>, the new icon in the top menu, while Polysocial reads the brief. Until Polysocial accepts it you can take it back and change it. If Polysocial has a question, it shows up in the remarks, and you get a notification.</p>`,
+   {hash:'#/request',cr:sentCR},[
+   {el:()=>q('#tnav a[data-root="requests"]'),h:'Requests',p:'Your campaign requests live here, in the top menu.'},
+   {el:()=>q('.rq-head'),h:'Sent to Polysocial',p:'Polysocial is reading your brief.'},
+   {el:()=>q('.rq-note'),h:'Take it back to edit',p:'Until Polysocial accepts it, you can still change it.'},
+   {el:sec('#rq-input'),h:'Remarks',p:'Questions from Polysocial show up here. You can add a note too.'},
+   {el:()=>q('.rq-head'),h:'Accepted',p:'Polysocial accepted the request and is creating the campaign: the design, the creators and the budget.',
+    run:async()=>{await sleep(400);ev("rqSet('accepted')");await sleep(300);}}]),
+  P('Polysocial creates it',`<p>Polysocial builds the whole campaign from the brief and sends it back in one go, with a <b>quotation</b>. The request now waits for your approval: open the pending campaign to review it.</p>`,
+   {hash:'#/request',cr:{...sentCR,req:'accepted'}},[
+   {el:()=>q('.rq-wait'),h:'Waiting for your approval',p:`Polysocial sent “${L.title}” with a quotation of ${rs(total)}.`,
+    run:async()=>{await sleep(400);ev(`rqSet('ready',${JSON.stringify(readyCR)})`);await sleep(300);}},
+   {el:()=>q('#rq-open'),h:'Open the pending campaign',p:'',act:async()=>{await click('#rq-open');await until(()=>q('.dsh-side'));}}]),
+  P('Look it over',`<p>The pending campaign has its own admin, like every campaign. <b>What’s new</b> says what’s waiting on you. Before approving anything, <b>View as creator</b> shows the campaign exactly as creators will see it in the Polysocial app: the pay, who it’s best suited for and the brief.</p>`,
+   {hash:REQ+'news',cr:readyFull},[
+   {el:()=>q('.dsh-id'),h:'Pending',p:'Polysocial set it up. It doesn’t go live until you approve it.'},
+   {el:()=>q('.rq-act'),h:'Approve this campaign to launch it',p:'Review the quotation, ask for changes, or look at it as a creator.'},
+   {el:()=>q('.rq-act [data-cdrawer]'),h:'View as creator',p:'See what creators will see.',act:()=>click('.rq-act [data-cdrawer]')},
+   {el:()=>D.getElementById('cd-panel'),h:'What creators see',p:'Pay, best suited for, the brief and your brand, in the creator app.',act:async()=>{ev('closeCampaignDrawer()');await sleep(400);}}]),
+  P('Accept the quotation',`<p><b>Quotation &amp; invoice</b> shows what the campaign costs: the creator payouts${perf?' (a base price per post plus pay per 1,000 views, up to a max)':''}, with the design and management by Polysocial included and no platform fee. The budget is held when you approve and paid out only for content you approve.</p>`,
+   {hash:REQ+'news',cr:readyFull},[
+   {el:()=>q('.rq-act .wn-go'),h:'Review the quotation',p:'',act:async()=>{await click('.rq-act .wn-go');await until(()=>q('.rq-tbl'));}},
+   {el:()=>q('.rq-tbl'),h:`Quotation: ${rs(total)}`,p:'Creator payouts, design and management included, no platform fee.'},
+   {el:()=>q('[data-rq="quote-ok"]'),h:'Accept it',p:'Or request changes, and Polysocial makes them.',act:async()=>{await click('[data-rq="quote-ok"]');await until(()=>q('[data-rq="approve"]'));}}]),
+  P('Approve and schedule',`<p>With the quotation accepted, <b>approve the campaign</b>. Confirm the terms and it’s scheduled: it goes live on its start date${invite?' and the creators Patty Pop picked get their invites':' and every creator on Polysocial can find it and join'}. You also get a join link and QR code to put on your website.</p>`,
+   {hash:REQ+'news',cr:{...readyFull,quoteOk:true}},[
+   {el:()=>q('[data-rq="approve"]'),h:'Approve campaign',p:'The quotation is accepted. Now approve the campaign.',act:async()=>{await click('[data-rq="approve"]');await until(()=>D.querySelector('.rq-modal'));}},
+   {el:()=>D.querySelector('.rq-modal'),h:'Confirm',p:'It goes live on its start date. Until then its budget is held.',run:()=>click('#rq-terms')},
+   {el:()=>q('#rq-sched'),h:'Accept & schedule',p:'',act:async()=>{await click('#rq-sched');await until(()=>q('.rq-join'));}},
+   {el:()=>q('.rq-join')?.closest('.dcard'),h:'Your join link',p:'Put the link or the QR code on your website so creators can join.'},
+   {el:()=>q('.dsh-id'),h:'Scheduled',p:'It goes live on its date. Next: what happens once creators start posting.'}])];
 
   /* The jump in time: the campaign has been live for two weeks */
   const later=P('Two weeks later',`<p><b>${L.title}</b> has been live for two weeks. ${L.joined} creators have joined, ${L.approved} posts are live and new submissions are waiting for review. It sits at the top of Active campaigns.</p>`,
@@ -516,7 +502,7 @@ function buildSteps(kind){
    {big:1,h:`That’s how you run an ${T.label} with a ${T.fee.toLowerCase()}`,p:'From a brief to a live campaign, approved posts and the numbers behind them.',next:'Start again',restart:1}])];
 
   const steps=[
-   {t:'Create a campaign',d:`<p>Patty Pop writes a brief, comments on the design Polysocial makes from it, ${invite?'picks the creators, ':''}sets the budget and schedules the campaign.</p>`,parts:create},
+   {t:'Create a campaign',d:`<p>Patty Pop writes a brief and sends the request. Polysocial creates the campaign from it, and Patty Pop looks it over, accepts the quotation and approves it to go live.</p>`,parts:create},
    ...(invite?[{t:'Manage creators',d:`<p>Two weeks in. The campaign is invite only, so Patty Pop keeps track of who’s in: who accepted, who hasn’t${perf?'':' and what each creator agreed to'}.</p>`,parts:crew}]:[]),
    {t:'Review content',d:`<p>${invite?'':'Two weeks in. '}Creators post and send in their content. Nothing counts for the campaign or gets paid until Patty Pop approves it.</p>`,parts:review},
    {t:'Review analytics',d:`<p>Every approved post is tracked once it’s live: views, reach, engagement and what it cost.</p>`,parts:stats}];
@@ -609,7 +595,9 @@ async function enter(t){
   drawDesc();await show();
 }
 async function applyPre(pre,force){
-  if(pre.cr) setCR(Object.fromEntries(Object.entries(pre.cr).map(([k,v])=>[k,v==='soon'?Date.now()+1800:v])));
+  ev("document.getElementById('rq-modal')?.remove()");
+  if(pre.cr){setCR(Object.fromEntries(Object.entries(pre.cr).map(([k,v])=>[k,v==='soon'?Date.now()+1800:v==='ago'?Date.now()-3*36e5:v])));
+    ev("lastDash=null;if(CR.req==='ready'||CR.req==='scheduled') rqCampaign()");}
   setLaunch(pre.launch||'',force);
   W.scrollTo(0,0);go(pre.hash);
   await new Promise(r=>setTimeout(r,30));
