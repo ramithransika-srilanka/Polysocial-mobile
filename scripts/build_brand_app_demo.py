@@ -90,7 +90,7 @@ sub("const d=crDesign(), t=crTotal(), open=CR.access==='open', w=crWeeks();", "c
 # Patty Pop's campaigns replace the PickMe one.
 PP = r"""
 /* Demo account: Patty Pop campaigns */
-Object.assign(A,{ppBite:'img/ppBite.jpg',ppBiteWide:'img/ppBiteWide.jpg',ppMeal:'img/ppMeal.jpg',ppLogo:'img/pattypop.png',pfAvatar:'img/pattypop.png',ppChicken:'img/cover-chicken.jpg',ppFamily:'img/cover-family.jpg'});
+Object.assign(A,{ppBite:'img/ppBite.jpg',ppBiteWide:'img/ppBiteWide.jpg',ppMeal:'img/ppMeal.jpg',ppReqCover:'img/ppMeal.jpg',ppLogo:'img/pattypop.png',pfAvatar:'img/pattypop.png',ppChicken:'img/cover-chicken.jpg',ppFamily:'img/cover-family.jpg'});
 (()=>{const base=C.pickme;
 const mk=(id,o)=>{C[id]=Object.assign({},base,{logo:'ppLogo',abbr:'PP',cat:'Food',brand:'Patty Pop',status:'active',access:'open',fee:'performance',
   platforms:['insta','tiktok'],visibility:'Patty Pop packaging must be clearly visible',
@@ -185,7 +185,7 @@ s = s.replace('</style>', '.cr-done .ok.wait{background:var(--blue-500,#1548eb);
 # quotation and approves it, and it is scheduled to go live.
 REQ = r"""
 /* ================= Demo: campaign requests ================= */
-const QREF='PS-Q-2026-028', CREF='PS-CMP-PATTY-2026-000076', JOINURL='https://creator.app.polysocial.cc/j/pattypop-076';
+const QREF='PS-Q-2026-028', CREF='PS-CMP-PATTY-2026-000076';
 const RQ_PILL={sent:['Sent to Polysocial','Polysocial is reading your brief','amber'],accepted:['Accepted · Polysocial is creating it','Polysocial is creating the campaign','blue'],
   ready:['Waiting for your approval','Review it · approve it, or ask for changes','blue'],scheduled:['Scheduled','Goes live on its start date','green']};
 const rqRS=n=>'Rs. '+Math.round(n).toLocaleString('en-US');
@@ -231,7 +231,7 @@ function viewRequest(){
 /* The pending campaign's What's new: the approval card */
 function rqNews(){
   const c=C.ppreq, sch=CR.req==='scheduled', say=t=>`<div class="bub them">${t}</div>`;
-  const card=sch?'':`<div class="bub them act rq-act"><b>Approve this campaign to launch it</b><span>Polysocial set it up for you. Look it over as a creator sees it, then approve it or ask for changes. Approving gives you its join link and QR code for your website · before it goes live.</span>
+  const card=sch?'':`<div class="bub them act rq-act"><b>Approve this campaign to launch it</b><span>Polysocial set it up for you. Look it over as a creator sees it, then approve it or ask for changes. Approving schedules it to go live on its start date.</span>
     <div class="rq-btns">${CR.quoteOk?'<button class="wn-go" type="button" data-rq="approve">Approve campaign</button>':'<a class="wn-go" href="#/campaign/ppreq/admin/quote">Review quotation</a>'}<button class="rq-ghost" type="button" data-rq="changes"${CR.quoteOk?' disabled':''}>Request changes</button>
     <a class="rq-ghost" href="#/campaign/ppreq" data-cdrawer="ppreq">View as creator</a></div></div>`;
   return `<section class="dcard wn"><div class="wn-msgs" id="wn-msgs"><p class="wn-sess">Today</p>
@@ -253,18 +253,6 @@ function rqQuote(){
     <p class="rq-mut">The budget is held from your brand budget when you approve the campaign and paid out only for content you approve. Whatever isn’t spent comes back to you. The invoice follows when the campaign ends.</p>
     <div class="rq-row" id="rq-qact">${CR.quoteOk?'<span class="rq-pill green">Quotation accepted</span>':'<button class="btn btn-pri" type="button" data-rq="quote-ok">Accept quotation</button><button class="btn btn-sec" type="button" data-rq="changes">Request changes</button>'}</div></section>`;
 }
-/* A QR code look-alike for the join link */
-function rqQR(){const n=25,r=rng('pattypop-join');let o='';
-  const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#121212"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#121212"/>`;
-  const inF=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++) if(!inF(x,y)&&r()<.48) o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#121212"/>`;
-  return `<svg viewBox="-1 -1 27 27" shape-rendering="crispEdges" aria-label="QR code"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/>${o}${fin(0,0)}${fin(18,0)}${fin(0,18)}</svg>`;}
-function rqJoin(){
-  return `<section class="dcard">${dhead('Join link','Put this link on your website, or show its QR code, so creators can join this campaign.')}
-    <div class="rq-join"><div class="rq-qr">${rqQR()}</div><div class="rq-jr"><div class="rq-link">${JOINURL}</div>
-      <div class="rq-row"><span class="rq-pill green">Link on</span><span class="rq-mut">No creators have joined yet.</span></div>
-      <div class="rq-row"><button class="btn btn-sec" type="button" data-act="copy" data-v="${JOINURL}" data-done="Join link copied">Copy link</button><button class="btn btn-sec" type="button" data-act="soon">Download QR code</button></div></div></div></section>`;
-}
 function rqModal(){
   const c=C.ppreq, m=document.createElement('div');m.className='cr-scrim';m.id='rq-modal';
   m.innerHTML=`<div class="cr-modal rq-modal" role="dialog" aria-modal="true" aria-label="Go live"><div class="rq-mh">Go live · ${esc(c.title)}</div>
@@ -283,7 +271,7 @@ document.addEventListener('click',e=>{
   if(a==='changes'){toast('Say what should change in the remarks · Polysocial makes it');return;}
   if(a==='approve'){rqModal();return;}
   if(a==='modal-x'){document.getElementById('rq-modal')?.remove();return;}
-  if(a==='schedule'){if(!document.getElementById('rq-terms')?.checked) return;document.getElementById('rq-modal')?.remove();lastDash=null;rqSet('scheduled');toast('Scheduled to go live on '+rqStart());location.hash='#/campaign/ppreq/admin/join';return;}
+  if(a==='schedule'){if(!document.getElementById('rq-terms')?.checked) return;document.getElementById('rq-modal')?.remove();lastDash=null;rqSet('scheduled');toast('Scheduled to go live on '+rqStart());location.hash='#/campaign/ppreq/admin/news';return;}
 });
 document.addEventListener('change',e=>{if(e.target.id==='rq-terms'){const b=document.getElementById('rq-sched');if(b) b.disabled=!e.target.checked;}});
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-rq-form]');if(!f) return;e.preventDefault();
@@ -328,10 +316,6 @@ RQCSS = """
 .rq-mh{padding:14px 18px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);}
 .rq-mb{padding:18px;font-size:14px;line-height:20px;}.rq-mb ul{margin:10px 0 14px 18px;color:var(--grey-700);font-size:13px;}.rq-mb li+li{margin-top:6px;}
 .rq-mf{justify-content:flex-end;margin:0;padding:0 18px 18px;}
-.rq-join{display:flex;gap:20px;align-items:center;margin-top:12px;}
-.rq-qr{width:140px;height:140px;padding:8px;border:1px solid var(--line);border-radius:12px;flex:none;}.rq-qr svg{width:100%;height:100%;display:block;}
-.rq-link{font-size:14px;font-weight:500;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--page-bg);}
-.rq-jr .rq-row{margin-top:10px;}
 """
 s = s.replace('</style>', RQCSS + '</style>', 1)
 
@@ -355,10 +339,10 @@ sub("return `<div class=\"cr\">${crStepper(step)}${body}</div>`;", "return `<div
 sub("return crHead('What is the campaign about?')+", "return crHead('Request to create a campaign')+")
 # The pending campaign: status label, its own sections, hidden from the lists until it is scheduled
 sub("<span class=\"dsh-status ${c.status}\">${c.status}</span>", "<span class=\"dsh-status ${c.status}\">${c.statusLabel||c.status}</span>")
-sub("const SECTIONS=[['news','What’s new'],", "const SECTIONS=[['quote','Quotation & invoice'],['news','What’s new'],['join','Join link'],")
-sub("const SECWHEN={", "const SECWHEN={quote:c=>c.id==='ppreq',join:c=>c.id==='ppreq'&&CR.req==='scheduled',")
+sub("const SECTIONS=[['news','What’s new'],", "const SECTIONS=[['quote','Quotation & invoice'],['news','What’s new'],")
+sub("const SECWHEN={", "const SECWHEN={quote:c=>c.id==='ppreq',")
 sub("function secNews(id){\n", "function secNews(id){\n  if(id==='ppreq') return rqNews();\n")
-sub("const body={news:secNews,", "const body={quote:rqQuote,join:rqJoin,news:secNews,")
+sub("const body={news:secNews,", "const body={quote:rqQuote,news:secNews,")
 # The campaign tabs of the live app: Active, Pending action (waiting on the brand), Scheduled, Completed
 sub('''  <a href="#/active" data-tab="active">Active</a>
   <a href="#/completed" data-tab="completed">Completed</a>
