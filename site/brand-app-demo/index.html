@@ -31,11 +31,11 @@ a{color:inherit;}
 .getAppBtn svg{width:18px;height:18px;display:block;flex:none;}
 
 /* ---------- page head ---------- */
-.head{max-width:var(--w,var(--page));margin:0 auto;padding:40px 0 28px;}
+.head{max-width:var(--w,var(--page));margin:0 auto;padding:48px 0 24px;}
 .head h1{font-size:40px;line-height:46px;font-weight:600;letter-spacing:-.02em;}
 
 /* ---------- campaign type menu (above the window) ---------- */
-.ctl{max-width:var(--w,var(--page));margin:0 auto 14px;display:flex;align-items:center;justify-content:flex-start;gap:10px;position:relative;z-index:10;}
+.ctl{max-width:var(--w,var(--page));margin:0 auto 24px;display:flex;align-items:center;justify-content:flex-start;gap:12px;position:relative;z-index:10;}
 .ctl>span{font-size:14px;color:var(--grey);}
 .dd{position:relative;}
 .dd-btn{height:40px;padding:0 14px 0 16px;border-radius:100px;box-shadow:inset 0 0 0 1px #d9d9d9;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff;transition:background .2s ease;}
@@ -123,7 +123,7 @@ a{color:inherit;}
 @keyframes tap{0%{transform:scale(.3);opacity:1;}100%{transform:scale(2.2);opacity:0;}}
 
 /* ---------- step description (under the window) ---------- */
-.desc{max-width:var(--w,var(--page));margin:28px auto 96px;}
+.desc{max-width:var(--w,var(--page));margin:16px auto 120px;}
 .prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;}
 .prog button{height:28px;display:flex;align-items:flex-end;padding:0;}
 .prog button i{display:block;width:100%;height:4px;border-radius:100px;background:#e4e4e4;overflow:hidden;position:relative;transition:background .3s ease;}
@@ -154,8 +154,8 @@ a{color:inherit;}
 @media(prefers-reduced-motion:reduce){.spot,.card,.cursor,.prog b{transition:none!important;}.fade{animation:none;}}
 
 /* ---------- site footer (same as the rest of polysocial.cc, desktop layout) ---------- */
-#siteFooter{padding:72px 40px 52px!important;border-top:0;}
-#siteFooter > div{max-width:1024px!important;margin:0 auto!important;}
+#siteFooter{padding:0 40px 56px!important;border-top:0;}
+#siteFooter > div{max-width:var(--w,var(--page))!important;margin:0 auto!important;}
 #siteFooter a{text-decoration:none;}
 #siteFooter img[alt="polysocial"]{width:152px!important;height:28px!important;}
 #siteFooter span[style*="Monetizing"],#siteFooter p[style*="call us"],#siteFooter nav a{font-size:14px!important;}
@@ -277,7 +277,7 @@ a{color:inherit;}
    tour; the bar under the window jumps to any main step.
    =================================================================== */
 const K=1200/1440;
-/* Size the window so that, scrolled to it, it fits the viewport under the sticky nav with a small gap
+/* Size the window so that, scrolled to it, it fits the viewport under the sticky nav with 24px clear
    above and below (never larger than full size). */
 (function fitWin(){
   const box=document.getElementById('winbox'), win=box.firstElementChild;
@@ -287,8 +287,8 @@ const K=1200/1440;
       const s=Math.min(innerWidth/1200,innerHeight/h);box.classList.add('fs');
       win.style.setProperty('--s',s);win.style.top=((innerHeight-h*s)/2)+'px';return;}
     box.classList.remove('fs');win.style.top='0';
-    const nav=document.getElementById('siteNav').offsetHeight, GAP=16;
-    const s=Math.max(.5,Math.min(1,(innerHeight-nav-2*GAP)/h));
+    const nav=document.getElementById('siteNav').offsetHeight, GAP=24, SIDE=40;
+    const s=Math.max(.5,Math.min(1,(innerHeight-nav-2*GAP)/h,(document.documentElement.clientWidth-2*SIDE)/1200));
     box.style.scrollMarginTop=(nav+GAP)+'px';
     box.style.height=(h*s)+'px';win.style.setProperty('--s',s);
     document.body.style.setProperty('--w',Math.round(1200*s)+'px');};
