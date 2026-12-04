@@ -248,7 +248,7 @@ a{color:inherit;}
           </div>
           <div style="display:flex;flex-direction:column;gap:5px;">
             <span style="font-weight:600;">Payments, Fees, and the Wallet</span>
-            <p style="margin:0;font-weight:400;">The Platform holds a Campaign&rsquo;s full budget before it begins and pays it out as Content is approved and confirmed; any leftover budget is refunded to the Campaign Owner with no fee. The Platform takes a 10% commission on each Creator transaction, inclusive of all charges, so the Creator receives the balance. Campaign Owners pay no platform fee, but a 3% payment-processing charge applies to campaigns funded through an online gateway (not to bank transfers) and is borne by the Campaign Owner.</p>
+            <p style="margin:0;font-weight:400;">The Platform holds a Campaign&rsquo;s full budget before it begins and pays it out as Content is approved and confirmed; any leftover budget is refunded to the Campaign Owner with no fee. Polysocial&rsquo;s only business model is a commission on each Creator transaction, inclusive of all charges, so the Creator receives the balance. Campaign Owners pay no platform fee; any payment-processing charge for funding a Campaign online is shown before the Campaign Owner pays.</p>
             <p style="margin:0;font-weight:400;">Earnings are made available through the Wallet, and a Creator may cash out once per day, via internet payment gateway or bank transfer. Bank details are used only for deposits and never shared. No tax is withheld from earnings; if any deduction is required, the Creator is notified on the transfer confirmation page beforehand. Each user handles their own tax obligations.</p>
           </div>
           <div style="display:flex;flex-direction:column;gap:5px;">
@@ -446,10 +446,10 @@ function buildSteps(kind){
    {el:()=>q('.rq-act'),h:'Approve this campaign to launch it',p:'Review the quotation, ask for changes, or look at it as a creator.'},
    {el:()=>q('.rq-act [data-cdrawer]'),h:'View as creator',p:'See what creators will see.',act:()=>click('.rq-act [data-cdrawer]')},
    {el:()=>D.getElementById('cd-panel'),h:'What creators see',p:'Pay, best suited for, the brief and your brand, in the creator app.',act:async()=>{ev('closeCampaignDrawer()');await sleep(400);}}]),
-  P('Accept the quotation',`<p><b>Quotation &amp; invoice</b> shows what the campaign costs: the creator payouts${perf?' (a base price per post plus pay per 1,000 views, up to a max)':''}, with the design and management by Polysocial included and no platform fee. The budget is held when you approve and paid out only for content you approve.</p>`,
+  P('Accept the quotation',`<p><b>Quotation &amp; invoice</b> shows what the campaign costs: the creator payouts${perf?' (a base price per post plus pay per 1,000 views, up to a max)':''}, with the design and management by Polysocial included and no platform fee: Polysocial&rsquo;s only business model is a commission on creator payouts. The budget is held when you approve and paid out only for content you approve.</p>`,
    {hash:REQ+'news',cr:readyFull},[
    {el:()=>q('.rq-act .wn-go'),h:'Review the quotation',p:'',act:async()=>{await click('.rq-act .wn-go');await until(()=>q('.rq-tbl'));}},
-   {el:()=>q('.rq-tbl'),h:`Quotation: ${rs(total)}`,p:'Creator payouts, design and management included, no platform fee.'},
+   {el:()=>q('.rq-tbl'),h:`Quotation: ${rs(total)}`,p:'Creator payouts, design and management included, no platform fee. Polysocial only takes a commission on creator payouts.'},
    {el:()=>q('[data-rq="quote-ok"]'),h:'Accept it',p:'Or request changes, and Polysocial makes them.',act:async()=>{await click('[data-rq="quote-ok"]');await until(()=>q('[data-rq="approve"]'));}}]),
   P('Approve and schedule',`<p>With the quotation accepted, <b>approve the campaign</b>. Confirm the terms and it’s scheduled: it goes live on its start date${invite?' and the creators Patty Pop picked get their invites':link?' and Polysocial makes its join link and QR code':' and every creator on Polysocial can find it and join'}. It moves to <b>Scheduled</b> until then.</p>`,
    {hash:REQ+'news',cr:{...readyFull,quoteOk:true}},[

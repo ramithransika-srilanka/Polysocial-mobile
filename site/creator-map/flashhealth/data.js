@@ -9,7 +9,7 @@
  * without @) appears next to it as a link to their Instagram page.
  *
  * `cost` is the price a brand pays for one Instagram reel from the creator,
- * in Rs., inclusive of the Polysocial fees.
+ * in Rs., inclusive of the Polysocial commission.
  *
  * `personas` and `styles` (content creation style) are lists: a creator can
  * carry several tags in each.

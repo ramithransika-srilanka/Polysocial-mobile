@@ -389,7 +389,7 @@
         </div>
         <div class="costSum" id="costSum"></div>
         <div class="cost" id="cost"></div>
-        <p class="costNote">All costs are inclusive of the Polysocial fees.</p>
+        <p class="costNote">All costs are inclusive of the Polysocial commission.</p>
         <div class="tip" id="ctip"></div>
       </div>
 
@@ -813,7 +813,7 @@
     lines.push("", "TOTALS",
       "Creators: " + p.creators.length,
       "Combined followers: " + fmt(p.followers),
-      "One reel from each: " + fmtRs(p.cost) + (p.noCost ? " (" + p.noCost + " creator(s) without a cost not included)" : "") + ", inclusive of Polysocial fees",
+      "One reel from each: " + fmtRs(p.cost) + (p.noCost ? " (" + p.noCost + " creator(s) without a cost not included)" : "") + ", inclusive of the Polysocial commission",
       "", "SETTINGS");
     p.settings.forEach(function (r) { lines.push(r[0] + ": " + r[1]); });
     lines.push("", "Page: " + location.href, "Sent: " + new Date().toString());
