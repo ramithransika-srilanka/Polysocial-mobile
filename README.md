@@ -16,6 +16,7 @@ scripts/               build pipeline (paths shared via scripts/paths.mjs)
 build/                 intermediate artifacts (page.raw.html, asset-manifest.json, …)
 netlify.toml           publish dir + cache headers for polysocial.cc
 .github/workflows/      deploy-netlify.yml - deploys site/ on push to release-* (see Release)
+                         pages-preview.yml  - preview of develop on GitHub Pages (see below)
 .claude/skills/release/ the /release command for Claude Code
 ```
 
@@ -226,3 +227,14 @@ Open DevTools → **Network** → filter **Img**, hard-reload (⌘/Ctrl-Shift-R)
 Total page transfer drops from the original **24 MB single file** (which blocked
 rendering until fully downloaded) to **~4–5.6 MB** streamed on demand, with the
 first paint after roughly half a megabyte.
+
+## Preview on GitHub Pages
+
+Every push to `develop` publishes a preview of unreleased work at
+https://ramithransika-srilanka.github.io/Polysocial-mobile/
+(`.github/workflows/pages-preview.yml`). GitHub Pages serves the repo under the
+`/Polysocial-mobile/` folder, so `scripts/build_pages_preview.py` copies `site/` to
+`_site/` and prefixes the site's root links (`/assets/...`, `/pricing`, `/`) with it.
+`site/` is not changed, and the Netlify deploy of polysocial.cc is not involved.
+
+One-time setup: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
