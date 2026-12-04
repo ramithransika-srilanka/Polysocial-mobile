@@ -32,7 +32,7 @@ a{color:inherit;}
 
 /* ---------- page head ---------- */
 .head{max-width:var(--w,var(--page));margin:0 auto;padding:48px 0 24px;}
-.head h1{font-size:40px;line-height:46px;font-weight:600;letter-spacing:-.02em;}
+.head h1{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.02em;}
 
 /* ---------- campaign type menu (above the window) ---------- */
 .ctl{max-width:var(--w,var(--page));margin:0 auto 24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;position:relative;z-index:10;}
@@ -357,28 +357,28 @@ const TYPES={
     photos:[{name:'double-smash.jpg',src:'img/ppMeal.jpg'},{name:'first-bite.jpg',src:'img/ppBite.jpg'}],
     product:'Patty Pop is launching the Double Smash. Say what it is, who it’s for and what creators must show.',
     budget:{total:'300000',base:'3000',per1k:'300',max:'30000'},
-    launch:{title:'Double Smash: worth the queue',cover:'ppMeal',coverSrc:'img/ppMeal.jpg',plats:['insta','tiktok'],joined:38,approved:24,base:3000,per1k:300,max:30000,total:300000}},
+    launch:{title:'Double Smash: worth the queue',cover:'ppMeal',coverSrc:'img/ppMeal.jpg',plats:['insta','tiktok'],joined:38,approved:9,base:3000,per1k:300,max:30000,total:300000}},
   'link-performance':{label:'Join link campaign',fee:'Performance fee',access:'link',pay:'flat',
     desc:'A join link campaign: only creators who open its link or scan its QR code can see the campaign and join. Polysocial makes the link the day it goes live, for your website, your store or your packaging. Creators earn a base price for each post, plus more for its views.',
     brief:'Bring the Double Smash to our regulars. Put a QR code on every Patty Pop tray and table in Colombo so creators who eat with us can join. Film the first bite in the restaurant, show the tray and the Patty Pop wrapper, and say what makes it worth coming back.',
     photos:[{name:'double-smash.jpg',src:'img/ppMeal.jpg'},{name:'first-bite.jpg',src:'img/ppBite.jpg'}],
     product:'Patty Pop wants the creators who already eat there. Say what it is, who it’s for and what creators must show.',
     budget:{total:'200000',base:'2500',per1k:'250',max:'20000'},
-    launch:{title:'Double Smash: scan the tray',cover:'ppBite',coverSrc:'img/ppBite.jpg',plats:['insta','tiktok'],joined:10,approved:12,base:2500,per1k:250,max:20000,total:200000}},
+    launch:{title:'Double Smash: scan the tray',cover:'ppBite',coverSrc:'img/ppBite.jpg',plats:['insta','tiktok'],joined:10,approved:5,base:2500,per1k:250,max:20000,total:200000}},
   'invite-flat':{label:'Invite only campaign',fee:'Flat fee',access:'invite',pay:'flat',
     desc:'An invite only campaign: only the creators you invite can see it and join. Each creator gets the same flat fee for every post.',
     brief:'Combo Tuesdays at Patty Pop: two combo meals for the price of one, every Tuesday in Colombo. Bring a friend, fill the table and film the moment the trays land. The Patty Pop wrapper must be visible in every video. Warm, fun and real. Instagram Reels.',
     photos:[{name:'combo-tuesday.jpg',src:'img/ppMeal.jpg'}],
     product:'Patty Pop wants Combo Tuesdays to fill the tables. Say what the offer is and what creators must show.',
     budget:{fee:'20000',count:'20'},
-    launch:{title:'Combo Tuesdays at Patty Pop',cover:'ppMeal',coverSrc:'img/ppMeal.jpg',plats:['insta'],joined:18,approved:14,rate:20000,count:20}},
+    launch:{title:'Combo Tuesdays at Patty Pop',cover:'ppMeal',coverSrc:'img/ppMeal.jpg',plats:['insta'],joined:18,approved:6,rate:20000,count:20}},
   'invite-performance':{label:'Invite only campaign',fee:'Performance fee',access:'invite',pay:'performance',
     desc:'An invite only campaign: only the creators you invite can see it and join. Creators earn a base price for each post, plus more for its views.',
     brief:'Spicy Pop Wings are back and hotter than ever, for spice lovers aged 18-30 in Colombo. Film your first bite and your honest reaction to the heat. The Patty Pop box must be visible in every video. Bold, funny and honest. TikTok and Instagram Reels.',
     photos:[{name:'spicy-pop-wings.jpg',src:'img/ppBite.jpg'},{name:'combo.jpg',src:'img/ppMeal.jpg'}],
     product:'Patty Pop is bringing back the Spicy Pop Wings. Say what it is, who it’s for and what creators must show.',
     budget:{total:'400000',base:'5000',per1k:'500',max:'40000'},
-    launch:{title:'Spicy Pop Wings are back',cover:'ppBite',coverSrc:'img/ppBite.jpg',plats:['tiktok','insta'],joined:10,approved:16,base:5000,per1k:500,max:40000,total:400000}},
+    launch:{title:'Spicy Pop Wings are back',cover:'ppBite',coverSrc:'img/ppBite.jpg',plats:['tiktok','insta'],joined:10,approved:6,base:5000,per1k:500,max:40000,total:400000}},
 };
 let TYPE='open-performance';
 /* Flows offered in the menu. The invite-only tours are built and tested but hidden for now. */
@@ -518,14 +518,14 @@ function buildSteps(kind){
 
   /* ===== 4. Review analytics ===== */
   const stats=[
-  P('Analytics',`<p>With ${L.approved}+ posts live, <b>Analytics</b> adds them up: views, reach, engagement rate and live posts since the campaign started, for every platform or one at a time, then a chart for the last 14 days and every creator ranked.</p>`,
+  P('Analytics',`<p>By the end of go-live day there are ${L.approved}+ posts live. <b>Analytics</b> adds them up: views, reach, engagement rate and live posts since the campaign started, for every platform or one at a time, then a chart hour by hour and every creator ranked. As the days go by, the chart shows one day at a time.</p>`,
    {hash:ADM+'analytics',launch:'decided'},[
    {el:sec('#an-tiles'),h:'Since the campaign started',p:'Views, reach, engagement rate and live posts.',run:async()=>{await click(menu('analytics'));await until(()=>q('#an-tiles'));countUp('#an-tiles');}},
    ...(L.plats.length<2?[]:[{el:sec('#an-tiles'),h:'One platform at a time',p:'Every card has its own platform filter.',
     run:async()=>{await click('[data-pk="an"] [data-plat-btn]');await click(`[data-pk="an"] [data-plat="${secondPlat()}"]`);countUp('#an-tiles');}}]),
    {el:sec('#eg-stats'),h:'Engagement',p:'Impressions, reactions, comments and reposts.',run:()=>countUp('#eg-stats')},
-   {el:sec('#an-chart'),h:'Views per day',p:'The last 14 days. Hover a day for its number.'},
-   {el:sec('#an-chart'),h:'Submissions per day',p:'Switch the chart to reach, engagement rate or submissions.',
+   {el:sec('#an-chart'),h:'Views per hour',p:'Hour by hour since it went live this morning. Hover an hour for its number.'},
+   {el:sec('#an-chart'),h:'Submissions per hour',p:'Switch the chart to reach, engagement rate or submissions.',
     run:async()=>{await click('[data-pk="cm"] [data-plat-btn]');await click('[data-pk="cm"] [data-plat="subs"]');}},
    {el:sec('.tc'),h:'Top creators',p:'Ranked by views, with reach, engagement rate and what each one was paid.'}]),
   P('Budget and cost',`<p><b>Campaign details</b> tracks the money: what’s spent, what’s left, and what you pay on average per post, per 1,000 people reached and per engagement.${perf?' On a performance fee, a post that does better earns more, up to the max.':''}</p>`,
@@ -619,8 +619,14 @@ function placeCard(sub,r){
   const end=e=>{if(!d||e.pointerId!==d.id) return;d=null;card.classList.remove('drag');};
   card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
 })();
+/* Light the menu the page is on, next to what the card points at: the campaign menu item, the campaign tab
+   (Active, Pending action, Scheduled, Completed) on the lists, or Requests in the top nav */
+function onMenu(){
+  const vis=e=>e&&e.getClientRects().length?e:null;
+  return vis(q('.dsh-menu a.on'))||vis(q('#subnav a.active'))||(W.location.hash.startsWith('#/request')?vis(q('#tnav a.active')):null);
+}
 function menuSpot(el){
-  const m=!fast&&q('.dsh-menu a.on'), s2=$('spot2');
+  const m=!fast&&onMenu(), s2=$('spot2');
   if(!m||!el||el.contains(m)){s2.classList.remove('on');return;}
   const r=rectOf(m),p=3;
   Object.assign(s2.style,{left:r.x-p+'px',top:r.y-p+'px',width:r.w+2*p+'px',height:r.h+2*p+'px'});s2.classList.add('on');

@@ -112,13 +112,13 @@ notifications.forEach(n=>{n.brand='Patty Pop';n.detail&&(n.detail='Crispy Pop Ch
 """
 sub("\nconst state={tab:'active'", PP + "\nconst state={tab:'active'")
 
-# The tour's later stages: the request goes live as a Patty Pop campaign, two weeks in.
+# The tour's later stages: the request goes live as a Patty Pop campaign. It's go-live day: live since 9 AM.
 sub("const HOLD=30000;", "const HOLD=12000;")   # approve / reject undo window, shortened for the tour (Next ends it)
 sub("function postPaid(c,p){\n", "function postPaid(c,p){\n  if(c.fee==='flat') return c.rate;\n")
 sub("const maxPaid=d.approved.reduce((m,p)=>Math.max(m,Math.min(capPay,basePay+Math.round(p.views/1000*perfPay))),0);",
     "const maxPaid=c.fee==='flat'?(d.approved.length?c.rate:0):d.approved.reduce((m,p)=>Math.max(m,Math.min(capPay,basePay+Math.round(p.views/1000*perfPay))),0);")
 LAUNCH = r"""
-/* Demo: the campaign the tour just requested, two weeks after it went live */
+/* Demo: the campaign the tour just requested, on the day it goes live (live since 9 AM, it's now late afternoon) */
 for(let i=1;i<=29;i++) A['post'+i]='img/post'+i+'.jpg';
 const CREW=[
   ['Nethmi Perera','@nethmi.eats',[['insta','31K'],['tiktok','14.2K']],'Food writer turned creator. Reviews Colombo’s takeaway spots so you don’t have to gamble on dinner.','Micro'],
@@ -140,16 +140,15 @@ function demoLaunch(o){
   A.ppCover=o.coverSrc;
   const approved=Array.from({length:o.approved},(_,i)=>{const p=CREW[(i*3)%8];
     return {...p,img:posts[i],kind:kinds[i%3],platform:(o.plats||['insta'])[i%(o.plats||['insta']).length],
-      views:Math.round(3000+r()*r()*60000),eng:+(3.5+r()*5.5).toFixed(1),posted:i?`${Math.min(13,1+Math.floor(i/2))} d ago`:'Yesterday'};});
-  const c={...C.ppwings,id:'ppnew',img:'ppCover',title:o.title,access:o.access,fee:o.fee,status:'active',time:'14 d ago',right:'7 d left',
+      views:Math.round(600+r()*r()*9000),eng:+(3.5+r()*5.5).toFixed(1),posted:i?`${Math.min(7,1+Math.floor(i/2))} hr${i>1?'s':''} ago`:'40 min ago'};});
+  const c={...C.ppwings,id:'ppnew',img:'ppCover',title:o.title,access:o.access,fee:o.fee,status:'active',today:true,time:'Live today',right:'21 d left',
     joined:o.joined+' joined',joinedShort:String(o.joined),tags:o.tags||C.ppwings.tags,reqDesc:o.brief};
   if(flat){Object.assign(c,{rate:o.rate,slots:o.count,filled:o.approved,
       list:[['Flat fee per content',RSN(o.rate)],['Slots',String(o.count)],['Slots filled',String(o.approved)],['Total budget',RSN(o.rate*o.count)]],budgetN:o.rate*o.count});}
   else c.list=[['Base price per content',RSN(o.base)],['Max earning per content',RSN(o.max)],['Performance pricing',RSN(o.per1k)+' / 1K views'],['Total budget',RSN(o.total)]],c.budgetN=o.total;
   C.ppnew=c;
-  /* Keep the spend near 70% of the budget: two weeks into three */
-  let spent=approved.reduce((a,p)=>a+postPaid(c,p),0);
-  for(let n=0;spent>c.budgetN*.72&&n<40;n++){approved.forEach(p=>p.views=Math.round(p.views*.9));spent=approved.reduce((a,p)=>a+postPaid(c,p),0);}
+  /* Spent so far: what the posts live today have earned */
+  const spent=approved.reduce((a,p)=>a+postPaid(c,p),0);
   Object.assign(c,{spent:RSN(spent),available:RSN(c.budgetN-spent),budget:RSN(c.budgetN),progress:Math.round(spent/c.budgetN*100),
     money:`<span>${RSN(spent)} /</span><b>${RSN(c.budgetN)}</b>`});
   /* Waiting for review: four posts from four creators */
@@ -395,6 +394,32 @@ sub("creators:c=>c.access==='invite'||c.fee==='flat',", "creators:c=>c.access===
 sub("    ${c.pending?`<div class=\"inv-pend\">", "    ${C[id].access==='link'?'<div class=\"inv-pend\"><span class=\"inv-joined\">Joined through the link</span></div>':c.pending?`<div class=\"inv-pend\">")
 
 s = s.replace('</style>', '.cr-rc:has([data-f="access"]){grid-template-columns:repeat(3,minmax(0,1fr));}\n</style>', 1)
+
+# Go-live day: What's new, analytics and the inbox speak of today, hour by hour
+sub("${sess('Mon, 5 Oct · 10:12 AM',say(`${c.joinedShort} creators have joined this campaign so far.`)",
+    "${sess(c.today?'Today · 9:00 AM':'Mon, 5 Oct · 10:12 AM',(c.today?say('Your campaign is live. Creators can see it and join from now.'):'')+say(`${c.joinedShort} creators have joined this campaign so far.`)")
+sub("${sess('Yesterday · 4:05 PM',", "${sess(c.today?'Today · 1:20 PM':'Yesterday · 4:05 PM',")
+sub("${sess('Today · 9:41 AM',", "${sess(c.today?'Today · 4:52 PM':'Today · 9:41 AM',")
+sub("const c=C[id], ago=p=>p.posted==='Yesterday'?1:parseInt(p.posted)||0;",
+    "const c=C[id], ago=p=>/hr|min|now/.test(p.posted)?-1:p.posted==='Yesterday'?1:parseInt(p.posted)||0;")
+sub("const r=rng(id+m+plat), shape=Array.from({length:14},(_,i)=>.4+i/14+r()*.5)",
+    "const hourly=!!C[id].today, NB=hourly?8:14;   /* live since 9 AM: one column an hour */\n  const r=rng(id+m+plat), shape=Array.from({length:NB},(_,i)=>.4+i/NB+r()*.5)")
+sub("const head=dhead(title,sub);", "const head=C[id].today?dhead(title.replace('per day','per hour'),sub.replace('each day','each hour')):dhead(title,sub);")
+sub("const today=new Date(), label=i=>{const t=new Date(today);t.setDate(t.getDate()-(13-i));return t.toLocaleDateString('en-GB',{day:'numeric',month:'short'});};",
+    "const today=new Date(), label=hourly?i=>{const h=9+i;return (h>12?h-12:h)+(h<12?' AM':' PM');}:i=>{const t=new Date(today);t.setDate(t.getDate()-(13-i));return t.toLocaleDateString('en-GB',{day:'numeric',month:'short'});};")
+sub("const pt=vals.map((v,i)=>[((i+.5)/14*100).toFixed(2),", "const pt=vals.map((v,i)=>[((i+.5)/NB*100).toFixed(2),")
+sub("<path class=\"ar\" d=\"${line} L${pt[13][0]} 100", "<path class=\"ar\" d=\"${line} L${pt[NB-1][0]} 100")
+sub("<div class=\"chart-col${i===13?' r':''}${i<3?' tl':i>10?' tr':''}\"", "<div class=\"chart-col${i===NB-1?' r':''}${i<3?' tl':i>NB-4?' tr':''}\"")
+sub("<span>${label(0)}</span><span>${label(7)}</span><span>Today</span>", "<span>${label(0)}</span><span>${label(hourly?4:7)}</span><span>${hourly?'Now':'Today'}</span>")
+sub("{who:others[2]||others[1],unread:false,time:'2 d',", "{who:others[2]||others[1],unread:false,time:C[id]?.today?'3 hrs':'2 d',")
+
+# Go-live day: no week-on-week change yet, so the tiles say what period they cover
+sub("<span class=\"d\">${views?'<span class=\"up\">▲ 32%</span> last 7 days':'N/A'}</span>",
+    "<span class=\"d\">${views?(C[id].today?'Since 9 AM today':'<span class=\"up\">▲ 32%</span> last 7 days'):'N/A'}</span>")
+sub("<span class=\"d\"><span class=\"up\">▲ ${pct(12,40)}%</span> last 7 days</span>", "<span class=\"d\">${C[id].today?'Since 9 AM today':`<span class=\"up\">▲ ${pct(12,40)}%</span> last 7 days`}</span>")
+sub("<span class=\"d\"><span class=\"up\">▲ ${pct(8,30)}%</span> last 7 days</span>", "<span class=\"d\">${C[id].today?'Since 9 AM today':`<span class=\"up\">▲ ${pct(8,30)}%</span> last 7 days`}</span>")
+sub("<span class=\"d\"><span class=\"up\">▲ ${(.2+r()*1.2).toFixed(1)} pts</span> last 7 days</span>", "<span class=\"d\">${C[id].today?'Since 9 AM today':`<span class=\"up\">▲ ${(.2+r()*1.2).toFixed(1)} pts</span> last 7 days`}</span>")
+sub("<span class=\"d\">${delta()} last 7 days</span>", "<span class=\"d\">${C[id].today?'Since 9 AM today':delta()+' last 7 days'}</span>")
 
 # Fresh state on every load of the demo
 sub("<script>\nfunction fallback(img){", "<script>\ntry{Object.keys(localStorage).filter(k=>k.startsWith('demo.pattypop')).forEach(k=>localStorage.removeItem(k));}catch(e){}\nfunction fallback(img){")
