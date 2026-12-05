@@ -12,3 +12,9 @@ Used by `scripts/build_brand_app_demo.py` for the brand app tour (`site/brand-ap
 - Campaign covers: 4061488, 31650381
 - Creator portraits (fictional creators): 18054916, 12926479, 15602468, 11297336, 18427477, 30109429, 1645820,
   6723951, 2709388, 14570936
+
+Used by the podcast clipping page (`site/clipping.html`), cropped and resized into `site/assets/img/clipping/`:
+
+- Hero clip cards: 36917944 (`clip-host`), 6954162 (`clip-guest`), 7598543 (`clip-duo`)
+- Episode cover: 27616685 (`episode-cover`)
+- Creator section: 8371391 (`creator-phone`)
