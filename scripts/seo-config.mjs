@@ -53,6 +53,11 @@ export const PAGES = [
     description: "Run performance-based UGC campaigns on LinkedIn with Polysocial. Build a community of professionals around your brand and reach the decision makers who matter.",
   },
   {
+    path: "/clipping", file: "clipping.html", priority: 0.7,
+    title: "Podcast Clipping — Turn Episodes Into Viral Clips | Polysocial",
+    description: "Grow your podcast with clipping on Polysocial. Creators turn your best moments into short clips on TikTok, Reels and Shorts, and you pay only for real views.",
+  },
+  {
     path: "/about", file: "about.html", priority: 0.7,
     title: "Our Story — Monetizing Word-of-Mouth | Polysocial",
     description: "Polysocial connects brands, events, and public figures with creators through performance-based campaigns. Learn the story behind the platform.",
