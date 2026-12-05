@@ -413,9 +413,9 @@
 
     /* --- Episode card --- */
     .cl-visual{width:100%;max-width:345px;margin:44px auto 0;}
-    .cl-episode{background:#F6F6F6;border:1px solid #EFEFEF;border-radius:22px;padding:14px 14px 16px;text-align:left;}
+    .cl-episode{background:#F6F6F6;border:1px solid #EFEFEF;border-radius:14px;padding:14px 14px 16px;text-align:left;}
     .cl-ep-head{display:flex;align-items:center;gap:10px;}
-    .cl-ep-cover{flex:none;width:40px;height:40px;border-radius:10px;overflow:hidden;background:#DADADA;}
+    .cl-ep-cover{flex:none;width:40px;height:40px;border-radius:6px;overflow:hidden;background:#DADADA;}
     .cl-ep-cover img{width:100%;height:100%;display:block;object-fit:cover;}
     .cl-ep-meta{flex:1;min-width:0;}
     .cl-ep-title{display:block;font-weight:600;font-size:13px;line-height:1.25;color:#121212;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -430,7 +430,7 @@
 
     /* --- Clips row --- */
     .cl-clips{display:flex;justify-content:center;gap:10px;margin-top:18px;}
-    .cl-clip{position:relative;flex:0 0 auto;width:104px;height:185px;border-radius:16px;overflow:hidden;color:#FFFFFF;text-align:left;
+    .cl-clip{position:relative;flex:0 0 auto;width:104px;height:185px;border-radius:10px;overflow:hidden;color:#FFFFFF;text-align:left;
       opacity:0;transform:translateY(-26px) scale(0.6);transition:opacity 0.5s ease,transform 0.75s cubic-bezier(0.34,1.32,0.6,1);
       box-shadow:0 10px 22px rgba(18,31,96,0.18);}
     .cl-visual.lit .cl-clip{opacity:1;transform:none;}
@@ -477,7 +477,7 @@
     /* ===== Numbers ===== */
     #statsSection{background:#F2F2F2;padding:88px 24px;display:flex;flex-direction:column;align-items:center;gap:32px;}
     .cl-stats{display:flex;flex-direction:column;gap:14px;width:100%;max-width:360px;}
-    .cl-stat{background:#FFFFFF;border-radius:20px;padding:22px 22px 20px;box-shadow:0 2px 10px rgba(18,31,96,0.06);text-align:left;}
+    .cl-stat{background:#FFFFFF;border-radius:12px;padding:22px 22px 20px;box-shadow:0 2px 10px rgba(18,31,96,0.06);text-align:left;}
     .cl-stat-n{display:block;font-weight:600;font-size:44px;line-height:1;letter-spacing:-0.03em;color:#1548EB;font-variant-numeric:tabular-nums;}
     .cl-stat-t{display:block;margin-top:10px;font-weight:600;font-size:15px;line-height:1.3;letter-spacing:-0.01em;color:#121212;}
     .cl-stat-s{display:block;margin-top:8px;font-weight:500;font-size:11px;line-height:1.4;color:#8A8A8A;}
@@ -495,7 +495,7 @@
     /* ===== Brief checklist ===== */
     #briefSection{background:#FFFFFF;padding:24px 24px 88px;display:flex;flex-direction:column;align-items:center;gap:32px;}
     .li-flow{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;}
-    .li-step{display:flex;align-items:flex-start;gap:14px;width:100%;max-width:360px;padding:16px 18px;background:#F6F6F6;border:1px solid #EFEFEF;border-radius:18px;text-align:left;}
+    .li-step{display:flex;align-items:flex-start;gap:14px;width:100%;max-width:360px;padding:16px 18px;background:#F6F6F6;border:1px solid #EFEFEF;border-radius:12px;text-align:left;}
     .li-step-n{flex:none;width:30px;height:30px;border-radius:50%;background:#1548EB;color:#FFFFFF;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;}
     .li-step-t{display:block;font-weight:600;font-size:15px;line-height:1.25;color:#121212;letter-spacing:-0.01em;}
     .li-step-d{display:block;margin-top:4px;font-weight:400;font-size:13px;line-height:1.45;color:#555555;}
@@ -505,7 +505,7 @@
 
     /* Clipper CTA (full-bleed gradient) */
     .li-inf{background:radial-gradient(135% 105% at 55% 42%,#3d5cf0 0%,#1f36b8 55%,#14237d 100%);min-height:560px;padding:80px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;}
-    .cl-inf-photo{display:block;width:180px;height:240px;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.3);transform:rotate(-3deg);}
+    .cl-inf-photo{display:block;width:180px;height:240px;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.3);transform:rotate(-3deg);}
     .cl-inf-photo img{width:100%;height:100%;display:block;object-fit:cover;}
     .li-inf-kicker{margin:0;font-weight:500;font-size:14px;line-height:1.28;letter-spacing:-0.01em;color:rgba(255,255,255,0.92);}
     .li-inf-title{margin:0;max-width:340px;font-weight:600;font-size:28px;line-height:1.08;letter-spacing:-0.03em;color:#FFFFFF;text-wrap:balance;}
@@ -1077,13 +1077,13 @@
   .cl-hero-sub { font-size: 18px !important; max-width: 520px !important; }
   .li-cta { font-size: 15px !important; padding: 13px 26px !important; }
   .cl-visual { max-width: 560px !important; margin-top: 64px !important; }
-  .cl-episode { padding: 18px 20px 20px !important; border-radius: 26px !important; }
+  .cl-episode { padding: 18px 20px 20px !important; border-radius: 16px !important; }
   .cl-ep-cover { width: 48px !important; height: 48px !important; }
   .cl-ep-title { font-size: 15px !important; }
   .cl-ep-sub, .cl-ep-len { font-size: 13px !important; }
   .cl-wave { height: 64px !important; gap: 3px !important; }
   .cl-clips { gap: 22px !important; margin-top: 26px !important; }
-  .cl-clip { width: 160px !important; height: 284px !important; border-radius: 22px !important; }
+  .cl-clip { width: 160px !important; height: 284px !important; border-radius: 12px !important; }
   .cl-clip:nth-child(2) { margin-top: -24px !important; }
   .cl-clip-cap { font-size: 17px !important; left: 14px !important; right: 14px !important; }
   .cl-clip-plat { font-size: 11px !important; left: 12px !important; top: 12px !important; padding: 4px 9px !important; }
@@ -1100,7 +1100,7 @@
   #statsSection { padding: 140px var(--edge) !important; gap: 56px !important; }
   #statsSection .li-h2 { font-size: 44px !important; max-width: 720px !important; }
   .cl-stats { flex-direction: row !important; max-width: 1024px !important; gap: 20px !important; }
-  .cl-stat { flex: 1 1 0 !important; padding: 30px 28px 26px !important; border-radius: 24px !important; }
+  .cl-stat { flex: 1 1 0 !important; padding: 30px 28px 26px !important; border-radius: 14px !important; }
   .cl-stat-n { font-size: 60px !important; }
   .cl-stat-t { font-size: 18px !important; }
   .cl-stat-s { font-size: 12px !important; }
