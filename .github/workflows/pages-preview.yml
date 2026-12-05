@@ -1,0 +1,51 @@
+name: Preview on GitHub Pages (develop)
+
+# A preview of unreleased work at
+# https://ramithransika-srilanka.github.io/Polysocial-mobile/
+# Every push to develop publishes a copy of site/ whose root links are prefixed
+# with /Polysocial-mobile (scripts/build_pages_preview.py); site/ itself is not
+# changed. This is separate from the Netlify deploy of polysocial.cc
+# (deploy-netlify.yml, release-* branches only) and does not touch it.
+#
+# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One preview deploy at a time; a newer push supersedes an in-flight one.
+concurrency:
+  group: pages-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the preview
+        run: python3 scripts/build_pages_preview.py _site /Polysocial-mobile
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

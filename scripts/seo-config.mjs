@@ -45,7 +45,7 @@ export const PAGES = [
   {
     path: "/pricing", file: "pricing.html", priority: 0.8,
     title: "Pricing — Simple & Performance-Based | Polysocial",
-    description: "Transparent Polysocial pricing: 10% creator commission and no platform fee for campaign owners. Pay for performance, nothing hidden.",
+    description: "Transparent Polysocial pricing: our only business model is a commission on creator payouts, with no platform fee for campaign owners. Pay for performance, nothing hidden.",
   },
   {
     path: "/linkedin-ugc-campaigns", file: "linkedin-ugc-campaigns.html", priority: 0.7,
