@@ -130,7 +130,7 @@
     position: relative; overflow: hidden; color: #fff; background: var(--dark); -webkit-font-smoothing: antialiased;
     padding: calc(40px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom)); }
   .helloBg { position: absolute; inset: 0; }
-  .helloBg img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 45%; animation: settle 1.6s cubic-bezier(.22,1,.36,1) both; }
+  .helloBg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; animation: settle 1.6s cubic-bezier(.22,1,.36,1) both; }
   /* Shade at the top and bottom so the text reads on the photo. */
   .hello::after { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(rgba(28,21,17,.62), rgba(28,21,17,0) 30%, rgba(28,21,17,0) 48%, rgba(28,21,17,.82) 80%, rgba(28,21,17,.92)); }
@@ -158,7 +158,7 @@
 <body class="cozy">
 <!-- Welcome -->
 <section class="hello" id="hello">
-  <picture class="helloBg"><source type="image/webp" srcset="/campaigns/bayleee/campaign/welcome.webp"><img src="/campaigns/bayleee/campaign/welcome.jpg" alt="" width="1080" height="1350" fetchpriority="high"></picture>
+  <picture class="helloBg"><source type="image/webp" srcset="/campaigns/bayleee/campaign/welcome.webp"><img src="/campaigns/bayleee/campaign/welcome.jpg" alt="" width="781" height="1350" fetchpriority="high"></picture>
   <h1 class="helloTitle">Earn up to <em>Rs. 100,000</em></h1>
   <footer class="helloFooter">
     <p class="helloSub">Got plans this season? Show us what you're dressing up for in Bayleee, and earn from every view.</p>
