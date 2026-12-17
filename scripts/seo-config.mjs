@@ -95,6 +95,8 @@ export const SITEMAP_EXTRA = [
   { path: "/campaigns/spaceylon",     file: "campaigns/spaceylon/index.html", priority: 0.4 },
   { path: "/campaigns/bayleee",       file: "campaigns/bayleee/index.html", priority: 0.4 },
   { path: "/campaigns/mimosa",        file: "campaigns/mimosa/index.html",  priority: 0.4 },
+  { path: "/campaigns/astroid",       file: "campaigns/astroid/index.html", priority: 0.4 },
+  { path: "/campaigns/arienti",       file: "campaigns/arienti/index.html", priority: 0.4 },
 ];
 
 // JSON-LD Organization structured data (emitted on the homepage only).
