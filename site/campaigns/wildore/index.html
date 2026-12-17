@@ -2,15 +2,167 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wildoré campaign | Polysocial</title>
-<meta name="robots" content="noindex">
-<!-- The Wildoré QR tag points here; this page only forwards to the campaign in the Polysocial creator app. -->
-<meta http-equiv="refresh" content="0; url=https://creator.app.polysocial.cc/j/GXco7NCqtXT8vDsPEptwba3ofj5HbK3I">
-<script>location.replace("https://creator.app.polysocial.cc/j/GXco7NCqtXT8vDsPEptwba3ofj5HbK3I");</script>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#121212}a{color:#1548EB}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3A060B">
+<title>Wildoré | Create content for us &amp; earn up to Rs. 50,000</title>
+<meta name="description" content="Wildoré Café &amp; Bakery is inviting creators to share their coffee break at 65 Jawatta Road, Colombo 05. Film it as an Instagram Reel and earn up to Rs. 50,000.">
+<link rel="canonical" href="https://polysocial.cc/campaigns/wildore">
+<link rel="preload" href="/campaigns/wildore/campaign/cafe.webp" as="image" type="image/webp">
+<link rel="preload" href="/campaigns/wildore/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/campaigns/wildore/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Wildoré's creator tag: deep wine, gold wordmark, thin double gold frame,
+     Cormorant Garamond for the words and Marcellus for the spaced capitals. */
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 300; font-display: swap; src: url(/campaigns/wildore/fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url(/campaigns/wildore/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url(/campaigns/wildore/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url(/campaigns/wildore/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
+  @font-face { font-family: Marcellus; font-weight: 400; font-display: swap; src: url(/campaigns/wildore/fonts/marcellus-latin-400-normal.woff2) format("woff2"); }
+
+  :root {
+    --wine: #3A060B; --wine-deep: #2A0407; --wine-soft: #4E0A12;
+    --gold: #D4B483; --gold-hi: #F1DDB4; --gold-lo: #A8814C; --line: rgba(212,180,131,.42); --cream: #F5ECDD;
+    --serif: "Cormorant Garamond", "Cormorant", Georgia, serif; --caps: Marcellus, "Trajan Pro", Georgia, serif;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--wine-deep); }
+  body { margin: 0; color: var(--cream); font-family: var(--serif); -webkit-font-smoothing: antialiased;
+    background: radial-gradient(120% 70% at 50% 28%, var(--wine-soft), var(--wine) 55%, var(--wine-deep)); background-attachment: fixed; min-height: 100dvh; }
+  a { color: inherit; }
+  img { display: block; }
+
+  .page { position: relative; max-width: 480px; margin: 0 auto; }
+  /* The tag's thin double gold frame, fixed to the screen. */
+  .frame { position: fixed; inset: calc(10px + env(safe-area-inset-top)) max(10px, calc(50vw - 230px)) calc(10px + env(safe-area-inset-bottom));
+    border: 1px solid var(--line); pointer-events: none; z-index: 3; }
+  .frame::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(212,180,131,.2); }
+
+  .gold { background: linear-gradient(100deg, var(--gold-lo), var(--gold-hi) 45%, var(--gold) 60%, var(--gold-lo));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { margin: 0; font-family: var(--caps); font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+
+  /* ---- First screen: wordmark, the café photo, the offer and Continue. */
+  .hero { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: calc(34px + env(safe-area-inset-top)) 30px calc(26px + env(safe-area-inset-bottom)); }
+  .logo { width: min(196px, 52vw); height: auto; animation: rise .8s var(--ease) both; }
+  .hero .eyebrow { margin-top: 12px; animation: rise .8s var(--ease) .08s both; }
+
+  /* The photo sits in a double gold frame (like the tag's QR card) and takes whatever height is left. */
+  .photo { position: relative; flex: 1 1 0; min-height: 140px; max-height: 420px; width: min(100%, 300px); margin: 18px auto 0; padding: 5px;
+    border: 1px solid var(--line); animation: rise .9s var(--ease) .14s both; }
+  .photo picture { position: absolute; inset: 5px; }
+  .photo img { width: 100%; height: 100%; }
+  .photo img { object-fit: cover; object-position: 50% 52%; filter: saturate(1.04); }
+  .photo::after { content: ""; position: absolute; inset: 5px; box-shadow: inset 0 0 0 1px rgba(241,221,180,.55), inset 0 -60px 50px -30px rgba(42,4,7,.55); pointer-events: none; }
+  .photo .pin { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; font-family: var(--caps); font-size: 10px;
+    letter-spacing: .24em; text-transform: uppercase; color: var(--gold-hi); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+
+  .offer { margin: 18px 0 0; font-weight: 500; font-size: min(30px, 7.8vw); line-height: 1.12; animation: rise .8s var(--ease) .22s both; }
+  .offer em { display: block; margin-top: 2px; font-style: italic; font-weight: 500; font-size: min(46px, 12vw); line-height: 1.05; }
+  .lead { margin: 10px auto 0; max-width: 30ch; color: rgba(245,236,221,.82); font-size: 18px; line-height: 1.32; font-weight: 500; animation: rise .8s var(--ease) .28s both; }
+
+  .cta { margin-top: 20px; width: 100%; animation: rise .8s var(--ease) .34s both; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; text-decoration: none;
+    font-family: var(--caps); font-size: 14px; letter-spacing: .28em; text-transform: uppercase; color: var(--wine-deep);
+    background: linear-gradient(100deg, var(--gold-lo), var(--gold-hi) 48%, var(--gold) 70%, var(--gold-lo));
+    box-shadow: 0 0 0 1px rgba(241,221,180,.5), 0 0 0 5px var(--wine), 0 0 0 6px var(--line), 0 16px 30px -16px rgba(0,0,0,.8);
+    transition: transform .2s var(--ease), filter .2s; }
+  .btn svg { width: 18px; height: 18px; margin-right: -.28em; }
+  .btn:active { transform: scale(.98); }
+  @media (hover: hover) { .btn:hover { filter: brightness(1.06); } }
+  .powered { margin: 18px 0 0; font-family: var(--caps); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: rgba(212,180,131,.72); }
+  .more { margin-top: 14px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--gold); text-decoration: none;
+    font-family: var(--caps); font-size: 10px; letter-spacing: .26em; text-transform: uppercase; }
+  .more svg { width: 16px; height: 16px; animation: nudge 2.4s var(--ease) 1.4s infinite; }
+
+  /* ---- Below the fold: how it works, what to film, where. */
+  section.info { padding: 52px 30px calc(48px + env(safe-area-inset-bottom)); text-align: center; }
+  .rule { display: flex; align-items: center; gap: 14px; justify-content: center; }
+  .rule::before, .rule::after { content: ""; height: 1px; width: 48px; background: var(--line); }
+  h2 { margin: 12px 0 0; font-weight: 500; font-size: 34px; line-height: 1.1; }
+  h2 em { font-weight: 500; }
+  .steps { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 0; text-align: left; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(212,180,131,.22); }
+  .steps li:last-child { border-bottom: 1px solid rgba(212,180,131,.22); }
+  .steps .n { font-family: var(--caps); font-size: 22px; line-height: 1.1; }
+  .steps h3 { margin: 0; font-family: var(--caps); font-weight: 400; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .steps p { margin: 6px 0 0; font-size: 18px; line-height: 1.35; color: rgba(245,236,221,.88); font-weight: 500; }
+
+  .menu { margin-top: 46px; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .chips span { padding: 7px 14px 6px; border: 1px solid var(--line); font-size: 17px; font-style: italic; font-weight: 500; color: var(--cream); }
+
+  .find { margin-top: 46px; }
+  .find address { margin-top: 10px; font-style: normal; font-size: 21px; line-height: 1.3; font-weight: 500; }
+  .find small { display: block; margin-top: 4px; font-size: 16px; color: rgba(245,236,221,.7); font-style: italic; }
+  .cta.end { margin-top: 40px; animation: none; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes nudge { 0%, 70%, 100% { transform: translateY(0); } 35% { transform: translateY(4px); } }
+  @media (height <= 700px) {
+    .hero { padding-top: calc(24px + env(safe-area-inset-top)); }
+    .logo { width: 160px; } .photo { margin-top: 12px; } .offer { margin-top: 14px; font-size: 24px; } .offer em { font-size: 38px; }
+    .lead { font-size: 16px; margin-top: 6px; } .cta { margin-top: 14px; } .btn { height: 50px; } .powered { margin-top: 12px; } .more { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
-<p>Opening the Wildoré campaign… <a href="https://creator.app.polysocial.cc/j/GXco7NCqtXT8vDsPEptwba3ofj5HbK3I">Continue</a></p>
+<div class="frame" aria-hidden="true"></div>
+<main class="page">
+  <header class="hero">
+    <picture><source type="image/webp" srcset="/campaigns/wildore/campaign/wildore-logo.webp"><img class="logo" src="/campaigns/wildore/campaign/wildore-logo.png" alt="Wildoré" width="560" height="139"></picture>
+    <p class="eyebrow">Café &amp; Bakery · Creator campaign</p>
+
+    <div class="photo">
+      <picture><source type="image/webp" srcset="/campaigns/wildore/campaign/cafe.webp"><img src="/campaigns/wildore/campaign/cafe.jpg" alt="The Wildoré counter at night, lit by paper lanterns, with fresh bakes and a cake display" width="452" height="678" fetchpriority="high"></picture>
+      <span class="pin">65 Jawatta Road · Colombo 05</span>
+    </div>
+
+    <h1 class="offer"><span class="gold">Create content for us<br>&amp; earn up to</span> <em class="gold">Rs. 50,000</em></h1>
+    <p class="lead">Share your coffee break at Wildoré with your followers.</p>
+
+    <div class="cta">
+      <a class="btn" href="https://creator.app.polysocial.cc/j/GXco7NCqtXT8vDsPEptwba3ofj5HbK3I">Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="powered">Powered by Polysocial</p>
+    </div>
+    <a class="more" href="#how">How it works
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </header>
+
+  <section class="info" id="how">
+    <p class="eyebrow rule">How it works</p>
+    <h2 class="gold">Pause. Sip. <em>Stay a while.</em></h2>
+    <ol class="steps">
+      <li><span class="n gold">I</span><div><h3>Visit</h3><p>Drop by Wildoré on Jawatta Road and order your coffee, matcha or something from the bakery counter.</p></div></li>
+      <li><span class="n gold">II</span><div><h3>Film</h3><p>Film your coffee break as an Instagram Reel: the counter, your first sip, your corner of the café.</p></div></li>
+      <li><span class="n gold">III</span><div><h3>Earn</h3><p>Post it, tag Wildoré, and earn up to Rs. 50,000, based on the reach your Reel brings.</p></div></li>
+    </ol>
+
+    <div class="menu">
+      <p class="eyebrow rule">Ideas to film</p>
+      <div class="chips">
+        <span>Arabica espresso</span><span>Signature matcha</span><span>Basque cheesecake</span><span>Fresh bakes</span><span>Pizza al taglio</span><span>Sandos</span>
+      </div>
+    </div>
+
+    <div class="find">
+      <p class="eyebrow rule">Find us</p>
+      <address>65 Jawatta Road, Colombo 05</address>
+      <small>Wildoré Café &amp; Bakery</small>
+    </div>
+
+    <div class="cta end">
+      <a class="btn" href="https://creator.app.polysocial.cc/j/GXco7NCqtXT8vDsPEptwba3ofj5HbK3I">Join the campaign
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="powered">Powered by Polysocial</p>
+    </div>
+  </section>
+</main>
 </body>
 </html>
