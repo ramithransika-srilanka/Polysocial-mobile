@@ -2,15 +2,130 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Isle of Gelato campaign | Polysocial</title>
-<meta name="robots" content="noindex">
-<!-- The Isle of Gelato QR tag points here; this page only forwards to the campaign in the Polysocial creator app. -->
-<meta http-equiv="refresh" content="0; url=https://creator.app.polysocial.cc/j/RvTtes7HbZ8MyhwznPVnF-Pc6Fl5q-wu">
-<script>location.replace("https://creator.app.polysocial.cc/j/RvTtes7HbZ8MyhwznPVnF-Pc6Fl5q-wu");</script>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#121212}a{color:#1548EB}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Isle of Gelato | Create content for us &amp; earn up to Rs. 100,000</title>
+<meta name="description" content="Isle of Gelato is inviting creators to film their scoop in Galle Fort. Post it as an Instagram Reel and earn up to Rs. 100,000.">
+<link rel="canonical" href="https://polysocial.cc/campaigns/isleofgelato">
+<link rel="preload" href="/campaigns/isleofgelato/campaign/isle-logo.webp" as="image" type="image/webp">
+<link rel="preload" href="/campaigns/isleofgelato/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/campaigns/isleofgelato/fonts/sacramento-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Isle of Gelato's creator tag: white, the mint rounded frame, the cone logo, bold Montserrat capitals
+     with the amount in green, and Sacramento script. */
+  @font-face { font-family: Montserrat; font-weight: 500; font-display: swap; src: url(/campaigns/isleofgelato/fonts/montserrat-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 600; font-display: swap; src: url(/campaigns/isleofgelato/fonts/montserrat-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 700; font-display: swap; src: url(/campaigns/isleofgelato/fonts/montserrat-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: Sacramento; font-weight: 400; font-display: swap; src: url(/campaigns/isleofgelato/fonts/sacramento-latin-400-normal.woff2) format("woff2"); }
+
+  :root { --ink: #1E1E1E; --muted: #5E6660; --mint: #93D6AE; --mint-soft: #E9F7EF; --green: #3BAE74; --paper: #FFFFFF; --ease: cubic-bezier(.22,1,.36,1); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font-family: Montserrat, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  img { display: block; }
+  .page { max-width: 480px; margin: 0 auto; position: relative; }
+  /* The tag's rounded mint frame. */
+  .frame { position: fixed; inset: calc(10px + env(safe-area-inset-top)) max(10px, calc(50vw - 230px)) calc(10px + env(safe-area-inset-bottom));
+    border: 3px solid var(--mint); border-radius: 30px; pointer-events: none; z-index: 3; }
+  .script { font-family: Sacramento, "Snell Roundhand", cursive; font-weight: 400; }
+
+  /* ---- First screen */
+  .hero { isolation: isolate; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden;
+    padding: calc(34px + env(safe-area-inset-top)) 32px calc(30px + env(safe-area-inset-bottom)); }
+  /* Soft mint scoops drifting behind the logo. */
+  .blob { position: absolute; border-radius: 50%; background: var(--mint-soft); z-index: -1; animation: float 9s ease-in-out infinite; }
+  .blob.a { width: 220px; height: 220px; top: 6%; left: -70px; }
+  .blob.b { width: 160px; height: 160px; top: 30%; right: -60px; animation-delay: -3s; }
+  .blob.c { width: 120px; height: 120px; bottom: 16%; left: -40px; animation-delay: -6s; }
+  .logoWrap { flex: 1 1 0; min-height: 120px; max-height: 300px; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .logoWrap picture { height: 100%; display: flex; justify-content: center; }
+  .logo { height: 100%; width: auto; max-width: min(250px, 66vw); object-fit: contain; animation: pop .9s var(--ease) both; }
+
+  h1 { margin: 18px 0 0; font-weight: 700; text-transform: uppercase; font-size: min(25px, 6.6vw); line-height: 1.12; letter-spacing: .01em; animation: rise .8s var(--ease) .15s both; }
+  h1 b { color: var(--green); font-weight: 700; white-space: nowrap; }
+  .tagline { margin: 10px 0 0; font-size: min(36px, 9vw); line-height: 1.1; white-space: nowrap; animation: rise .8s var(--ease) .22s both; }
+  .lead { margin: 10px auto 0; max-width: 30ch; color: var(--muted); font-size: 15px; font-weight: 500; line-height: 1.5; animation: rise .8s var(--ease) .28s both; }
+
+  .cta { width: 100%; margin-top: 22px; animation: rise .8s var(--ease) .34s both; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; border-radius: 999px; text-decoration: none;
+    background: var(--mint); color: var(--ink); font-weight: 700; font-size: 15px; letter-spacing: .16em; text-transform: uppercase;
+    box-shadow: 0 12px 24px -14px rgba(59,174,116,.9); transition: transform .2s var(--ease), background .2s; }
+  .btn svg { width: 20px; height: 20px; }
+  .btn:active { transform: scale(.98); }
+  @media (hover: hover) { .btn:hover { background: #84CFA2; } }
+  .powered { margin: 16px 0 0; font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: #6B6B6B; }
+
+  /* ---- How it works */
+  .how { padding: 48px 32px calc(54px + env(safe-area-inset-bottom)); text-align: center; }
+  h2 { margin: 0; font-size: 48px; line-height: 1; }
+  .kicker { margin: 6px 0 0; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+  .steps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 12px; text-align: left; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 16px; border: 2px solid var(--mint); border-radius: 20px; }
+  .steps .n { width: 44px; height: 44px; border-radius: 50%; background: var(--mint-soft); color: var(--green); display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+  .steps h3 { margin: 2px 0 0; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .steps p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; font-weight: 500; line-height: 1.5; }
+  .flavours { margin-top: 38px; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+  .chips span { padding: 8px 14px; border-radius: 999px; background: var(--mint-soft); font-size: 13.5px; font-weight: 600; }
+  .note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+  .find { margin-top: 38px; }
+  .find address { margin-top: 6px; font-style: normal; font-weight: 700; font-size: 17px; }
+  .cta.end { margin-top: 36px; animation: none; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.9) rotate(-3deg); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @media (height <= 700px) { .hero { padding-top: calc(26px + env(safe-area-inset-top)); } h1 { margin-top: 12px; } .tagline { font-size: min(31px, 8.2vw); margin-top: 6px; } .lead { font-size: 14px; margin-top: 6px; } .cta { margin-top: 14px; } .btn { height: 52px; } .powered { margin-top: 12px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
-<p>Opening the Isle of Gelato campaign… <a href="https://creator.app.polysocial.cc/j/RvTtes7HbZ8MyhwznPVnF-Pc6Fl5q-wu">Continue</a></p>
+<div class="frame" aria-hidden="true"></div>
+<main class="page">
+  <header class="hero">
+    <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span><span class="blob c" aria-hidden="true"></span>
+    <div class="logoWrap"><picture><source type="image/webp" srcset="/campaigns/isleofgelato/campaign/isle-logo.webp"><img class="logo" src="/campaigns/isleofgelato/campaign/isle-logo.png" alt="Isle of Gelato: tropical, artisanal, fresh" width="640" height="601" fetchpriority="high"></picture></div>
+
+    <h1>Create content for us &amp; earn up to <b>Rs. 100,000</b></h1>
+    <p class="tagline script">Taste it. Film it. Share it.</p>
+    <p class="lead">Stop by Isle of Gelato in Galle Fort, film your scoop, and earn from the reach your Reel brings.</p>
+
+    <div class="cta">
+      <a class="btn" href="https://creator.app.polysocial.cc/j/RvTtes7HbZ8MyhwznPVnF-Pc6Fl5q-wu">Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="powered">Powered by Polysocial</p>
+    </div>
+  </header>
+
+  <section class="how" id="how">
+    <h2 class="script">How it works</h2>
+    <p class="kicker">Three easy scoops</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>Visit</h3><p>Walk through Galle Fort and stop by Isle of Gelato on Pedlar Street.</p></div></li>
+      <li><span class="n">2</span><div><h3>Film</h3><p>Make a 15–45 second Instagram Reel: the flavour cabinet, the scoop, your first bite and the Fort around you.</p></div></li>
+      <li><span class="n">3</span><div><h3>Earn</h3><p>Post it, tag Isle of Gelato, and earn up to Rs. 100,000, based on the reach your Reel brings.</p></div></li>
+    </ol>
+
+    <div class="flavours">
+      <p class="kicker">Look out for local flavours like</p>
+      <div class="chips"><span>Buffalo curd</span><span>Jaggery</span><span>Passion fruit</span><span>Tamarind</span><span>Pistachio</span></div>
+      <p class="note">The flavours change often, so film what’s in the cabinet on the day.</p>
+    </div>
+
+    <div class="find">
+      <p class="kicker">Find us</p>
+      <address>60A Pedlar Street, Galle Fort</address>
+    </div>
+
+    <div class="cta end">
+      <a class="btn" href="https://creator.app.polysocial.cc/j/RvTtes7HbZ8MyhwznPVnF-Pc6Fl5q-wu">Join the campaign
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="powered">Powered by Polysocial</p>
+    </div>
+  </section>
+</main>
 </body>
 </html>

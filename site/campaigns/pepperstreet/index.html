@@ -2,15 +2,134 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pepper St. campaign | Polysocial</title>
-<meta name="robots" content="noindex">
-<!-- The Pepper St. QR tag points here; this page only forwards to the campaign in the Polysocial creator app. -->
-<meta http-equiv="refresh" content="0; url=https://creator.app.polysocial.cc/j/uUlxK5bnam_HIEBVJmuyS0wjJdG6q-PB">
-<script>location.replace("https://creator.app.polysocial.cc/j/uUlxK5bnam_HIEBVJmuyS0wjJdG6q-PB");</script>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#121212}a{color:#1548EB}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Pepper St. | Create content for us &amp; earn up to Rs. 100,000</title>
+<meta name="description" content="Pepper St. is inviting creators to show off their fit. Film it as an Instagram Reel and earn up to Rs. 100,000.">
+<link rel="canonical" href="https://polysocial.cc/campaigns/pepperstreet">
+<link rel="preload" href="/campaigns/pepperstreet/campaign/piped-up.webp" as="image" type="image/webp">
+<link rel="preload" href="/campaigns/pepperstreet/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Pepper St.'s creator tag: black, white, heavy Montserrat capitals, EST. 2020 · COLOMBO. */
+  @font-face { font-family: Montserrat; font-weight: 500; font-display: swap; src: url(/campaigns/pepperstreet/fonts/montserrat-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 600; font-display: swap; src: url(/campaigns/pepperstreet/fonts/montserrat-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: Montserrat; font-weight: 800; font-display: swap; src: url(/campaigns/pepperstreet/fonts/montserrat-latin-800-normal.woff2) format("woff2"); }
+
+  :root { --ink: #000; --paper: #fff; --dim: rgba(255,255,255,.66); --hair: rgba(255,255,255,.2); --ease: cubic-bezier(.22,1,.36,1); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--ink); color: var(--paper); }
+  body { font-family: Montserrat, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  img { display: block; }
+  .page { max-width: 480px; margin: 0 auto; }
+  .label { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
+
+  /* ---- First screen */
+  .hero { min-height: 100dvh; display: flex; flex-direction: column; text-align: center; overflow: hidden;
+    padding: calc(22px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom)); }
+  .bar { display: flex; justify-content: space-between; animation: rise .8s var(--ease) both; }
+  .word { margin: 16px 0 0; font-weight: 800; font-size: min(52px, 11.4vw); line-height: .95; white-space: nowrap; letter-spacing: -.01em; animation: rise .8s var(--ease) .05s both; }
+  .line { height: 2px; background: var(--paper); margin: 18px 0 0; transform-origin: left; animation: draw .9s var(--ease) .2s both; }
+
+  /* The three collections as a fanned deck of cards; it takes the height that is left. */
+  .deck { position: relative; flex: 1 1 0; min-height: 170px; margin: 18px 0 6px; }
+  .card { position: absolute; top: 50%; left: 50%; height: min(100%, 300px); aspect-ratio: 1; overflow: hidden; border-radius: 4px;
+    box-shadow: 0 24px 40px -18px rgba(0,0,0,.9); background: #111; }
+  .card img { width: 100%; height: 100%; object-fit: cover; }
+  .card.c { z-index: 2; transform: translate(-50%, -50%); animation: deal-c .9s var(--ease) .25s both; }
+  .card.l { z-index: 1; height: min(84%, 252px); transform: translate(-102%, -48%) rotate(-7deg); filter: brightness(.72); animation: deal-l .9s var(--ease) .32s both; }
+  .card.r { z-index: 1; height: min(84%, 252px); transform: translate(2%, -48%) rotate(7deg); filter: brightness(.72); animation: deal-r .9s var(--ease) .38s both; }
+
+  h1 { margin: 14px 0 0; font-weight: 800; text-transform: uppercase; font-size: min(26px, 6.8vw); line-height: 1.08; letter-spacing: .01em; animation: rise .8s var(--ease) .3s both; }
+  h1 b { display: block; margin-top: 4px; font-size: 1.95em; line-height: 1; letter-spacing: -.01em; }
+  .lead { margin: 12px auto 0; max-width: 32ch; color: var(--dim); font-size: 15px; font-weight: 500; line-height: 1.45; animation: rise .8s var(--ease) .36s both; }
+
+  .cta { margin-top: 20px; animation: rise .8s var(--ease) .42s both; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; text-decoration: none; background: var(--paper); color: var(--ink);
+    font-weight: 800; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; transition: transform .2s var(--ease); }
+  .btn svg { width: 20px; height: 20px; }
+  .btn:active { transform: scale(.98); }
+  .powered { margin: 16px 0 0; font-size: 11px; font-weight: 500; letter-spacing: .18em; color: rgba(255,255,255,.55); }
+
+  /* ---- How it works */
+  .how { padding: 52px 22px calc(48px + env(safe-area-inset-bottom)); }
+  .how .label { color: var(--dim); }
+  h2 { margin: 12px 0 0; font-weight: 800; text-transform: uppercase; font-size: 34px; line-height: 1; }
+  .steps { list-style: none; margin: 28px 0 0; padding: 0; counter-reset: s; }
+  .steps li { position: relative; padding: 20px 0 20px 64px; border-top: 2px solid var(--paper); }
+  .steps li:last-child { border-bottom: 2px solid var(--paper); }
+  .steps li::before { counter-increment: s; content: "0" counter(s); position: absolute; left: 0; top: 16px; font-weight: 800; font-size: 34px; line-height: 1; }
+  .steps h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .steps p { margin: 6px 0 0; color: var(--dim); font-size: 15px; font-weight: 500; line-height: 1.5; }
+  .cols { margin-top: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .grid figure { margin: 0; }
+  .grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+  .grid figcaption { margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+  .find { margin-top: 40px; padding: 18px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+  .find span:first-child { color: var(--dim); font-weight: 500; }
+  .cta.end { margin-top: 36px; animation: none; text-align: center; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes draw { from { transform: scaleX(0); } }
+  @keyframes deal-c { from { opacity: 0; transform: translate(-50%, -40%) scale(.94); } }
+  @keyframes deal-l { from { opacity: 0; transform: translate(-50%, -48%) rotate(0); } }
+  @keyframes deal-r { from { opacity: 0; transform: translate(-50%, -48%) rotate(0); } }
+  @media (height <= 700px) { .word { font-size: min(40px, 10.6vw); margin-top: 12px; } .line { margin-top: 12px; } .lead { font-size: 14px; margin-top: 8px; } .cta { margin-top: 14px; } .btn { height: 52px; } .powered { margin-top: 12px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
-<p>Opening the Pepper St. campaign… <a href="https://creator.app.polysocial.cc/j/uUlxK5bnam_HIEBVJmuyS0wjJdG6q-PB">Continue</a></p>
+<main class="page">
+  <header class="hero">
+    <div class="bar"><p class="label">Est. 2020</p><p class="label">Colombo</p></div>
+    <p class="word">PEPPER ST.</p>
+    <div class="line" aria-hidden="true"></div>
+
+    <div class="deck" aria-label="Pepper St. collections: Acid Archive, Piped Up and Pepper Essentials">
+      <div class="card l"><picture><source type="image/webp" srcset="/campaigns/pepperstreet/campaign/acid-archive.webp"><img src="/campaigns/pepperstreet/campaign/acid-archive.jpg" alt="Acid Archive collection" width="591" height="591"></picture></div>
+      <div class="card r"><picture><source type="image/webp" srcset="/campaigns/pepperstreet/campaign/essentials.webp"><img src="/campaigns/pepperstreet/campaign/essentials.jpg" alt="Pepper Essentials collection" width="591" height="591"></picture></div>
+      <div class="card c"><picture><source type="image/webp" srcset="/campaigns/pepperstreet/campaign/piped-up.webp"><img src="/campaigns/pepperstreet/campaign/piped-up.jpg" alt="Piped Up collection" width="591" height="591" fetchpriority="high"></picture></div>
+    </div>
+
+    <h1>Create content for us &amp; earn up to <b>Rs. 100,000</b></h1>
+    <p class="lead">Show us your Pepper St. fit. Post it on Instagram and earn from the reach it brings.</p>
+
+    <div class="cta">
+      <a class="btn" href="https://creator.app.polysocial.cc/j/uUlxK5bnam_HIEBVJmuyS0wjJdG6q-PB">Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="powered">Powered by Polysocial</p>
+    </div>
+  </header>
+
+  <section class="how" id="how">
+    <p class="label">How it works</p>
+    <h2>Pull up in<br>Pepper St.</h2>
+    <ol class="steps">
+      <li><h3>Pick your fit</h3><p>A Piped Up set, an Acid Archive piece or a Pepper Essentials tee: whatever you actually wear.</p></li>
+      <li><h3>Film the fit check</h3><p>Make a 15–45 second Instagram Reel: get ready, show the details, and take the fit out with your crew.</p></li>
+      <li><h3>Post &amp; earn</h3><p>Tag Pepper St. and earn up to Rs. 100,000, based on the reach your Reel brings.</p></li>
+    </ol>
+
+    <div class="cols">
+      <p class="label">The collections</p>
+      <div class="grid">
+        <figure><img src="/campaigns/pepperstreet/campaign/acid-archive.jpg" alt="" width="591" height="591" loading="lazy"><figcaption>Acid Archive</figcaption></figure>
+        <figure><img src="/campaigns/pepperstreet/campaign/piped-up.jpg" alt="" width="591" height="591" loading="lazy"><figcaption>Piped Up</figcaption></figure>
+        <figure><img src="/campaigns/pepperstreet/campaign/essentials.jpg" alt="" width="591" height="591" loading="lazy"><figcaption>Essentials</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="find"><span>Shop</span><span>One Galle Face Mall · pepperstreet.co</span></div>
+
+    <div class="cta end">
+      <a class="btn" href="https://creator.app.polysocial.cc/j/uUlxK5bnam_HIEBVJmuyS0wjJdG6q-PB">Join the campaign
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="powered">Powered by Polysocial</p>
+    </div>
+  </section>
+</main>
 </body>
 </html>

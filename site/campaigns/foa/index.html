@@ -2,15 +2,123 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>F.O.A campaign | Polysocial</title>
-<meta name="robots" content="noindex">
-<!-- The F.O.A QR tag points here; this page only forwards to the campaign in the Polysocial creator app. -->
-<meta http-equiv="refresh" content="0; url=https://creator.app.polysocial.cc/j/88lUc5adDUbbtFwNwnOoypIEyM9keDsp">
-<script>location.replace("https://creator.app.polysocial.cc/j/88lUc5adDUbbtFwNwnOoypIEyM9keDsp");</script>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#121212}a{color:#1548EB}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>F.O.A | Create content for us &amp; earn up to Rs. 100,000</title>
+<meta name="description" content="F.O.A is inviting creators to wear the brand their way. Film your fit as an Instagram Reel and earn up to Rs. 100,000.">
+<link rel="canonical" href="https://polysocial.cc/campaigns/foa">
+<link rel="preload" href="/campaigns/foa/fonts/cormorant-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/campaigns/foa/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* F.O.A's creator tag: black and white, the F·O·A wordmark, Cormorant Light capitals and widely spaced Inter. */
+  @font-face { font-family: Cormorant; font-weight: 300; font-display: swap; src: url(/campaigns/foa/fonts/cormorant-latin-300-normal.woff2) format("woff2"); }
+  @font-face { font-family: Cormorant; font-weight: 400; font-display: swap; src: url(/campaigns/foa/fonts/cormorant-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/campaigns/foa/fonts/inter-latin-400.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(/campaigns/foa/fonts/inter-latin-500.woff2) format("woff2"); }
+
+  :root { --ink: #000; --paper: #fff; --dim: rgba(255,255,255,.62); --hair: rgba(255,255,255,.18);
+    --serif: Cormorant, "Cormorant Garamond", Georgia, serif; --sans: Inter, system-ui, sans-serif; --ease: cubic-bezier(.22,1,.36,1); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--ink); color: var(--paper); }
+  body { font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  img { display: block; }
+  .page { max-width: 480px; margin: 0 auto; position: relative; }
+  .caps { font-family: var(--sans); font-size: 11px; letter-spacing: .4em; text-transform: uppercase; }
+
+  /* ---- First screen */
+  .hero { position: relative; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+    padding: calc(48px + env(safe-area-inset-top)) 28px calc(28px + env(safe-area-inset-bottom)); }
+  /* The O of the wordmark, drawn as a large hairline ring behind the words. */
+  .ring { position: absolute; left: 50%; top: 46%; width: min(118vw, 560px); aspect-ratio: 1; border: 1px solid var(--hair); border-radius: 50%;
+    transform: translate(-50%, -50%); pointer-events: none; animation: ring 2.4s var(--ease) both; }
+  .ring::after { content: ""; position: absolute; inset: 9%; border: 1px solid rgba(255,255,255,.07); border-radius: 50%; }
+  .logo { width: min(200px, 52vw); height: auto; animation: rise .9s var(--ease) both; }
+  .rule { width: 40px; height: 1px; background: rgba(255,255,255,.5); margin: 18px auto 0; animation: rise .9s var(--ease) .05s both; }
+  .hero .caps { margin: 18px 0 0; color: var(--dim); animation: rise .9s var(--ease) .1s both; }
+
+  .center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 0; }
+  h1 { margin: 0; font-family: var(--serif); font-weight: 300; text-transform: uppercase; letter-spacing: .09em;
+    font-size: min(34px, 8.4vw); line-height: 1.16; animation: rise 1s var(--ease) .18s both; }
+  h1 .dot { display: inline-block; margin: 0 .18em; }
+  h1 b { display: block; margin-top: 6px; font-weight: 400; font-size: 1.3em; letter-spacing: .05em; }
+  .lead { margin: 22px auto 0; max-width: 31ch; font-size: 15px; line-height: 1.6; color: var(--dim); animation: rise 1s var(--ease) .26s both; }
+
+  .cta { width: 100%; animation: rise 1s var(--ease) .34s both; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 56px; text-decoration: none;
+    background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .38em; text-transform: uppercase;
+    transition: transform .2s var(--ease), background .2s; }
+  .btn svg { width: 18px; height: 18px; margin-right: -.38em; transition: transform .25s var(--ease); }
+  .btn:active { transform: scale(.98); }
+  @media (hover: hover) { .btn:hover svg { transform: translateX(3px); } }
+  .powered { margin: 18px 0 0; font-size: 10px; letter-spacing: .36em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+  .more { display: inline-block; margin-top: 18px; font-size: 10px; letter-spacing: .36em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .more::after { content: ""; display: block; width: 1px; height: 22px; margin: 10px auto 0; background: linear-gradient(var(--dim), transparent); animation: drip 2.2s var(--ease) 1.4s infinite; transform-origin: top; }
+
+  /* ---- How it works */
+  .how { padding: 56px 28px calc(52px + env(safe-area-inset-bottom)); text-align: center; border-top: 1px solid var(--hair); }
+  h2 { margin: 16px 0 0; font-family: var(--serif); font-weight: 300; text-transform: uppercase; letter-spacing: .12em; font-size: 28px; line-height: 1.2; }
+  .steps { list-style: none; margin: 34px 0 0; padding: 0; text-align: left; }
+  .steps li { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--hair); }
+  .steps li:last-child { border-bottom: 1px solid var(--hair); }
+  .steps .n { font-family: var(--serif); font-weight: 300; font-size: 40px; line-height: 1; }
+  .steps h3 { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: .38em; text-transform: uppercase; }
+  .steps p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--dim); }
+  .looking { margin-top: 44px; }
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .tags span { padding: 8px 14px; border: 1px solid var(--hair); font-size: 13px; color: rgba(255,255,255,.85); }
+  .cta.end { margin-top: 44px; animation: none; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes ring { from { opacity: 0; transform: translate(-50%, -50%) scale(.92); } }
+  @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  @media (height <= 700px) { .hero { padding-top: calc(32px + env(safe-area-inset-top)); } .logo { width: 160px; } .lead { margin-top: 14px; font-size: 14px; } .center { padding: 14px 0; } .btn { height: 52px; } .more { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
-<p>Opening the F.O.A campaign… <a href="https://creator.app.polysocial.cc/j/88lUc5adDUbbtFwNwnOoypIEyM9keDsp">Continue</a></p>
+<main class="page">
+  <header class="hero">
+    <div class="ring" aria-hidden="true"></div>
+    <picture><source type="image/webp" srcset="/campaigns/foa/campaign/foa-logo.webp"><img class="logo" src="/campaigns/foa/campaign/foa-logo.png" alt="F.O.A" width="560" height="144"></picture>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="caps">Creator campaign</p>
+
+    <div class="center">
+      <h1>Create content<br>for us<span class="dot">·</span>earn <b>up to Rs.&nbsp;100,000</b></h1>
+      <p class="lead">F.O.A is inviting creators to wear the brand their way. Film your fit, post it on Instagram, and earn from the reach it brings.</p>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="https://creator.app.polysocial.cc/j/88lUc5adDUbbtFwNwnOoypIEyM9keDsp">Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="powered">Powered by Polysocial</p>
+    </div>
+    <a class="more" href="#how">How it works</a>
+  </header>
+
+  <section class="how" id="how">
+    <p class="caps" style="margin:0;color:var(--dim)">How it works</p>
+    <h2>Wear it your way</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><div><h3>Wear</h3><p>Pick your favourite F.O.A piece and style it the way you really wear it.</p></div></li>
+      <li><span class="n">02</span><div><h3>Film</h3><p>Make a 15–45 second Instagram Reel: the fit check, the details up close, and you out in it.</p></div></li>
+      <li><span class="n">03</span><div><h3>Earn</h3><p>Post it, tag F.O.A, and earn up to Rs. 100,000, based on the reach your Reel brings.</p></div></li>
+    </ol>
+
+    <div class="looking">
+      <p class="caps" style="margin:0;color:var(--dim)">Who we’re looking for</p>
+      <div class="tags"><span>Fashion &amp; lifestyle creators</span><span>18–35</span><span>Sri Lanka</span><span>Instagram Reels</span></div>
+    </div>
+
+    <div class="cta end">
+      <a class="btn" href="https://creator.app.polysocial.cc/j/88lUc5adDUbbtFwNwnOoypIEyM9keDsp">Join the campaign
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="powered">Powered by Polysocial</p>
+    </div>
+  </section>
+</main>
 </body>
 </html>
