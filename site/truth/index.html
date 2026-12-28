@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout in a shopping bag, under the headline Shopping for yourself. Last, the bag flips into an AI assistant chat and the button becomes a dot that plugs in as the Truth connector, under the headline AI shopping for you. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -63,11 +63,12 @@ h1{white-space:nowrap}
 /* .dock sits under the bar and is moved down to .spot by the script. Inside it, .check is
    always a full-width stripe, clipped to the dot and the button; .shade is the button's shadow.
    Colour, white label, avatar and divider come from trust-api-prototype. */
-.dock{--h:1.52em;--face:1.04em;--inset:.24em;position:absolute;inset:var(--bar) 0 auto;z-index:1;display:grid;place-items:center;height:2em;font-size:var(--big);pointer-events:none;transition:scale .35s var(--ease)}
+.dock{--h:1.52em;--face:1.04em;--inset:.24em;position:absolute;inset:var(--bar) 0 auto;z-index:1;display:grid;grid-template:100%/100%;place-items:center;height:2em;font-size:var(--big);pointer-events:none;transition:scale .35s var(--ease)}
 .dock:has(.ask:active){scale:.98;transition-duration:.1s}
 .dock>*,.check>*{grid-area:1/1}
 .shade{width:0;height:var(--h);border-radius:9em;box-shadow:0 .05em .1em -.02em rgba(122,48,30,.16),0 .24em .42em -.16em rgba(122,48,30,.34);opacity:0}
-.check{display:grid;place-items:center;width:100%;height:100%;background:var(--coral);color:#fff;pointer-events:auto;transition:background-color .3s}
+/* Larger than the stripe, so the clip can also make a small button with a small label. */
+.check{flex:none;display:grid;place-items:center;width:max(100%,27em);height:4em;background:var(--coral);color:#fff;pointer-events:auto;transition:background-color .3s}
 .roll{white-space:pre}
 /* The avatar sits the same distance from the top, bottom and round end of the button. */
 .ask{position:relative;visibility:hidden;display:flex;align-items:center;gap:.17em;height:var(--h);padding:0 .44em 0 var(--inset);border:0;border-radius:9em;background:none;color:inherit;font:500 1em/1.12 Geist,system-ui,sans-serif;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -123,45 +124,77 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .pair:nth-child(1){left:-2%;translate:-22% 0}.pair:nth-child(2){right:-2%;translate:22% 0}
 .live .pair{translate:0 0}
 
-/* Two ways to use it: the button in a shopping bag, the connector in an assistant.
-   The bag and the assistant are two faces of one panel, which flips between them. */
-.ways{position:absolute;inset:var(--bar) 0 0;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);justify-items:center;padding:clamp(12px,4svh,44px) 16px clamp(16px,3svh,32px);pointer-events:none}
-.ways>h2,.ways>p{grid-column:1;visibility:hidden}
-.ways>h2{grid-row:1;max-width:100%}
-@media(max-width:899px) and (orientation:portrait){.ways .roll{display:block;width:fit-content;margin-inline:auto}} /* both headlines on two lines */
-.ways>p{grid-row:2;margin-top:.45em;color:#6a6a6a;font-size:clamp(17px,2.1vw,26px);line-height:1.3;letter-spacing:-.02em;text-align:center;text-wrap:balance}
-.panel{grid-row:3;align-self:center;position:relative;width:min(100%,460px);height:min(100% - 20px,440px);margin-top:20px;visibility:hidden}
-.side{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:clamp(18px,5.6%,24px);border-radius:32px;background:#fff;box-shadow:0 1px 2px rgba(22,22,22,.04),0 28px 56px -32px rgba(22,22,22,.18);font-size:clamp(16px,1.3vw,18px);line-height:1.35}
-.side small{display:block;color:#6a6a6a;font-size:.875em}
-.side b{font-weight:500}
-.item,.sum,.link{display:flex;align-items:center;gap:14px}
-.item>:last-child,.sum>:last-child,.link>:last-child{margin-left:auto}
-.item span:first-child{display:grid;place-items:center;flex:none;width:clamp(64px,27%,120px);aspect-ratio:1;border-radius:20px;background:#f3f3f3}
-.item img{width:80%}
-.sum{padding-top:14px;border-top:1px solid #ececec}
-.pay{display:grid;gap:10px}
-.slot-button{aspect-ratio:var(--shape,5.4);border-radius:9em;box-shadow:inset 0 0 0 1.5px #e2e2e2}
-.go{display:grid;place-items:center;height:52px;border-radius:9em;background:var(--ink);color:#fff;font-weight:500}
-.chat{max-width:84%;padding:.7em 1em;border-radius:1.3em;background:#f3f3f3}
-.chat.me{align-self:flex-end;background:var(--ink);color:#fff}
-.link{padding:12px 16px 12px 12px;border-radius:9em;box-shadow:inset 0 0 0 1.5px #e2e2e2}
-.socket{flex:none;width:52px;height:52px;border-radius:50%;background:#f3f3f3}
-.side .state{display:grid}
-.state>*{grid-area:1/1;transition:opacity .3s}
-.state>:last-child,.live .state>:first-child{opacity:0}
-.live .state>:last-child{opacity:1}
-.switch{width:46px;height:28px;padding:3px;border-radius:9em;background:#dcdcdc;transition:background-color .3s}
-.switch::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .5s var(--ease)}
-.live .switch{background:var(--coral)}
-.live .switch::before{transform:translateX(18px)}
-.reply{transform-origin:0 100%}
+/* Two ways to use it: the button on a product card, the connector in an assistant.
+   Both lines of each headline share one size, picked to fill the width they have. */
+.ways{--way:min((100vw - 40px)/10.7,84px,10svh);--btn:56px;position:absolute;inset:var(--bar) 0 0;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);justify-items:center;gap:clamp(16px,3svh,32px);padding:clamp(12px,3.4svh,40px) 16px clamp(16px,3svh,32px);pointer-events:none}
+.ways>h2{grid-area:1/1;visibility:hidden;font-size:var(--way)}
+.ways>h2>span{display:block}
+.ways>h2>span+span{color:#8f8f8f}
+.ways .roll{white-space:pre}
+.bag,.agent{grid-area:2/1;visibility:hidden}
+
+.bag{align-self:center;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);width:min(100%,420px);height:min(100%,560px);padding:10px;border-radius:32px;background:#fff;box-shadow:0 1px 2px rgba(22,22,22,.04),0 28px 56px -32px rgba(22,22,22,.18);font-size:16px;line-height:1.35}
+.photo{display:grid;place-items:center;min-height:0;border-radius:24px;background:#f1f3f5}
+.photo img{width:auto;height:auto;max-width:78%;max-height:82%;min-height:0}
+.facts{display:grid;gap:clamp(10px,2svh,20px);padding:16px 10px 8px}
+.facts>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.facts b{font-size:20px;font-weight:500;letter-spacing:-.02em}
+.facts small{display:block;color:#6a6a6a;font-size:14px}
+.pick{display:flex;gap:8px}
+.pick i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;box-shadow:inset 0 0 0 1px #e4e4e4;font-style:normal;font-size:14px}
+.pick i.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pick img{width:84%}
+.ship{padding-top:clamp(10px,2svh,18px);border-top:1px solid #ececec;color:#6a6a6a;font-size:14px}
+.facts>.pay{display:grid;align-items:stretch;justify-content:stretch;gap:8px}
+/* Same height, type and shape as the Truth button that lands above it. */
+.slot-button,.go{height:var(--btn);border-radius:9em}
+.slot-button{box-shadow:inset 0 0 0 1.5px #e8e8e8}
+.go{display:grid;place-items:center;background:var(--ink);color:#fff;font-size:19px;font-weight:500;letter-spacing:-.04em}
+
+/* The assistant: a message box, its plus menu, and the connectors list. */
+.agent{align-self:start;position:relative;width:min(100%,760px);margin-top:clamp(0px,2svh,20px);font-size:16px;line-height:1.3;--row:44px}
+.box-in{display:flex;flex-direction:column;justify-content:space-between;height:clamp(104px,17svh,148px);padding:20px 14px 14px 22px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 12px 32px -20px rgba(22,22,22,.18);color:#7a7a7a;font-size:18px}
+.box-in div{display:flex;justify-content:space-between;margin-left:-8px}
+.plus,.send{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#f1f1f1;color:var(--ink);transition:background-color .25s}
+.send{border-radius:50%;background:#e3e3e3;color:#fff}
+.agent svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.menu{position:absolute;top:calc(100% + 8px);left:14px;width:264px;padding:8px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 20px 44px -20px rgba(22,22,22,.28);opacity:0;scale:.92;transform-origin:0 0;transition:scale .5s var(--ease),opacity .18s}
+.menu+.menu{left:286px;width:300px;top:calc(100% + 30px)}
+.menu div{display:flex;align-items:center;gap:12px;height:var(--row);padding-inline:12px;border-radius:12px;transition:background-color .2s}
+.menu div>:last-child:not(:first-child):not(.name){margin-left:auto}
+.end{display:grid}
+.menu .chev{width:16px;height:16px;color:#8a8a8a}
+.menu hr{height:1px;margin:6px 12px;border:0;background:#ececec}
+.socket{flex:none;width:28px;height:28px;margin-inline:-4px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #dedede}
+.switch{flex:none;width:42px;height:25px;padding:3px;border-radius:9em;background:#d3d3d3;transition:background-color .3s}
+.switch::before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .5s var(--ease)}
+.s1 .plus{background:#e2e2e2}
+.s1 .menu:nth-of-type(2),.s3 .menu+.menu{opacity:1;scale:1}
+.s2 .conn,.s4 .truth{background:#f1f1f1}
+.s4 .truth .switch{background:var(--coral)}
+.s4 .truth .switch::before{transform:translateX(17px)}
+
+/* No room for two menus side by side: the list takes the menu's place, as it does in phone apps. */
+@media(max-width:640px){.menu+.menu{left:14px;top:calc(100% + 8px);width:min(300px,100% - 28px)}.s3 .menu:nth-of-type(2){opacity:0}}
+@media(max-height:760px){.agent{--row:36px;font-size:15px}.box-in{height:100px;padding-top:16px}.ways{--btn:50px}.menu{padding:6px}.menu hr{margin-block:4px}}
+@media(max-width:899px) and (max-height:700px){.choose{display:none!important}.ways{--btn:46px}.go{font-size:17px}}
+@media(min-width:900px){
+  .ways{--way:min((100vw - 64px)/17.6,84px,10svh)}
+  .bag{grid-template:minmax(0,1fr)/1.05fr 1fr;width:min(100%,920px);height:min(100%,460px);padding:12px}
+  .facts{align-content:space-between;gap:10px;padding:16px 16px 6px 28px}
+  .facts b{font-size:26px}.facts small{font-size:16px}
+}
+@media(min-width:1100px) and (min-height:780px){
+  .bag{width:min(100%,1000px);height:min(100%,510px)}
+  .agent{width:min(100%,880px);--row:50px;font-size:18px}.box-in{font-size:21px}.menu{width:300px}.menu+.menu{left:324px;width:344px}.agent svg{width:22px;height:22px}.socket{margin-inline:-3px}
+}
 @media(max-height:480px) and (orientation:landscape){
-  .ways{grid-template:1fr auto auto 1fr/1.1fr 1fr;column-gap:24px;padding:8px 24px 14px}
-  .ways>h2{grid-row:2}.ways>p{grid-row:3}
-  .panel{grid-area:1/2/-1/3;height:100%;margin:0;width:min(100%,360px)}
-  .side{gap:6px;padding:14px 18px;font-size:14px;border-radius:26px}.side small{font-size:12px}
-  .item span:first-child{width:52px;border-radius:14px}.sum{padding-top:8px}.go{height:44px}.pay{gap:8px}
-  .link{padding:8px 14px 8px 8px}.socket{width:42px;height:42px}
+  .ways{--way:min(4.4vw,44px);--btn:42px;grid-template:minmax(0,1fr)/1fr 1.05fr;align-items:center;gap:20px;padding:8px 20px 14px}
+  .bag,.agent{grid-area:1/2}
+  .bag{grid-template:minmax(0,1fr) auto/minmax(0,1fr);width:100%;height:100%;padding:8px;border-radius:26px}.photo{border-radius:20px}
+  .choose,.ship{display:none!important}.facts{gap:8px;padding:8px 8px 2px}.facts b{font-size:18px}.facts small{font-size:13px}
+  .agent{align-self:center;width:100%;margin:0;padding-bottom:190px;--row:32px;font-size:14px}.box-in{height:84px;padding-top:12px;font-size:15px}
+  .menu,.menu+.menu{top:92px;left:14px}.s3 .menu:nth-of-type(2){opacity:0}.menu{width:240px}
   .card{max-width:640px}
 }
 
@@ -170,7 +203,7 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .dock{--h:1.76em;--face:1.24em;--inset:.26em}.ask{gap:.24em;padding-right:.6em}
 /* Room for all three cards at once. */
 .scene{height:350vh;height:350svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
-@media(prefers-reduced-motion:reduce){.line,header{animation:none}.contact,.dock,.check,.pop,.ring circle:last-child{transition:none!important}.lids{animation:none}}
+@media(prefers-reduced-motion:reduce){.line,header{animation:none}.contact,.dock,.check,.pop,.menu,.menu *,.ring circle:last-child{transition:none!important}.lids{animation:none}}
 </style>
 </head>
 <body>
@@ -246,20 +279,32 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
           <div class="dots"><button type="button" aria-label="Card 1 of 3"></button><button type="button" aria-label="Card 2 of 3"></button><button type="button" aria-label="Card 3 of 3"></button></div>
         </div>
         <div class="ways">
-          <h2 aria-label="Shopping for yourself?"><span class="roll" aria-hidden="true">Shopping</span> <span class="roll" aria-hidden="true">for yourself?</span></h2>
-          <p>Find the Truth button before checkout.</p>
-          <h2 aria-label="AI shopping for you?"><span class="roll" aria-hidden="true">AI shopping</span> <span class="roll" aria-hidden="true">for you?</span></h2>
-          <p>Connect the Truth connector before it buys.</p>
-          <div class="panel" aria-hidden="true">
-            <div class="side">
-              <div class="item"><span><img src="img/cards/shoe.webp" alt=""></span><span><b>Blue knit runner</b><small>Size 42</small></span><b>$118</b></div>
-              <div class="sum"><span>Total</span><b>$118</b></div>
+          <h2 aria-label="Shopping for yourself? Find the Truth button before checkout."><span aria-hidden="true"><span class="roll">Shopping for yourself?</span></span><span aria-hidden="true"><span class="roll">Find the Truth button</span> <span class="roll">before checkout.</span></span></h2>
+          <h2 aria-label="AI shopping for you? Connect the Truth connector."><span aria-hidden="true"><span class="roll">AI shopping for you?</span></span><span aria-hidden="true"><span class="roll">Connect the Truth</span> <span class="roll">connector.</span></span></h2>
+          <div class="bag" aria-hidden="true">
+            <div class="photo"><img src="img/cards/shoe.webp" alt=""></div>
+            <div class="facts">
+              <div><span><b>Knit Runner</b><small>Everyday running shoe</small></span><b>$118</b></div>
+              <div class="choose"><small>Colour</small><span class="pick"><i class="on"><img src="img/cards/shoe.webp" alt=""></i><i><img src="img/cards/past-1.webp" alt=""></i><i><img src="img/cards/past-2.webp" alt=""></i></span></div>
+              <div class="choose"><small>Size</small><span class="pick"><i>41</i><i class="on">42</i><i>43</i><i>44</i></span></div>
+              <div class="ship"><span>Free delivery</span><span>30-day returns</span></div>
               <div class="pay"><div class="slot-button"></div><div class="go">Checkout</div></div>
             </div>
-            <div class="side">
-              <div class="chat me">Find me a pair of running shoes.</div>
-              <div class="link"><span class="socket"></span><span><b>Truth</b><small class="state"><span>Not connected</span><span>Connected</span></small></span><span class="switch"></span></div>
-              <div class="chat reply pop" style="--n:4">I checked the truth first. This pair is an 87% match, and your friend still loves theirs.</div>
+          </div>
+          <div class="agent" aria-hidden="true">
+            <div class="box-in">How can I help you today?<div><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div></div>
+            <div class="menu">
+              <div><svg viewBox="0 0 24 24"><path d="m20 11-8.500 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400L14.500 7"/></svg><span class="name">Add files or photos</span></div>
+              <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17-5-5-5-12 0-17z"/></svg><span class="name">Web search</span></div>
+              <div class="conn"><svg viewBox="0 0 24 24"><path d="M4 11h9v9H4zM8.500 11v9M4 15.500h9M15 4h5v5h-5z"/></svg><span class="name">Connectors</span><span class="end"><svg viewBox="0 0 24 24" class="chev"><path d="m9 5 7 7-7 7"/></svg></span></div>
+            </div>
+            <div class="menu">
+              <div><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="name">Add connector</span><svg viewBox="0 0 24 24" class="chev"><path d="m9 5 7 7-7 7"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg><span class="name">Manage connectors</span></div>
+              <hr>
+              <div><svg viewBox="0 0 24 24"><path d="M3.500 6h17v12h-17zM4 7l8 6 8-6"/></svg><span class="name">Mail</span><span class="switch"></span></div>
+              <div><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7"/></svg><span class="name">Calendar</span><span class="switch"></span></div>
+              <div class="truth"><span class="socket"></span><span class="name">Truth</span><span class="switch"></span></div>
             </div>
           </div>
         </div>
@@ -355,11 +400,12 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
   addEventListener('resize', setup);
 }
 // Dot -> tick -> "Check the truth" -> "This is how" stripe -> up under the bar -> three cards
-// -> back to a button, above Checkout -> a dot, plugged into the assistant.
+// -> back to a button, above Checkout -> a dot that taps through the assistant's menus
+// and settles in the connectors list.
 // Scrolling picks which stop to head for; the motion between stops runs on its own clock,
 // forwards or backwards, so it can be interrupted at any point.
 {
-  const HIDDEN = 0, BUTTON = 2, STRIPE = 4.7, BAG = 6.8, ASSISTANT = 9.1; // stops, in seconds
+  const HIDDEN = 0, BUTTON = 2, STRIPE = 4.7, BAG = 6.8, ASSISTANT = 11; // stops, in seconds
   const $ = q => document.querySelector(q);
   const section = $('.how'), dock = $('.dock'), shade = $('.shade'), check = $('.check'), ask = $('.ask'), title = $('.check h2'), say = $('.say'), spot = $('.spot'), tick = $('.tick'), face = $('.face'), head = $('.head'), rule = $('.rule'), mark = $('.tick path');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -379,20 +425,20 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
     return [...roll.children];
   });
   // Letters roll in from below at one time and out at the top at another.
-  const roll = (els, t, enter, exit) => {
+  const roll = (els, t, enter, exit, gap = .026) => {
     els.forEach((el, i) => {
-      const y = 1 - out(part(t, enter + i * .026, .65)) - out(part(t, exit + i * .012, .5));
+      const y = 1 - out(part(t, enter + i * gap, .65)) - out(part(t, exit + i * gap * .45, .5));
       el.style.transform = `translateY(${(y * 130).toFixed(2)}%)`;
     });
-    return t > enter && t < exit + .5 + els.length * .012;
+    return t > enter && t < exit + .5 + els.length * gap * .45;
   };
   const askLetters = letters(ask), titleLetters = letters(title);
-  const ways = $('.ways'), panel = $('.panel'), [bag, assistant] = document.querySelectorAll('.side');
-  const lines = [...document.querySelectorAll('.ways>h2')].map(el => ({ el, letters: letters(el) })), notes = document.querySelectorAll('.ways>p');
+  const ways = $('.ways'), bag = $('.bag'), agent = $('.agent');
+  const lines = [...document.querySelectorAll('.ways>h2')].map(el => ({ el, letters: letters(el) }));
 
   let turned = 0, card = 0; // the card on show and the one to turn to
   const pin = $('.pin'), slot = $('.slot-button'), socket = $('.socket');
-  let inBag, inChat; // resting places inside the panel
+  let inBag, stops; // resting places on the card and in the assistant
   let width, height, tall, button, drop, time = 0, stop = HIDDEN, last = 0, running = false;
   // The button leans towards the pointer on a spring; the avatar turns with it.
   const pull = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
@@ -406,11 +452,12 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
     const shut = inOut(part(v, .3, .85)); // back to a button
     const wideOpen = open * (1 - shut);
     const dot = inOut(part(w, .22, .6));  // and to a dot again
-    const long = mix(mix(mix(tall, button, stretch), tall, dot), width + height, wideOpen);
-    const side = (width - long) / 2;
-    const edge = (height - tall) / 2 * (1 - wideOpen); // the button is a little slimmer than the stripe
-    check.style.clipPath = wideOpen === 1 ? 'none' : `inset(${edge.toFixed(2)}px ${side.toFixed(2)}px round ${height / 2}px)`;
-    const settled = part(t, 1.35, .5) * (1 - part(u, 0, .22)) + part(v, 1.2, .4) * (1 - part(w, 0, .22));
+    const down = inOut(part(v, .45, .95)); // travels to its place on the product card
+    const long = mix(mix(mix(mix(tall, button, stretch), inBag.long, down), tall, dot), width + height, wideOpen);
+    const high = mix(mix(mix(tall, inBag.high, down), tall, dot), height, wideOpen);
+    const side = (check.clientWidth - long) / 2, edge = (check.clientHeight - high) / 2;
+    check.style.clipPath = `inset(${edge.toFixed(2)}px ${side.toFixed(2)}px round ${(high / 2).toFixed(2)}px)`;
+    const settled = part(t, 1.35, .5) * (1 - part(u, 0, .22));
     ask.style.setProperty('--settled', settled.toFixed(3));
     shade.style.opacity = settled.toFixed(3);
 
@@ -421,16 +468,17 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
     // Pop in from below, then a small press before it opens.
     const pop = spring(t, 9, 13);
     const press = Math.sin(Math.PI * part(u, 0, .42)) * .06;
-    // Then it travels: down to its place in the bag, and across to the socket in the assistant.
-    const down = inOut(part(v, .45, .95)), over = inOut(part(w, .5, .9)), hop = Math.sin(Math.PI * part(w, .1, 1.3));
-    const to = k => mix(mix(0, inBag[k], down), inChat[k], over);
-    const size = mix(mix(1, inBag.size, down), inChat.size, over) * (1 + hop * .35);
-    const x = pull.x * (1 - open) + to('x'), y = drop * (1 - rise) + (1 - pop) * height * .7 + pull.y * (1 - open) + to('y') - hop * 46;
+    // From the product card it goes on as a dot: plus button, Connectors, then the Truth row.
+    const legs = [part(w, .6, .85), part(w, 2, .6), part(w, 3.1, .7)].map(inOut);
+    const to = k => legs.reduce((at, leg, i) => mix(at, stops[i][k], leg), mix(k === 'size' ? 1 : 0, inBag[k], down));
+    const tap = Math.sin(Math.PI * part(w, 1.5, .26)) + Math.sin(Math.PI * part(w, 2.62, .26));
+    const size = to('size') * (1 - tap * .3);
+    const x = pull.x * (1 - open) + to('x'), y = drop * (1 - rise) + (1 - pop) * height * .7 + pull.y * (1 - open) + to('y');
     dock.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${Math.max(0, pop * size * (1 - press * (1 - open))).toFixed(4)})`;
     dock.style.visibility = t > 0 ? 'visible' : 'hidden';
 
     // Tick draws itself, then makes room for the words.
-    const again = inOut(part(w, .62, .4)); // the dot gets its tick back
+    const again = inOut(part(w, 3.6, .4)); // the dot gets its tick back
     const drawn = w > 0 ? again : inOut(part(t, .26, .36)), gone = w > 0 ? 0 : inOut(part(t, .78, .24));
     mark.style.strokeDasharray = `${drawn.toFixed(4)} 2`;
     tick.style.visibility = drawn > 0 && gone < 1 ? 'visible' : 'hidden';
@@ -439,7 +487,11 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 
     // The avatar pops in, looks up from below, and leaves with the words.
     const leave = inOut(part(u, .2, .34)) - spring(v - .85, 9, 12) + inOut(part(w, .1, .3));
-    face.style.transform = `scale(${Math.max(0, spring(t - .9, 9, 12) * (1 - leave)).toFixed(4)})`;
+    // Next to a small label the avatar is relatively larger, as on the real button.
+    const grow = 1 + .5 * down;
+    face.style.transformOrigin = v > 0 ? '100% 50%' : '';
+    ask.style.transform = `translateX(${(face.offsetWidth * (grow - 1) / 2).toFixed(2)}px)`;
+    face.style.transform = `scale(${Math.max(0, spring(t - .9, 9, 12) * (1 - leave) * grow).toFixed(4)})`;
     head.style.transform = `translate(${(pull.x / tall * 45).toFixed(2)}%,${((1 - spring(t - 1.02, 8, 10)) * 100 + pull.y / tall * 45).toFixed(2)}%)`;
     rule.style.transform = `scaleY(${(out(part(t, 1.05, .5)) * (1 - leave)).toFixed(3)})`;
 
@@ -461,24 +513,21 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
     dots.style.visibility = u > 1.8 && v <= 0 ? 'visible' : 'hidden';
     [...dots.children].forEach((el, i) => el.setAttribute('aria-current', i === Math.round(turn)));
 
-    // Two headlines share one place; the panel under them turns over between them.
+    // Two headlines share one place.
     lines.forEach(({ el, letters }, i) => {
-      const enter = i ? BAG - STRIPE + .35 : .84, exit = i ? 1e3 : BAG - STRIPE + .05;
-      el.style.visibility = roll(letters, v, enter, exit) ? 'visible' : 'hidden';
-      const seen = out(part(v, enter + .4, .6)) * (1 - part(v, exit, .25));
-      notes[i].style.visibility = seen > 0 ? 'visible' : 'hidden';
-      notes[i].style.opacity = seen.toFixed(3);
-      notes[i].style.transform = `translateY(${((1 - out(part(v, enter + .4, .6))) * 14).toFixed(2)}px)`;
+      el.style.visibility = roll(letters, v, i ? BAG - STRIPE + .4 : .84, i ? 1e3 : BAG - STRIPE + .05, .014) ? 'visible' : 'hidden';
     });
-    const arrive = spring(v - .66, 8, 6), over180 = inOut(part(w, .12, 1.05)) * 180;
-    const give = Math.sin(Math.PI * part(v, 1.3, .3)) + Math.sin(Math.PI * part(w, 1.3, .3)); // a nudge as it lands
-    panel.style.visibility = 'hidden';
-    panel.style.transform = `perspective(1400px) translateY(${((1 - arrive) * (ways.clientHeight - panel.offsetTop + 60) + give * 5).toFixed(2)}px) rotateY(${(over180 < 90 ? over180 : over180 - 180).toFixed(2)}deg) scale(${(1 - Math.sin(over180 / 180 * Math.PI) * .07).toFixed(4)})`;
-    bag.style.visibility = v > .66 && over180 < 90 ? 'visible' : 'hidden';
-    assistant.style.visibility = over180 >= 90 ? 'visible' : 'hidden';
-    assistant.classList.toggle('live', w > 1.4);
+    // The product card rises to meet the button and drops once the button has left it.
+    const below = ways.clientHeight, off = part(w, .32, .55) ** 3;
+    const give = Math.sin(Math.PI * part(v, 1.3, .3)) * 5; // a nudge as the button lands
+    bag.style.visibility = v > .66 && off < 1 ? 'visible' : 'hidden';
+    bag.style.transform = `translateY(${((1 - spring(v - .66, 8, 6) + off) * below + give).toFixed(2)}px)`;
+    // The assistant opens step by step as the dot taps through it.
+    agent.style.visibility = w > .7 ? 'visible' : 'hidden';
+    agent.style.transform = `translateY(${((1 - spring(w - .7, 8, 6)) * below).toFixed(2)}px)`;
+    [1.6, 2.5, 2.74, 3.8].forEach((at, i) => agent.classList.toggle(`s${i + 1}`, w > at));
 
-    ask.style.visibility = (t > .82 && u < .95) || (v > .7 && w < .75) ? 'visible' : 'hidden';
+    ask.style.visibility = (t > .82 && u < .95) || (v > .7 && w < .6) ? 'visible' : 'hidden';
   }
 
   function run(now) {
@@ -513,28 +562,30 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
   }
 
   const measure = () => {
-    width = check.clientWidth;
-    height = check.clientHeight;
+    width = dock.clientWidth;
+    height = dock.clientHeight;
     tall = ask.offsetHeight;
     button = ask.offsetWidth;
     shade.style.width = `${button}px`;
     // Where the button and the dot have to go, measured from the middle of the stripe.
-    const place = (el, natural) => {
-      let x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+    const place = (el, px, nudge = 0) => {
+      let x = el.offsetWidth / 2 + nudge, y = el.offsetHeight / 2 + nudge;
       for (let n = el; n !== pin; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
-      return { x: x - width / 2, y: y - dock.offsetTop - height / 2, size: el.offsetHeight / natural };
+      return { x: x - width / 2, y: y - dock.offsetTop - height / 2, size: px / tall };
     };
-    slot.style.setProperty('--shape', button / tall);
-    inBag = place(slot, tall);
-    inChat = place(socket, tall);
+    // On the card the label is exactly the size of the Checkout label under it.
+    const size = parseFloat(getComputedStyle($('.go')).fontSize) / parseFloat(getComputedStyle(ask).fontSize);
+    inBag = { ...place(slot, 0), size, long: slot.offsetWidth / size, high: slot.offsetHeight / size };
+    stops = [place($('.plus'), 26, 9), place($('.conn .end'), 26, 4), place(socket, socket.offsetHeight)];
     drop = spot.offsetTop - dock.offsetTop; // from under the bar down to the button
     draw();
   };
   const sizes = new ResizeObserver(() => { measure(); choose(); });
-  sizes.observe(check);
+  sizes.observe(dock);
   sizes.observe($('.pin'));
   sizes.observe(say);
-  sizes.observe(panel);
+  sizes.observe(bag);
+  sizes.observe(agent);
   new ResizeObserver(measure).observe(ask); // the font can arrive late
   measure();
   addEventListener('scroll', choose, { passive: true });
