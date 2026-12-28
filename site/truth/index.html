@@ -336,7 +336,7 @@ const modes={
   return n.blue||near>.35?to:n.a0+Math.sin(t*.0004+n.r*40)*.35},
  flow(n,t,f){const q=f.small?3:1;n.fade=.35+.65*(.5+.5*Math.sin((n.x*.006+n.y*.004)*q-t*.0011));n.blue=f.small&&n.fade>.86;
   return Math.sin(n.x/f.w*4.2+t*.00025)*.75+Math.cos(n.y/f.h*3.4-t*.0002)*.55},
- pause(n,t,f){const c=Math.abs(n.x-f.w/2)/f.w;n.hide=c<.13;n.blue=!n.hide&&c<.2;return n.blue?Math.PI/2:n.a0},
+ pause(n,t,f){const c=Math.abs(n.x-f.w/2)/f.w;n.hide=c<.17;n.blue=!n.hide&&c<.23;return n.blue?Math.PI/2:n.a0},
  twins(n,t,f){const s=n.x<f.w/2?.27:.73,x=f.w*s,y=f.h/2,d=Math.hypot(x-n.x,y-n.y)/Math.min(f.w,f.h);n.blue=d<.23;return d<.23?Math.atan2(y-n.y,x-n.x):n.a0}
 };
 const fields=[...document.querySelectorAll('canvas[data-mode]')].map((c,i)=>{
