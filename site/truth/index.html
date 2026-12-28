@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A one-screen landing page with the headline The trust layer for commerce, centred on light grey. A product photo sits inside the headline and flips to the next one, on its own and as the page scrolls. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A product photo sits inside the headline and flips to the next one, on its own and as the page scrolls. Then two hands make a pinky promise, and a Checkout button gives way to a blue Truth button that opens into a full-width stripe. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -11,14 +11,14 @@
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin.woff2) format("woff2")}
-:root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--ease:cubic-bezier(.16,1,.3,1);--bar:52px}
+:root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--blue:#1548eb;--big:clamp(34px,11.4vw,116px);--ease:cubic-bezier(.16,1,.3,1);--bar:52px}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
 
 /* Same bar height, logo and 32px gap as polysocial.cc (#siteNav), without the menu links. */
-header{position:fixed;inset:0 0 auto;z-index:1;background:rgba(246,246,246,.72);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);animation:riseIn .6s cubic-bezier(.23,1,.32,1) .05s both}
+header{position:fixed;inset:0 0 auto;z-index:2;background:linear-gradient(var(--bg) 60%,rgba(246,246,246,0));animation:riseIn .6s cubic-bezier(.23,1,.32,1) .05s both}
 @keyframes riseIn{from{opacity:0;transform:translateY(12px)}}
 nav{display:flex;align-items:center;justify-content:center;gap:32px;height:var(--bar);padding-top:2px}
 .logo,.contact{position:relative}
@@ -29,10 +29,14 @@ nav{display:flex;align-items:center;justify-content:center;gap:32px;height:var(-
 .contact:active{transform:scale(.96)}
 @media(min-width:768px){:root{--bar:58px}.logo svg{width:24px;height:16.8px}}
 
-/* The extra height is the scroll distance that turns the products. */
-.hero{height:280vh;height:280svh}
-.stage{position:sticky;top:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:var(--bar) 16px;overflow:hidden}
-h1{font-size:clamp(34px,11.4vw,116px);font-weight:500;line-height:1.12;letter-spacing:-.04em;text-align:center;white-space:nowrap}
+/* Each scene is a tall track with a pinned stage. The next track overlaps by one screen,
+   so scenes change in place on the same background instead of scrolling past. */
+.track{position:relative;height:calc(var(--len)*100vh);height:calc(var(--len)*100svh)}
+.track+.track{margin-top:-100vh;margin-top:-100svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;padding:var(--bar) 16px;overflow:hidden}
+.hero .stage,.checkout .stage{display:grid;place-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1{font-size:var(--big);font-weight:500;line-height:1.12;letter-spacing:-.04em;text-align:center;white-space:nowrap}
 .line{display:block;animation:rise .9s var(--ease) both}
 .line+.line{animation-delay:.08s}
 @keyframes rise{from{opacity:0;transform:translateY(.25em)}}
@@ -42,6 +46,32 @@ h1{font-size:clamp(34px,11.4vw,116px);font-weight:500;line-height:1.12;letter-sp
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden;backface-visibility:hidden}
 .slot img:first-child{visibility:visible}
 
+/* Promise */
+.promise .stage{text-align:center}
+.promise h2{margin-top:clamp(12px,8svh,104px);font-size:min(10svh,max(6.6vw,36px),88px);font-weight:500;line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+.promise p{max-width:23em;margin:clamp(14px,2.2svh,22px) auto 0;color:#5c5c5c;font-size:min(max(18px,1.9vw),25px,max(15px,2.9svh));line-height:1.4;letter-spacing:-.015em;text-wrap:balance}
+.w{display:inline-block;overflow:clip;overflow-clip-margin:.02em;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block}
+.hands{--w:min(98svh,134vw,1080px);position:absolute;left:50%;bottom:calc(var(--w)*-.2);width:var(--w);aspect-ratio:1800/1458;margin-left:calc(var(--w)*-.5)}
+.hands img{position:absolute;inset:0;width:100%;height:100%}
+.hands.shake{animation:shake .95s cubic-bezier(.36,0,.3,1)}
+@keyframes shake{0%,100%{transform:none}14%{transform:translateY(2.6%)}32%{transform:translateY(-2.6%)}50%{transform:translateY(1.9%)}68%{transform:translateY(-1.4%)}84%{transform:translateY(.6%)}}
+
+/* Before checkout: the type becomes the buttons, at the same size. */
+.checkout .stage{overflow:clip;font-size:var(--big);font-weight:500;line-height:1.24;letter-spacing:-.04em;white-space:nowrap}
+.row{display:flex;gap:.08em}
+.before{width:3em;text-align:right;transform-origin:50% 50%}
+.buy{position:relative;padding-inline:.34em}
+.buy i{position:absolute;inset:0;border-radius:9em;background:var(--ink)}
+.buy span{position:relative;display:block}
+.buy .btn{position:absolute;inset:0;color:var(--bg);text-align:center}
+/* The Truth button is a full-width stripe, clipped down to the size of a button. */
+.truth{position:absolute;inset-inline:0;top:0;height:1.24em;background:var(--blue);color:#fff;will-change:clip-path,transform}
+.truth span{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.ring{position:absolute;left:0;top:0;width:1em;height:1em;margin:-.5em;border-radius:50%;background:#fff}
+.cursor{position:absolute;left:0;top:0;width:clamp(26px,.4em,44px);height:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.22))}
+
+@media(max-height:450px){.hands{--w:86svh}}
 @media(prefers-reduced-motion:reduce){.line,header{animation:none}.contact{transition:none}}
 </style>
 </head>
@@ -53,7 +83,7 @@ h1{font-size:clamp(34px,11.4vw,116px);font-weight:500;line-height:1.12;letter-sp
   </nav>
 </header>
 <main>
-  <section class="hero">
+  <section class="hero track" style="--len:2.4">
     <div class="stage">
       <h1>
         <span class="line">The trust layer</span>
@@ -61,8 +91,32 @@ h1{font-size:clamp(34px,11.4vw,116px);font-weight:500;line-height:1.12;letter-sp
       </h1>
     </div>
   </section>
+
+  <section class="promise track" style="--len:3.4">
+    <div class="stage">
+      <h2>This is our promise to you.</h2>
+      <p>We will show you the truth about every product in the way you want.</p>
+      <div class="hands" role="img" aria-label="Two hands making a pinky promise">
+        <img class="left" src="img/promise/hand-dark.webp" srcset="img/promise/hand-dark-900.webp 900w,img/promise/hand-dark.webp 1800w" sizes="min(98vh,134vw,1080px)" alt="">
+        <img class="right" src="img/promise/hand-light.webp" srcset="img/promise/hand-light-900.webp 900w,img/promise/hand-light.webp 1800w" sizes="min(98vh,134vw,1080px)" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="checkout track" style="--len:5">
+    <div class="stage">
+      <h2 class="sr">Before checkout, the truth. This is how.</h2>
+      <div class="row" aria-hidden="true">
+        <span class="before">Before</span>
+        <span class="buy"><i></i><span class="word">checkout.</span><span class="btn">Checkout</span></span>
+      </div>
+      <div class="truth" aria-hidden="true"><b class="ring"></b><span class="name">Truth</span><span class="how">This is how</span></div>
+      <svg class="cursor" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2.6v22.1c0 1 1.2 1.5 1.9.8l5-4.9 3.6 8.2c.3.6 1 .9 1.6.6l2.7-1.2c.6-.3.9-1 .6-1.6l-3.6-8h7c1 0 1.500-1.200.8-1.900L4.900 1.800C4.200 1.100 3 1.600 3 2.600z" fill="#161616" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
 </main>
 <script>
+let heroGone = false; // set by the scenes below, so the flips rest while out of sight
 {
   const EVERY = 500;       // ms between flips when nobody is scrolling
   const PX_PER_FLIP = 140; // scroll distance that turns one product
@@ -105,6 +159,7 @@ h1{font-size:clamp(34px,11.4vw,116px);font-weight:500;line-height:1.12;letter-sp
       }
     }
 
+    if (heroGone) return requestAnimationFrame(frame);
     pos += (target - pos) * (1 - Math.exp(-dt / 60));
     if (Math.abs(target - pos) < .002) pos = target;
     draw();
@@ -117,6 +172,153 @@ h1{font-size:clamp(34px,11.4vw,116px);font-weight:500;line-height:1.12;letter-sp
     y = scrollY;
     requestAnimationFrame(frame);
   });
+}
+</script>
+<script>
+// Scroll scenes. Each scene turns its progress (0 to 1) into transforms.
+{
+  const $ = (q, el = document) => el.querySelector(q);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const part = (p, a, b) => clamp((p - a) / (b - a));            // progress within a slice
+  const inOut = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+  const glide = t => t * t * (3 - 2 * t);
+  const out = t => 1 - (1 - t) ** 4;
+  const back = t => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2; // small overshoot
+  const dip = t => Math.sin(t * Math.PI);                        // there and back
+  const css = (el, transform, opacity) => { el.style.transform = transform; if (opacity !== undefined) el.style.opacity = opacity; };
+
+  // Wrap words so each can rise from behind its own edge.
+  const words = el => {
+    const list = el.textContent.split(' ');
+    el.setAttribute('aria-label', el.textContent);
+    if (el.tagName === 'P') el.setAttribute('role', 'text');
+    el.innerHTML = list.map(w => `<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
+    return [...el.querySelectorAll('.w>span')];
+  };
+  const rise = (list, p, spread = .55) => list.forEach((el, i) => {
+    const a = i / list.length * spread;
+    css(el, `translateY(${mix(135, 0, out(part(p, a, a + 1 - spread)))}%)`);
+  });
+
+  /* Hero: steps back and clears as the hands come in. */
+  const h1 = $('h1');
+  const hero = p => {
+    const t = inOut(part(p, .7, 1));
+    css(h1, `translateY(${-6 * t}vh) scale(${mix(1, .9, t)})`, 1 - t);
+    heroGone = t === 1;
+  };
+
+  /* Promise: two hands meet, hook, shake on it. */
+  const box = $('.hands'), left = $('.hands .left'), right = $('.hands .right');
+  const title = words($('.promise h2')), line = words($('.promise p'));
+  const copy = [$('.promise h2'), $('.promise p')];
+  let hooked = false;
+  const promise = p => {
+    const reach = 1 - glide(part(p, 0, .46)), leave = inOut(part(p, .86, 1));
+    const apart = Math.max(reach, leave);
+    css(left, `translate(${-34 * apart}%,${76 * apart}%) rotate(${-16 * apart}deg)`);
+    css(right, `translate(${34 * apart}%,${76 * apart}%) rotate(${16 * apart}deg)`);
+    rise(title, part(p, .2, .46));
+    rise(line, part(p, .48, .7), .7);
+    copy.forEach((el, i) => css(el, `translateY(${-7 * leave * (2 - i)}vh)`, 1 - clamp(leave * 1.6)));
+    box.style.visibility = apart > .995 ? 'hidden' : 'visible';
+    // The shake plays in real time, once per hook.
+    const now = apart < .012;
+    if (now && !hooked && !still.matches) {
+      box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    }
+    if (apart > .15) box.classList.remove('shake');
+    if (now || apart > .15) hooked = now;
+  };
+
+  /* Checkout: the word becomes a button, Truth steps in front of it, then opens into a stripe. */
+  const stage = $('.checkout .stage'), row = $('.row'), before = $('.before'), buy = $('.buy');
+  const pill = $('.buy i'), word = $('.word'), btn = $('.btn');
+  const truth = $('.truth'), name = $('.name'), how = $('.how'), ring = $('.ring'), cursor = $('.cursor');
+  let m;
+  const measure = () => {
+    const em = parseFloat(getComputedStyle(stage).fontSize), W = stage.clientWidth, H = stage.clientHeight;
+    const w = name.offsetWidth + .68 * em, h = truth.offsetHeight;
+    const x = row.offsetLeft + before.offsetLeft - (row.offsetParent === before.offsetParent ? row.offsetLeft : 0);
+    const bx = buy.offsetLeft - (row.offsetParent === buy.offsetParent ? 0 : -row.offsetLeft);
+    m = { em, W, H, w, h, y: (H - h) / 2, x: x + before.offsetWidth - w, bx, bw: buy.offsetWidth };
+  };
+  const checkout = p => {
+    const { em, W, H, w, h, y } = m;
+    const enter = out(part(p, .06, .16));
+    const morph = part(p, .18, .27);          // "checkout." turns into a button
+    const hover = inOut(part(p, .25, .36));   // cursor reaches Checkout
+    const pause = dip(part(p, .36, .43));     // starts to press, thinks again
+    const flip = part(p, .43, .53);           // "Before" flips over to Truth
+    const cross = inOut(part(p, .5, .62));    // cursor moves to Truth
+    const click = dip(part(p, .63, .69));
+    const open = inOut(part(p, .68, .86));    // Truth opens into the stripe
+    const gap = em * (mix(-.1, .16, back(morph)) + .02 * part(flip, .5, 1)); // room between the two
+
+    css(row, `translateY(${mix(60, 0, enter)}%)`, enter);
+
+    css(before, `translateX(${-gap / 2}px) rotateX(${-180 * Math.min(flip, .5)}deg)`, flip < .5 ? 1 : 0);
+    const grow = morph ? back(morph) : 0;
+    css(buy, `translateX(${gap / 2}px) translateY(${.35 * em * open}px) scale(${1 - .05 * pause - .08 * open})`, 1 - part(open, .1, .7));
+    css(pill, `scale(${mix(.6, 1, grow)},${mix(.2, 1, grow)})`, part(morph, 0, .25));
+    word.style.opacity = 1 - part(morph, .1, .4);
+    btn.style.opacity = part(morph, .3, .6);
+
+    // Truth
+    const turn = flip < .5 ? 90 : 180 * (1 - flip) - 14 * Math.sin(part(flip, .5, 1) * Math.PI * 2) * part(flip, .5, 1);
+    const x = m.x - gap / 2, squeeze = .05 * click;
+    const l = mix(x + w * squeeze, 0, open), r = mix(W - x - w + w * squeeze, 0, open), v = h * squeeze * (1 - open);
+    truth.style.visibility = flip < .5 ? 'hidden' : 'visible';
+    css(truth, `translateY(${y}px) perspective(${5 * em}px) rotateX(${turn}deg)`);
+    truth.style.transformOrigin = `${x + w / 2}px 50%`;
+    truth.style.clipPath = `inset(${v}px ${r}px ${v}px ${l}px round ${h / 2 * (1 - part(open, .55, 1))}px)`;
+    const cx = mix(x + w / 2, W / 2, open), swapOut = inOut(part(open, .3, .62)), swapIn = out(part(open, .5, 1));
+    css(name, `translate(${cx - name.offsetWidth / 2}px,${-105 * swapOut}%) scale(${1 - squeeze})`);
+    css(how, `translate(${cx - how.offsetWidth / 2}px,${mix(105, 0, swapIn)}%)`);
+    const wave = part(p, .65, .78);
+    css(ring, `translate(${x + w * .62}px,${h * .62}px) scale(${8 * out(wave)})`, .22 * (1 - wave) * (wave > 0));
+
+    // Cursor
+    const bx = m.bx + gap / 2 + m.bw * .62, tx = x + w * .62, cy = y + h * .56;
+    const curX = mix(mix(W * .86, bx, hover), tx, cross), curY = mix(H * 1.06, cy, hover) + dip(cross) * h * .55;
+    css(cursor, `translate(${curX}px,${curY}px) scale(${1 - .14 * Math.max(pause, click)})`, still.matches ? 0 : part(hover, 0, .1) * (1 - part(open, .05, .3)));
+  };
+
+  const scenes = [
+    { el: $('.hero'), draw: hero, lead: 0, rest: p => p < .8 ? 0 : 1 },
+    { el: $('.promise'), draw: promise, lead: .6, rest: p => p < .1 ? 0 : p < .9 ? .75 : 1 },
+    { el: $('.checkout'), draw: checkout, lead: .4, rest: p => p < .04 ? 0 : p < .22 ? .16 : p < .46 ? .3 : p < .7 ? .6 : 1 },
+  ];
+  const layout = () => {
+    measure();
+    const vh = stage.clientHeight;
+    for (const s of scenes) {
+      s.from = s.el.offsetTop - s.lead * vh;       // lead: begin while the last scene is still leaving
+      s.span = s.el.offsetTop + s.el.offsetHeight - vh * (s.el.nextElementSibling ? 1 : 1.15) - s.from;
+      s.drawn = undefined;
+    }
+  };
+
+  let last = performance.now();
+  const tick = now => {
+    const ease = 1 - Math.exp(-Math.min(now - last, 64) / 90);
+    last = now;
+    for (const s of scenes) {
+      const goal = clamp((scrollY - s.from) / s.span);
+      let p = still.matches ? s.rest(goal) : mix(s.p ?? goal, goal, ease);
+      if (Math.abs(goal - p) < .0004 && !still.matches) p = goal;
+      s.p = p;
+      if (p !== s.drawn) s.draw(s.drawn = p);
+    }
+    requestAnimationFrame(tick);
+  };
+
+  new ResizeObserver(layout).observe(stage);
+  document.fonts.ready.then(layout);
+  layout();
+  requestAnimationFrame(tick);
 }
 </script>
 </body>
