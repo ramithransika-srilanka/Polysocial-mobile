@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. Then a dark screen for the Polysocial platform holds one paragraph that is read as you scroll, a coral sheet for brands slides over it with a Join the waitlist button, and a white sheet links to a must-read essay, above the footer. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. Then a dark screen for the Polysocial platform holds one paragraph that is read as you scroll, a coral sheet for brands slides over it with a Join the waitlist button, and a white sheet holds a row of four articles, the first tagged Must read, then a video box, above the footer. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -239,29 +239,13 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .panel h2>span:nth-child(4)>span{transition-delay:.16s}
 @media(min-width:641px){.panel h2>span:nth-child(2),.panel h2>span:nth-child(3){display:inline-block;vertical-align:top}}
 @media(max-width:640px){.panel h2{font-size:min((100vw - 40px)/9.4,56px)}}
-.panel .label,.join{transition:opacity .5s .1s,translate .8s var(--ease) .1s}
-.join{transition-delay:.35s}
+.panel .label,.enter{transition:opacity .5s .1s,translate .8s var(--ease) .1s}
+.enter{transition:opacity .5s .35s,translate .8s var(--ease) .35s,scale .35s var(--ease),background-color .2s}
 .flow .brands:not(.on) h2>span>span{transform:translateY(115%)}
-.flow .brands:not(.on) :is(.label,.join){opacity:0;translate:0 16px}
-.join{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;margin-top:clamp(28px,5.6svh,56px)}
-.join>*{grid-area:1/1}
-.enter{height:56px;padding:0 28px;border:0;border-radius:9em;background:var(--ink);color:#fff;font:500 18px Geist,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:opacity .2s,scale .35s var(--ease),background-color .2s;-webkit-tap-highlight-color:transparent}
-.enter:active{scale:.97;transition-duration:.1s}
+.flow .brands:not(.on) :is(.label,.enter){opacity:0;translate:0 16px}
+.enter{display:inline-flex;align-items:center;height:56px;margin-top:clamp(28px,5.6svh,56px);padding:0 28px;border-radius:9em;background:var(--ink);color:#fff;font-size:18px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.enter:active{scale:.97}
 @media(hover:hover){.enter:hover{background:#333}}
-.mail{position:relative;width:min(100%,440px);visibility:hidden;opacity:0;scale:.96;transition:opacity .2s,scale .3s,visibility 0s .3s}
-.field{display:flex;padding:5px;border-radius:9em;background:var(--bg)}
-.field input{flex:1;min-width:0;height:46px;padding:0 8px 0 20px;border:0;background:none;color:var(--ink);font:500 17px Geist,system-ui,sans-serif;letter-spacing:-.02em;outline:0}
-.field input::placeholder{color:#6f6f6f}
-.field:focus-within{box-shadow:0 0 0 3px var(--ink)}
-.field button{padding-inline:1.4em;border:0;border-radius:9em;background:var(--ink);color:var(--bg);font:500 16px Geist,system-ui,sans-serif;letter-spacing:-.02em;cursor:pointer}
-.field button:active{scale:.97}
-.field button:disabled{opacity:.6;cursor:default}
-.note{position:absolute;inset:calc(100% + 8px) 0 auto;color:var(--ink);font-size:15px;line-height:1.4}
-.join.typing .enter,.sent .field{opacity:0;scale:.96;visibility:hidden}
-.typing .mail{visibility:visible;opacity:1;scale:1;transition:opacity .3s .1s,scale .6s var(--ease) .1s}
-.brands :focus-visible{outline-color:var(--ink)}
-.brands .field input:focus-visible{outline:0}
-
 /* Four articles on a white sheet over the coral one. Below 900px they are a row to swipe. */
 .essay{--side:max(clamp(20px,4.4vw,64px),(100% - 1312px)/2);position:relative;z-index:2;display:grid;align-content:center;min-height:100vh;min-height:100svh;padding:calc(var(--bar) + 24px) 0 56px;background:#fff}
 .flow .essay{margin-top:-100vh;margin-top:-100svh}
@@ -276,6 +260,11 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .essay p{margin-top:8px;color:#6b6b6b;font-size:16px;line-height:1.45;letter-spacing:-.01em}
 @media(hover:hover){.essay a[href]:hover .pic{background:#e2e2e2}.essay a[href]:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
 @media(max-width:899px){.essay ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76vw,340px);gap:16px;padding-bottom:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none}.essay ul::-webkit-scrollbar{display:none}.essay li{scroll-snap-align:start}}
+/* One 16:9 box, never taller than the screen under the bar. */
+.video{position:relative;z-index:2;padding:24px clamp(20px,4.4vw,64px) clamp(64px,8vw,112px);background:#fff}
+.screen{display:grid;place-items:center;width:100%;max-width:min(1312px,(100vh - var(--bar) - 48px)*16/9);max-width:min(1312px,(100svh - var(--bar) - 48px)*16/9);aspect-ratio:16/9;margin:auto;border-radius:6px;background:#ededed;color:#b3b3b3;overflow:hidden}
+.screen svg{width:clamp(40px,5vw,64px);fill:currentColor}
+.screen iframe{width:100%;height:100%;border:0}
 /* Text and links as on polysocial.cc. */
 footer{position:relative;z-index:2;padding:0 clamp(20px,4.4vw,64px) 40px;background:#fff;color:#6b6b6b;font-size:15px;line-height:1.5}
 footer>div{max-width:1312px;margin:auto;padding-top:20px;border-top:1px solid #c9c9c9}
@@ -291,7 +280,7 @@ footer nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width
 .legal{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
 .legal span{flex-basis:100%}
 @media(max-width:640px){.legal{flex-direction:column}}
-@media(max-height:480px) and (orientation:landscape){.panel{padding-bottom:20px}.label{font-size:13px}.panel h2{margin-top:10px;font-size:min(6vw,13svh)}.join{margin-top:16px}.enter{height:42px;font-size:16px}.field input{height:34px}.note{font-size:13px;inset-block-start:calc(100% + 3px)}}
+@media(max-height:480px) and (orientation:landscape){.panel{padding-bottom:20px}.label{font-size:13px}.panel h2{margin-top:10px;font-size:min(6vw,13svh)}.enter{height:42px;margin-top:16px;font-size:16px}}
 .coral{background:var(--coral)}
 .white{background:#fff}
 header{z-index:4}
@@ -303,7 +292,7 @@ header{z-index:4}
 <header>
   <nav aria-label="Primary">
     <a class="logo" href="https://polysocial.cc" aria-label="Polysocial home"><svg viewBox="0 0 269 184" aria-hidden="true"><path d="M121.556 4.06404C141.556 -7.48297 166.556 6.9505 166.556 30.0445C166.556 31.0921 165.899 32.0212 164.936 32.4319C152.062 37.9179 143.037 50.6867 143.037 65.564V116.564C143.037 131.086 151.636 143.598 164.02 149.29C165.519 149.979 166.556 151.435 166.556 153.085C166.555 176.178 141.556 190.612 121.556 179.065L15 117.545C-5 105.998 -5 77.1306 15 65.5836L121.556 4.06404Z"/><path d="M227.969 0.278931C250.418 0.27893 268.617 18.478 268.617 40.9274V140.409C268.617 162.858 250.418 181.056 227.969 181.056C210.666 181.056 195.891 170.245 190.025 155.01C189.233 152.955 190.505 150.769 192.546 149.942C205.734 144.6 215.037 131.669 215.037 116.564V65.5641C215.037 50.3684 205.621 37.3734 192.306 32.0911C190.279 31.2867 188.994 29.1414 189.737 27.0903C195.397 11.453 210.378 0.278951 227.969 0.278931Z"/></svg></a>
-    <a class="contact" href="mailto:support@polysocial.cc" title="support@polysocial.cc">Contact</a>
+    <a class="contact" href="contact.html">Contact</a>
   </nav>
 </header>
 <main>
@@ -422,13 +411,7 @@ header{z-index:4}
       <div>
         <p class="label">For any online brand</p>
         <h2 aria-label="Stay in conversation with all of your customers all the time."><span aria-hidden="true"><span>Stay in conversation</span></span><span aria-hidden="true"><span>with all of&nbsp;</span></span><span aria-hidden="true"><span>your customers</span></span><span aria-hidden="true"><span>all the time.</span></span></h2>
-        <div class="join">
-          <button class="enter" type="button">Join the waitlist</button>
-          <form class="mail" novalidate>
-            <div class="field"><input id="waitlist-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" aria-describedby="waitlist-note"><button>Join</button></div>
-            <p class="note" id="waitlist-note" role="status"></p>
-          </form>
-        </div>
+        <a class="enter" href="waitlist.html">Join the waitlist</a>
       </div>
     </div>
   </section>
@@ -462,6 +445,10 @@ header{z-index:4}
         <p>A short line about this article goes here.</p>
       </a></li>
     </ul>
+  </section>
+
+  <section class="video" aria-label="Video">
+    <div class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z"/></svg></div>
   </section>
 </main>
 <footer>
@@ -563,7 +550,7 @@ header{z-index:4}
 <script>
 // Give the bar the colours of the section behind it. Sheets overlap, so the last one in the page wins.
 {
-  const bar = document.querySelector('header'), looks = [['.stripe', 'over'], ['.poly', 'over'], ['.brands', 'coral'], ['.essay', 'white'], ['footer', 'white']].map(([q, look]) => [document.querySelector(q), look]), behind = new Set();
+  const bar = document.querySelector('header'), looks = [['.stripe', 'over'], ['.poly', 'over'], ['.brands', 'coral'], ['.essay', 'white'], ['.video', 'white'], ['footer', 'white']].map(([q, look]) => [document.querySelector(q), look]), behind = new Set();
   let watch;
   const setup = () => {
     watch?.disconnect();
@@ -792,14 +779,10 @@ header{z-index:4}
 }
 </script>
 <script>
-// The end of the page: a paragraph read by scrolling, then two sheets that slide over it, coral for brands and white for the essay.
-// The waitlist button on the coral sheet opens the email field.
+// The end of the page: a paragraph read by scrolling, then two sheets that slide over it, coral for brands and white for the articles.
 {
-  // Where sign-ups are posted, as JSON { email }. Empty until that is decided: the form then says so and saves nothing.
-  const WAITLIST_URL = '';
-
   const $ = q => document.querySelector(q);
-  const main = $('main'), section = $('.poly'), brands = $('.brands'), essay = $('.essay'), parts = [...document.querySelectorAll('.part')], join = $('.join'), form = $('.mail'), field = $('.mail input'), note = $('.note'), send = $('.field button');
+  const main = $('main'), section = $('.poly'), brands = $('.brands'), essay = $('.essay'), parts = [...document.querySelectorAll('.part')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Words and pictures light up in order, so give each its number within its part.
@@ -838,27 +821,11 @@ header{z-index:4}
   still.addEventListener('change', mode);
   addEventListener('scroll', () => { if (!still.matches) read(); }, { passive: true });
   addEventListener('resize', mode);
-
-  $('.enter').addEventListener('click', () => { join.classList.add('typing'); field.focus({ preventScroll: true }); });
-  field.addEventListener('input', () => { note.textContent = ''; });
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = field.value.trim();
-    if (!email || !field.checkValidity()) { note.textContent = 'Please check your email address.'; field.focus({ preventScroll: true }); return; }
-    if (!WAITLIST_URL) { note.textContent = 'Sign-ups aren’t open yet, so nothing was saved.'; return; }
-    send.disabled = true;
-    try {
-      const reply = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email }) });
-      if (!reply.ok) throw reply;
-      join.classList.add('sent');
-      note.textContent = 'You’re on the list.';
-      field.value = '';
-    } catch {
-      note.textContent = 'That didn’t go through. Please try again.';
-    }
-    send.disabled = false;
-  });
 }
+
+// The video under the articles. Put its YouTube id here, the part after "v=" in the link. Until then the box is a grey placeholder.
+const VIDEO_ID = '';
+if (VIDEO_ID) document.querySelector('.screen').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 </script>
 </body>
 </html>
