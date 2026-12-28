@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header and stays there while the next section scrolls. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout in a shopping bag, under the headline Shopping for yourself. Last, the bag flips into an AI assistant chat and the button becomes a dot that plugs in as the Truth connector, under the headline AI shopping for you. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -56,22 +56,23 @@ h1{white-space:nowrap}
 /* The way in: a dot becomes the "Check the truth" button, the button becomes a stripe,
    and the stripe rises to sit under the bar, where it stays for the rest of this section. */
 .how{position:relative}
-.scene{height:170vh;height:170svh} /* the extra height holds the button before it opens */
+.scene{height:470vh;height:470svh} /* the extra height is the scroll distance between the stops in the script */
 .pin{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(32px,7vh,72px);height:100vh;height:100svh;padding:var(--bar) 0 16px;overflow:hidden}
 .spot{flex:none;height:2em;font-size:var(--big)} /* where the button sits under the sentence */
 .say{max-width:12.4em;padding-inline:16px;text-wrap:balance}
 /* .dock sits under the bar and is moved down to .spot by the script. Inside it, .check is
    always a full-width stripe, clipped to the dot and the button; .shade is the button's shadow.
    Colour, white label, avatar and divider come from trust-api-prototype. */
-.dock{--h:1.52em;--face:1.04em;--inset:.24em;position:sticky;top:var(--bar);z-index:1;display:grid;place-items:center;height:2em;margin:var(--bar) 0 calc(-2em - var(--bar));font-size:var(--big);pointer-events:none;transition:scale .35s var(--ease)}
+.dock{--h:1.52em;--face:1.04em;--inset:.24em;position:absolute;inset:var(--bar) 0 auto;z-index:1;display:grid;place-items:center;height:2em;font-size:var(--big);pointer-events:none;transition:scale .35s var(--ease)}
 .dock:has(.ask:active){scale:.98;transition-duration:.1s}
 .dock>*,.check>*{grid-area:1/1}
 .shade{width:0;height:var(--h);border-radius:9em;box-shadow:0 .05em .1em -.02em rgba(122,48,30,.16),0 .24em .42em -.16em rgba(122,48,30,.34);opacity:0}
 .check{display:grid;place-items:center;width:100%;height:100%;background:var(--coral);color:#fff;pointer-events:auto;transition:background-color .3s}
-.check h2,.ask{white-space:pre}
+.roll{white-space:pre}
 /* The avatar sits the same distance from the top, bottom and round end of the button. */
 .ask{position:relative;visibility:hidden;display:flex;align-items:center;gap:.17em;height:var(--h);padding:0 .44em 0 var(--inset);border:0;border-radius:9em;background:none;color:inherit;font:500 1em/1.12 Geist,system-ui,sans-serif;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ask::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -1.5px 0 rgba(122,48,30,.14);opacity:var(--settled,0);pointer-events:none}
+.open .ask{pointer-events:none}
 .ask:focus-visible{outline:3px solid #fff;outline-offset:-9px;border-radius:9em}
 @media(hover:hover){.check:not(.open):has(.ask:hover){background:#f9623f}}
 .face{position:relative;flex:none;width:var(--face);height:var(--face);border-radius:50%;background:#4d83ce;box-shadow:0 0 0 .04em rgba(255,255,255,.9);overflow:hidden}
@@ -84,14 +85,92 @@ h1{white-space:nowrap}
 .roll span{display:inline-block}
 .tick{visibility:hidden;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* Placeholder until the next section is designed. */
-.next{padding:calc(var(--bar) + 2 * var(--big) + 16px) 16px 16px}
-.next p{display:grid;place-items:center;height:110vh;height:110svh;border-radius:32px;background:#ececec;color:#a3a3a3;font-size:var(--big);font-weight:500;line-height:1.12;letter-spacing:-.04em}
+/* Three cards under the stripe. Phones and tablets show one at a time and flip through them. */
+.cards{position:absolute;inset:calc(var(--bar) + 2 * var(--big)) 0 0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:4px;justify-content:center;align-content:center;padding:16px 16px 4px;perspective:1400px;pointer-events:none}
+.card{grid-area:1/1;place-self:center;visibility:hidden;container-type:size;width:100%;max-width:440px;height:100%;max-height:560px;border-radius:32px;background:#fff;box-shadow:0 1px 2px rgba(22,22,22,.04),0 28px 56px -32px rgba(22,22,22,.18);pointer-events:auto;touch-action:pan-y}
+.in{display:flex;flex-direction:column;gap:clamp(16px,7cqh,36px);height:100%;padding:clamp(20px,7cqw,32px)}
+.words{text-wrap:balance}
+h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spacing:-.035em}
+.words p{margin-top:.6em;color:#6a6a6a;font-size:clamp(15px,4.3cqw,17px);line-height:1.45;text-wrap:pretty}
+.art{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+.box{position:relative;width:min(100cqw,100cqh);aspect-ratio:1}
+@container (min-aspect-ratio:3/2){.in{flex-direction:row;align-items:center;padding:16px 28px}.words{flex:1.5}h3{font-size:22px}.words p{font-size:14px}.art{height:100%}.talk{font-size:12px;gap:6px}.talk svg{width:30px}}
+.dots{grid-row:2;display:flex;justify-content:center;visibility:hidden;pointer-events:auto}
+.dots button{width:32px;height:32px;padding:12px;border:0;background:none;cursor:pointer}
+.dots button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#cbcbcb;transition:background-color .3s,scale .3s var(--ease)}
+.dots [aria-current=true]::before{background:var(--ink);scale:1.25}
+.tag{position:absolute;left:50%;bottom:2%;padding:.4em .85em;border-radius:9em;background:var(--ink);color:#fff;font-size:clamp(13px,5.4cqmin,17px);font-weight:500;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+
+/* Small motions inside a card, played when it turns to face you (.live). */
+.pop{opacity:0;scale:.6;transition:scale .7s var(--ease),opacity .3s,translate .9s var(--ease);transition-delay:calc(var(--n,0) * 110ms)}
+.live .pop{opacity:1;scale:1}
+.tag.pop{translate:-50% 0}
+.ring{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;fill:none;stroke-width:2.6}
+.ring circle:first-child{stroke:#ececec}
+.ring circle:last-child{stroke:var(--coral);stroke-linecap:round;stroke-dasharray:0 1;transition:stroke-dasharray 1.3s var(--ease) .15s}
+.live .ring circle:last-child{stroke-dasharray:.87 1}
+.shoe{position:absolute;left:14%;top:27%;width:72%}
+.past{position:absolute;display:grid;place-items:center;width:27%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #ececec,0 10px 20px -10px rgba(22,22,22,.2)}
+.past img{width:74%}
+.past:nth-of-type(1){left:-3%;top:4%}.past:nth-of-type(2){right:-3%;top:4%}
+.talk{display:grid;gap:clamp(6px,5cqh,16px);width:100%;max-width:340px;font-size:clamp(14px,4.9cqw,16px);line-height:1.3}
+.talk div{display:flex;align-items:center;gap:10px;transform-origin:0 50%}
+.talk div:nth-child(2){flex-direction:row-reverse;transform-origin:100% 50%}
+.talk svg{flex:none;width:clamp(36px,20cqh,56px);aspect-ratio:1;border-radius:50%}
+.talk span{padding:.62em .95em;border-radius:1.25em;background:#f3f3f3}
+.pair{position:absolute;top:14%;width:60%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px #fff;overflow:hidden}
+.pair img{display:block;width:100%;height:100%}
+.pair:nth-child(1){left:-2%;translate:-22% 0}.pair:nth-child(2){right:-2%;translate:22% 0}
+.live .pair{translate:0 0}
+
+/* Two ways to use it: the button in a shopping bag, the connector in an assistant.
+   The bag and the assistant are two faces of one panel, which flips between them. */
+.ways{position:absolute;inset:var(--bar) 0 0;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);justify-items:center;padding:clamp(12px,4svh,44px) 16px clamp(16px,3svh,32px);pointer-events:none}
+.ways>h2,.ways>p{grid-column:1;visibility:hidden}
+.ways>h2{grid-row:1;max-width:100%}
+@media(max-width:899px) and (orientation:portrait){.ways .roll{display:block;width:fit-content;margin-inline:auto}} /* both headlines on two lines */
+.ways>p{grid-row:2;margin-top:.45em;color:#6a6a6a;font-size:clamp(17px,2.1vw,26px);line-height:1.3;letter-spacing:-.02em;text-align:center;text-wrap:balance}
+.panel{grid-row:3;align-self:center;position:relative;width:min(100%,460px);height:min(100% - 20px,440px);margin-top:20px;visibility:hidden}
+.side{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:clamp(18px,5.6%,24px);border-radius:32px;background:#fff;box-shadow:0 1px 2px rgba(22,22,22,.04),0 28px 56px -32px rgba(22,22,22,.18);font-size:clamp(16px,1.3vw,18px);line-height:1.35}
+.side small{display:block;color:#6a6a6a;font-size:.875em}
+.side b{font-weight:500}
+.item,.sum,.link{display:flex;align-items:center;gap:14px}
+.item>:last-child,.sum>:last-child,.link>:last-child{margin-left:auto}
+.item span:first-child{display:grid;place-items:center;flex:none;width:clamp(64px,27%,120px);aspect-ratio:1;border-radius:20px;background:#f3f3f3}
+.item img{width:80%}
+.sum{padding-top:14px;border-top:1px solid #ececec}
+.pay{display:grid;gap:10px}
+.slot-button{aspect-ratio:var(--shape,5.4);border-radius:9em;box-shadow:inset 0 0 0 1.5px #e2e2e2}
+.go{display:grid;place-items:center;height:52px;border-radius:9em;background:var(--ink);color:#fff;font-weight:500}
+.chat{max-width:84%;padding:.7em 1em;border-radius:1.3em;background:#f3f3f3}
+.chat.me{align-self:flex-end;background:var(--ink);color:#fff}
+.link{padding:12px 16px 12px 12px;border-radius:9em;box-shadow:inset 0 0 0 1.5px #e2e2e2}
+.socket{flex:none;width:52px;height:52px;border-radius:50%;background:#f3f3f3}
+.side .state{display:grid}
+.state>*{grid-area:1/1;transition:opacity .3s}
+.state>:last-child,.live .state>:first-child{opacity:0}
+.live .state>:last-child{opacity:1}
+.switch{width:46px;height:28px;padding:3px;border-radius:9em;background:#dcdcdc;transition:background-color .3s}
+.switch::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .5s var(--ease)}
+.live .switch{background:var(--coral)}
+.live .switch::before{transform:translateX(18px)}
+.reply{transform-origin:0 100%}
+@media(max-height:480px) and (orientation:landscape){
+  .ways{grid-template:1fr auto auto 1fr/1.1fr 1fr;column-gap:24px;padding:8px 24px 14px}
+  .ways>h2{grid-row:2}.ways>p{grid-row:3}
+  .panel{grid-area:1/2/-1/3;height:100%;margin:0;width:min(100%,360px)}
+  .side{gap:6px;padding:14px 18px;font-size:14px;border-radius:26px}.side small{font-size:12px}
+  .item span:first-child{width:52px;border-radius:14px}.sum{padding-top:8px}.go{height:44px}.pay{gap:8px}
+  .link{padding:8px 14px 8px 8px}.socket{width:42px;height:42px}
+  .card{max-width:640px}
+}
 
 /* Keeps the promise on one line from here up. */
 @media(min-width:900px){:root{--big:min(8.2vw,116px,(100vh - 108px)/5.4)}
-.dock{--h:1.76em;--face:1.24em;--inset:.26em}.ask{gap:.24em;padding-right:.6em}}
-@media(prefers-reduced-motion:reduce){.line,header{animation:none}.contact,.dock,.check{transition:none}.lids{animation:none}}
+.dock{--h:1.76em;--face:1.24em;--inset:.26em}.ask{gap:.24em;padding-right:.6em}
+/* Room for all three cards at once. */
+.scene{height:350vh;height:350svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
+@media(prefers-reduced-motion:reduce){.line,header{animation:none}.contact,.dock,.check,.pop,.ring circle:last-child{transition:none!important}.lids{animation:none}}
 </style>
 </head>
 <body>
@@ -116,21 +195,76 @@ h1{white-space:nowrap}
   </section>
 
   <section class="how">
-    <div class="dock">
-      <div class="shade"></div>
-      <div class="check">
-        <h2 aria-label="This is how"><span class="roll" aria-hidden="true">This is how</span></h2>
-        <button class="ask" type="button" aria-label="Check the truth"><span class="face"><span class="head"><img src="img/avatar.webp" alt=""><svg class="lids" viewBox="0 0 400 400"><g fill="#f9e4cd"><ellipse cx="195" cy="199" rx="19" ry="26"/><ellipse cx="279" cy="187" rx="16" ry="26"/></g><path d="M181 203q14 9 28 0M267 191q12 8 23-1" fill="none" stroke="#1b1c26" stroke-width="7" stroke-linecap="round"/></svg></span></span><span class="rule"></span><span class="roll" aria-hidden="true">Check the truth</span></button>
-        <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7" pathLength="1"/></svg>
-      </div>
-    </div>
     <div class="scene">
       <div class="pin">
+        <div class="dock">
+          <div class="shade"></div>
+          <div class="check">
+            <h2 aria-label="This is how"><span class="roll" aria-hidden="true">This is how</span></h2>
+            <button class="ask" type="button" aria-label="Check the truth"><span class="face"><span class="head"><img src="img/avatar.webp" alt=""><svg class="lids" viewBox="0 0 400 400"><g fill="#f9e4cd"><ellipse cx="195" cy="199" rx="19" ry="26"/><ellipse cx="279" cy="187" rx="16" ry="26"/></g><path d="M181 203q14 9 28 0M267 191q12 8 23-1" fill="none" stroke="#1b1c26" stroke-width="7" stroke-linecap="round"/></svg></span></span><span class="rule"></span><span class="roll" aria-hidden="true">Check the truth</span></button>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7" pathLength="1"/></svg>
+          </div>
+        </div>
         <p class="say">We will show you the truth about every product in the way you want.</p>
         <div class="spot"></div>
+        <div class="cards">
+          <article class="card"><div class="in">
+            <div class="words">
+              <h3>Is it your taste?</h3>
+              <p>We compare it with everything you have bought before and show you how well it matches.</p>
+            </div>
+            <div class="art" aria-hidden="true"><div class="box">
+              <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="45" pathLength="1"/></svg>
+              <img class="shoe" src="img/cards/shoe.webp" alt="">
+              <span class="past pop" style="--n:3"><img src="img/cards/past-1.webp" alt=""></span>
+              <span class="past pop" style="--n:4"><img src="img/cards/past-2.webp" alt=""></span>
+              <b class="tag pop" style="--n:6">87% match</b>
+            </div></div>
+          </div></article>
+          <article class="card"><div class="in">
+            <div class="words">
+              <h3>Did it work for your friends?</h3>
+              <p>See how this brand has treated the people closest to you.</p>
+            </div>
+            <div class="art" aria-hidden="true"><div class="talk">
+              <div class="pop" style="--n:1"><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#ffd9a8" d="M0 0h56v56H0z"/><path fill="#2c2a33" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M11 45c-3-14-2-37 17-37s20 23 17 37z"/><path fill="#5b7f6a" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M12 58c0-11 7-16 16-16s16 5 16 16z"/><path fill="#f3cda9" stroke="#1b1c26" stroke-width="1.6" d="M15 27c0-9 6-14 13-14s13 5 13 14-6 14-13 14-13-5-13-14z"/><path fill="#2c2a33" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M14 27c1-9 6-16 14-16 9 0 14 7 14 16-5-1-9-4-11-8-3 5-10 8-17 8z"/><g fill="#1b1c26"><ellipse cx="24" cy="29" rx="1.8" ry="2.7"/><ellipse cx="34" cy="29" rx="1.8" ry="2.7"/></g><path fill="none" stroke="#1b1c26" stroke-width="1.6" stroke-linecap="round" d="M26 35q3.500 2.600 7 0"/></svg><span>Still my favourite pair.</span></div>
+              <div class="pop" style="--n:3"><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#bfe0d2" d="M0 0h56v56H0z"/><path fill="#f3f0ea" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M12 58c0-11 7-16 16-16s16 5 16 16z"/><path fill="#8d5a3c" stroke="#1b1c26" stroke-width="1.6" d="M15 27c0-9 6-14 13-14s13 5 13 14-6 14-13 14-13-5-13-14z"/><path fill="#1f1d24" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M14 25c-2-10 5-16 14-16s16 6 14 16c-3-3-5-5-6-7-5 2-11 2-16 0-1 2-3 4-6 7z"/><g fill="#1b1c26"><ellipse cx="24" cy="29" rx="1.8" ry="2.7"/><ellipse cx="34" cy="29" rx="1.8" ry="2.7"/></g><path fill="none" stroke="#1b1c26" stroke-width="1.6" stroke-linecap="round" d="M26 35q3.500 2.600 7 0"/></svg><span>Mine ran a bit small.</span></div>
+              <div class="pop" style="--n:5"><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#d9d3f2" d="M0 0h56v56H0z"/><path fill="#2f3440" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M12 58c0-11 7-16 16-16s16 5 16 16z"/><path fill="#f8dfc6" stroke="#1b1c26" stroke-width="1.6" d="M15 27c0-9 6-14 13-14s13 5 13 14-6 14-13 14-13-5-13-14z"/><path fill="#b5653a" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M14 26c-3-8 1-13 5-14 2-5 15-6 18 0 5 1 8 7 5 14-2-2-3-4-4-6-7 1-13-1-16-4-2 4-5 6-8 10z"/><path fill="none" stroke="#1b1c26" stroke-width="1.300" d="M19.500 29a4.500 4.500 0 1 0 9 0a4.500 4.500 0 1 0-9 0M29.500 29a4.500 4.500 0 1 0 9 0a4.500 4.500 0 1 0-9 0"/><g fill="#1b1c26"><ellipse cx="24" cy="29" rx="1.8" ry="2.7"/><ellipse cx="34" cy="29" rx="1.8" ry="2.7"/></g><path fill="none" stroke="#1b1c26" stroke-width="1.6" stroke-linecap="round" d="M26 35q3.500 2.600 7 0"/></svg><span>Easy refund, no fuss.</span></div>
+            </div></div>
+          </div></article>
+          <article class="card"><div class="in">
+            <div class="words">
+              <h3>What do your taste twins say?</h3>
+              <p>Hear from people who love the same things you do and have already bought from this brand.</p>
+            </div>
+            <div class="art" aria-hidden="true"><div class="box">
+              <span class="pair pop"><img src="img/avatar.webp" alt=""></span>
+              <span class="pair pop"><img src="img/cards/twin.webp" alt=""></span>
+              <b class="tag pop" style="--n:5">Same taste</b>
+            </div></div>
+          </div></article>
+          <div class="dots"><button type="button" aria-label="Card 1 of 3"></button><button type="button" aria-label="Card 2 of 3"></button><button type="button" aria-label="Card 3 of 3"></button></div>
+        </div>
+        <div class="ways">
+          <h2 aria-label="Shopping for yourself?"><span class="roll" aria-hidden="true">Shopping</span> <span class="roll" aria-hidden="true">for yourself?</span></h2>
+          <p>Find the Truth button before checkout.</p>
+          <h2 aria-label="AI shopping for you?"><span class="roll" aria-hidden="true">AI shopping</span> <span class="roll" aria-hidden="true">for you?</span></h2>
+          <p>Connect the Truth connector before it buys.</p>
+          <div class="panel" aria-hidden="true">
+            <div class="side">
+              <div class="item"><span><img src="img/cards/shoe.webp" alt=""></span><span><b>Blue knit runner</b><small>Size 42</small></span><b>$118</b></div>
+              <div class="sum"><span>Total</span><b>$118</b></div>
+              <div class="pay"><div class="slot-button"></div><div class="go">Checkout</div></div>
+            </div>
+            <div class="side">
+              <div class="chat me">Find me a pair of running shoes.</div>
+              <div class="link"><span class="socket"></span><span><b>Truth</b><small class="state"><span>Not connected</span><span>Connected</span></small></span><span class="switch"></span></div>
+              <div class="chat reply pop" style="--n:4">I checked the truth first. This pair is an 87% match, and your friend still loves theirs.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="next"><p>Next section</p></div>
   </section>
 </main>
 <script>
@@ -220,14 +354,18 @@ h1{white-space:nowrap}
   setup();
   addEventListener('resize', setup);
 }
-// Dot -> tick -> "Check the truth" -> "This is how" stripe -> up under the bar.
+// Dot -> tick -> "Check the truth" -> "This is how" stripe -> up under the bar -> three cards
+// -> back to a button, above Checkout -> a dot, plugged into the assistant.
 // Scrolling picks which stop to head for; the motion between stops runs on its own clock,
 // forwards or backwards, so it can be interrupted at any point.
 {
-  const HIDDEN = 0, BUTTON = 2, STRIPE = 4; // stops, in seconds
+  const HIDDEN = 0, BUTTON = 2, STRIPE = 4.7, BAG = 6.8, ASSISTANT = 9.1; // stops, in seconds
   const $ = q => document.querySelector(q);
   const section = $('.how'), dock = $('.dock'), shade = $('.shade'), check = $('.check'), ask = $('.ask'), title = $('.check h2'), say = $('.say'), spot = $('.spot'), tick = $('.tick'), face = $('.face'), head = $('.head'), rule = $('.rule'), mark = $('.tick path');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const deck = $('.cards'), cards = [...document.querySelectorAll('.card')], dots = $('.dots');
+  const wide = matchMedia('(min-width: 900px)'); // all cards at once; below that, one at a time
+  const FIRST = .55, EACH = .6, FLIP = .7;       // screens of scroll to card 1, then per card; seconds per flip
 
   const part = (t, from, length) => Math.min(1, Math.max(0, (t - from) / length));
   const mix = (a, b, k) => a + (b - a) * k;
@@ -236,28 +374,43 @@ h1{white-space:nowrap}
   const spring = (t, damping, speed) => t <= 0 ? 0
     : 1 - Math.exp(-damping * t) * (Math.cos(speed * t) + damping / speed * Math.sin(speed * t));
 
-  const letters = el => {
-    const roll = el.querySelector('.roll');
+  const letters = el => [...el.querySelectorAll('.roll')].flatMap(roll => {
     roll.replaceChildren(...[...roll.textContent].map(c => Object.assign(document.createElement('span'), { textContent: c })));
     return [...roll.children];
+  });
+  // Letters roll in from below at one time and out at the top at another.
+  const roll = (els, t, enter, exit) => {
+    els.forEach((el, i) => {
+      const y = 1 - out(part(t, enter + i * .026, .65)) - out(part(t, exit + i * .012, .5));
+      el.style.transform = `translateY(${(y * 130).toFixed(2)}%)`;
+    });
+    return t > enter && t < exit + .5 + els.length * .012;
   };
   const askLetters = letters(ask), titleLetters = letters(title);
+  const ways = $('.ways'), panel = $('.panel'), [bag, assistant] = document.querySelectorAll('.side');
+  const lines = [...document.querySelectorAll('.ways>h2')].map(el => ({ el, letters: letters(el) })), notes = document.querySelectorAll('.ways>p');
 
+  let turned = 0, card = 0; // the card on show and the one to turn to
+  const pin = $('.pin'), slot = $('.slot-button'), socket = $('.socket');
+  let inBag, inChat; // resting places inside the panel
   let width, height, tall, button, drop, time = 0, stop = HIDDEN, last = 0, running = false;
   // The button leans towards the pointer on a spring; the avatar turns with it.
   const pull = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
 
   function draw() {
-    const t = time, u = t - BUTTON;
+    const t = time, u = t - BUTTON, v = t - STRIPE, w = t - BAG;
 
     // Shape: dot, then button, then past both edges so the round ends leave the screen.
     const stretch = spring(t - .82, 8.5, 9);
     const open = inOut(part(u, .24, .95));
-    const w = mix(mix(tall, button, stretch), width + height, open);
-    const side = (width - w) / 2;
-    const edge = (height - tall) / 2 * (1 - open); // the button is a little slimmer than the stripe
-    check.style.clipPath = open === 1 ? 'none' : `inset(${edge.toFixed(2)}px ${side.toFixed(2)}px round ${height / 2}px)`;
-    const settled = part(t, 1.35, .5) * (1 - part(u, 0, .22));
+    const shut = inOut(part(v, .3, .85)); // back to a button
+    const wideOpen = open * (1 - shut);
+    const dot = inOut(part(w, .22, .6));  // and to a dot again
+    const long = mix(mix(mix(tall, button, stretch), tall, dot), width + height, wideOpen);
+    const side = (width - long) / 2;
+    const edge = (height - tall) / 2 * (1 - wideOpen); // the button is a little slimmer than the stripe
+    check.style.clipPath = wideOpen === 1 ? 'none' : `inset(${edge.toFixed(2)}px ${side.toFixed(2)}px round ${height / 2}px)`;
+    const settled = part(t, 1.35, .5) * (1 - part(u, 0, .22)) + part(v, 1.2, .4) * (1 - part(w, 0, .22));
     ask.style.setProperty('--settled', settled.toFixed(3));
     shade.style.opacity = settled.toFixed(3);
 
@@ -268,48 +421,81 @@ h1{white-space:nowrap}
     // Pop in from below, then a small press before it opens.
     const pop = spring(t, 9, 13);
     const press = Math.sin(Math.PI * part(u, 0, .42)) * .06;
-    dock.style.transform = `translate(${(pull.x * (1 - open)).toFixed(2)}px,${(drop * (1 - rise) + (1 - pop) * height * .7 + pull.y * (1 - open)).toFixed(2)}px) scale(${Math.max(0, pop * (1 - press * (1 - open))).toFixed(4)})`;
+    // Then it travels: down to its place in the bag, and across to the socket in the assistant.
+    const down = inOut(part(v, .45, .95)), over = inOut(part(w, .5, .9)), hop = Math.sin(Math.PI * part(w, .1, 1.3));
+    const to = k => mix(mix(0, inBag[k], down), inChat[k], over);
+    const size = mix(mix(1, inBag.size, down), inChat.size, over) * (1 + hop * .35);
+    const x = pull.x * (1 - open) + to('x'), y = drop * (1 - rise) + (1 - pop) * height * .7 + pull.y * (1 - open) + to('y') - hop * 46;
+    dock.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${Math.max(0, pop * size * (1 - press * (1 - open))).toFixed(4)})`;
     dock.style.visibility = t > 0 ? 'visible' : 'hidden';
 
     // Tick draws itself, then makes room for the words.
-    const drawn = inOut(part(t, .26, .36)), gone = inOut(part(t, .78, .24));
+    const again = inOut(part(w, .62, .4)); // the dot gets its tick back
+    const drawn = w > 0 ? again : inOut(part(t, .26, .36)), gone = w > 0 ? 0 : inOut(part(t, .78, .24));
     mark.style.strokeDasharray = `${drawn.toFixed(4)} 2`;
     tick.style.visibility = drawn > 0 && gone < 1 ? 'visible' : 'hidden';
     tick.style.opacity = 1 - gone;
     tick.style.transform = `scale(${mix(1, .5, gone).toFixed(3)})`;
 
     // The avatar pops in, looks up from below, and leaves with the words.
-    const leave = inOut(part(u, .2, .34));
+    const leave = inOut(part(u, .2, .34)) - spring(v - .85, 9, 12) + inOut(part(w, .1, .3));
     face.style.transform = `scale(${Math.max(0, spring(t - .9, 9, 12) * (1 - leave)).toFixed(4)})`;
     head.style.transform = `translate(${(pull.x / tall * 45).toFixed(2)}%,${((1 - spring(t - 1.02, 8, 10)) * 100 + pull.y / tall * 45).toFixed(2)}%)`;
     rule.style.transform = `scaleY(${(out(part(t, 1.05, .5)) * (1 - leave)).toFixed(3)})`;
 
-    askLetters.forEach((el, i) => {
-      const y = 1 - out(part(t, 1 + i * .024, .6)) - out(part(u, .22 + i * .012, .5));
-      el.style.transform = `translateY(${(y * 130).toFixed(2)}%)`;
-    });
-    titleLetters.forEach((el, i) => {
-      el.style.transform = `translateY(${((1 - out(part(u, .42 + i * .032, .75))) * 130).toFixed(2)}%)`;
-    });
+    if (v < .6) roll(askLetters, t, 1, BUTTON + .22); else roll(askLetters, v, .85, BAG - STRIPE + .06);
+    title.style.visibility = roll(titleLetters, u, .42, STRIPE - BUTTON + .05) ? 'visible' : 'hidden';
     check.classList.toggle('open', u > 0);
     if (u > 0) pull.tx = pull.ty = 0;
-    ask.style.visibility = t > .82 && u < .95 ? 'visible' : 'hidden';
-    title.style.visibility = u > .4 ? 'visible' : 'hidden';
+    // Cards rise from below the screen. When only one fits, they flip like a page being turned.
+    const whole = Math.floor(turned), turn = whole + inOut(turned - whole);
+    cards.forEach((el, i) => {
+      const up = spring(u - 1.2 - (wide.matches ? i * .12 : 0), 7, 6);
+      const away = wide.matches ? 0 : i - turn;
+      const lift = 1 - Math.sin(Math.PI * Math.min(1, Math.abs(away))) * .08;
+      const off = part(v, wide.matches ? i * .07 : 0, .55) ** 3; // drops away, picking up speed
+      el.style.visibility = u > 1.2 && off < 1 && Math.abs(away) < .5 ? 'visible' : 'hidden';
+      el.style.transform = `translateY(${((1 - up + off) * (deck.clientHeight + 40)).toFixed(1)}px) rotateY(${(away * 180).toFixed(2)}deg) scale(${lift.toFixed(4)})`;
+      el.classList.toggle('live', u > 1.55 + (wide.matches ? i * .12 : 0) && v < .6 && Math.abs(away) < .3);
+    });
+    dots.style.visibility = u > 1.8 && v <= 0 ? 'visible' : 'hidden';
+    [...dots.children].forEach((el, i) => el.setAttribute('aria-current', i === Math.round(turn)));
+
+    // Two headlines share one place; the panel under them turns over between them.
+    lines.forEach(({ el, letters }, i) => {
+      const enter = i ? BAG - STRIPE + .35 : .84, exit = i ? 1e3 : BAG - STRIPE + .05;
+      el.style.visibility = roll(letters, v, enter, exit) ? 'visible' : 'hidden';
+      const seen = out(part(v, enter + .4, .6)) * (1 - part(v, exit, .25));
+      notes[i].style.visibility = seen > 0 ? 'visible' : 'hidden';
+      notes[i].style.opacity = seen.toFixed(3);
+      notes[i].style.transform = `translateY(${((1 - out(part(v, enter + .4, .6))) * 14).toFixed(2)}px)`;
+    });
+    const arrive = spring(v - .66, 8, 6), over180 = inOut(part(w, .12, 1.05)) * 180;
+    const give = Math.sin(Math.PI * part(v, 1.3, .3)) + Math.sin(Math.PI * part(w, 1.3, .3)); // a nudge as it lands
+    panel.style.visibility = 'hidden';
+    panel.style.transform = `perspective(1400px) translateY(${((1 - arrive) * (ways.clientHeight - panel.offsetTop + 60) + give * 5).toFixed(2)}px) rotateY(${(over180 < 90 ? over180 : over180 - 180).toFixed(2)}deg) scale(${(1 - Math.sin(over180 / 180 * Math.PI) * .07).toFixed(4)})`;
+    bag.style.visibility = v > .66 && over180 < 90 ? 'visible' : 'hidden';
+    assistant.style.visibility = over180 >= 90 ? 'visible' : 'hidden';
+    assistant.classList.toggle('live', w > 1.4);
+
+    ask.style.visibility = (t > .82 && u < .95) || (v > .7 && w < .75) ? 'visible' : 'hidden';
   }
 
   function run(now) {
     const dt = Math.min(Math.max(now - last, 0), 64) / 1000; // a frame can be stamped before it was asked for
     last = now;
     // Backwards is quicker, and so is catching up after a fast scroll.
-    const step = dt * (stop < time ? 2.2 : stop === STRIPE && time < BUTTON ? 1.5 : 1);
+    const far = Math.abs(stop - time) > 3;
+    const step = dt * (stop < time ? (far ? 4 : 2) : far ? 1.8 : 1);
     time = stop > time ? Math.min(stop, time + step) : Math.max(stop, time - step);
     for (let i = 0; i < 4; i++) for (const a of ['x', 'y']) { // small steps keep the spring stable
       pull['v' + a] += ((pull['t' + a] - pull[a]) * 170 - pull['v' + a] * 17) * dt / 4;
       pull[a] += pull['v' + a] * dt / 4;
     }
+    turned = card > turned ? Math.min(card, turned + dt / FLIP) : Math.max(card, turned - dt / FLIP);
     const leaning = Math.abs(pull.vx) + Math.abs(pull.vy) + Math.abs(pull.tx - pull.x) + Math.abs(pull.ty - pull.y) > .05;
     draw();
-    running = time !== stop || leaning;
+    running = time !== stop || turned !== card || leaning;
     if (running) requestAnimationFrame(run);
   }
 
@@ -319,9 +505,11 @@ h1{white-space:nowrap}
 
   function choose() {
     const top = section.getBoundingClientRect().top / innerHeight;
-    stop = top < -.4 ? STRIPE : top < .3 ? BUTTON : HIDDEN;
-    if (still.matches) { time = stop; draw(); }
-    else if (time !== stop) wake();
+    const last = FIRST + (wide.matches ? 0 : 2 * EACH); // the last card's place
+    stop = top < -last - 1.35 ? ASSISTANT : top < -last - .6 ? BAG : top < -.4 ? STRIPE : top < .3 ? BUTTON : HIDDEN;
+    card = wide.matches ? 0 : Math.min(2, Math.max(0, Math.round((-top - FIRST) / EACH)));
+    if (still.matches) { time = stop; turned = card; draw(); }
+    else if (time !== stop || turned !== card) wake();
   }
 
   const measure = () => {
@@ -330,13 +518,23 @@ h1{white-space:nowrap}
     tall = ask.offsetHeight;
     button = ask.offsetWidth;
     shade.style.width = `${button}px`;
-    drop = spot.offsetTop - parseFloat(getComputedStyle(dock).top); // from under the bar down to the button
+    // Where the button and the dot have to go, measured from the middle of the stripe.
+    const place = (el, natural) => {
+      let x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+      for (let n = el; n !== pin; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+      return { x: x - width / 2, y: y - dock.offsetTop - height / 2, size: el.offsetHeight / natural };
+    };
+    slot.style.setProperty('--shape', button / tall);
+    inBag = place(slot, tall);
+    inChat = place(socket, tall);
+    drop = spot.offsetTop - dock.offsetTop; // from under the bar down to the button
     draw();
   };
   const sizes = new ResizeObserver(() => { measure(); choose(); });
   sizes.observe(check);
   sizes.observe($('.pin'));
   sizes.observe(say);
+  sizes.observe(panel);
   new ResizeObserver(measure).observe(ask); // the font can arrive late
   measure();
   addEventListener('scroll', choose, { passive: true });
@@ -348,7 +546,18 @@ h1{white-space:nowrap}
     lean(((e.clientX - box.left) / box.width * 2 - 1) * reach, ((e.clientY - box.top) / box.height * 2 - 1) * reach * .7);
   });
   ask.addEventListener('pointerleave', () => lean(0, 0));
-  ask.addEventListener('click', () => scrollTo({ top: section.offsetTop + innerHeight * .55, behavior: still.matches ? 'auto' : 'smooth' }));
+  const show = i => scrollTo({ top: section.offsetTop + innerHeight * (FIRST + EACH * Math.min(2, Math.max(0, i))), behavior: still.matches ? 'auto' : 'smooth' });
+  ask.addEventListener('click', () => show(0));
+  [...dots.children].forEach((el, i) => el.addEventListener('click', () => show(i)));
+
+  // A sideways swipe turns the card too.
+  let from;
+  deck.addEventListener('touchstart', e => { from = e.touches[0]; }, { passive: true });
+  deck.addEventListener('touchend', e => {
+    const to = e.changedTouches[0], x = to.clientX - from.clientX;
+    if (!wide.matches && Math.abs(x) > 40 && Math.abs(x) > 1.5 * Math.abs(to.clientY - from.clientY)) show(card - Math.sign(x));
+  }, { passive: true });
+  wide.addEventListener('change', choose);
 }
 </script>
 </body>

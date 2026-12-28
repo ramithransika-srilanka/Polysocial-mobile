@@ -6,3 +6,5 @@ sofa.webp     "Glam Velvet Sofa" by Eric Chadwick, (c) 2021 Wayfair, LLC. CC BY 
 chair.webp    "Sheen Chair" by Eric Chadwick, Wayfair, LLC, 2020. CC0 1.0
 boombox.webp  "Boom Box" by Microsoft, 2017. CC0 1.0
 bottle.webp   "Water Bottle" by Microsoft, 2017. CC0 1.0
+
+img/cards/shoe.webp, past-1.webp and past-2.webp are the same "Materials Variants Shoe" by Shopify, in three of its colours. CC BY 4.0
