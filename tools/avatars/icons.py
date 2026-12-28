@@ -16,15 +16,23 @@ def heart(x, z, s):
     return np.where(x + z > 1, far, near) * s
 
 def chat():
-    m = mat('chat', '#4a93f0', .32, sss=.06, coat=.4)
-    def f(P):
-        x, y, z = P
-        d = rbox2(x, z, 0, .14, 1.12, .84, .62)
-        tail = cap((x, y * 0, z), (-.55, 0, -.45), (-.86, 0, -.98), .30, .05)
-        return puff(smin(d, tail, .14), y, 0, .42, .30)
-    sdf('bubble', f, m, s=.014)
-    w = mat('dots', '#ffffff', .3, coat=.4)
-    sdf('dots', lambda P: np.minimum.reduce([ell(P, (x, -.42, .16), (.17, .13, .17)) for x in (-.52, 0, .52)]), w, (-.9, -.8, -.3), (.9, 0, .6), .01)
+    """A puffy bubble, light blue at the top and deeper below, with a tail that curls out to the left."""
+    def bend(t): return [(1 - t) ** 2 * a + 2 * t * (1 - t) * b + t * t * c for a, b, c in ((-.42, -.62, -1.12), (-.36, -.92, -1.08))] + [.44 * (1 - t) ** 1.15 + .05]
+    curl = [bend(t) for t in np.linspace(0, 1, 15)]   # x, z, radius
+    def body(P):
+        x, y, z = P; z = z - .16
+        flat = ((np.abs(x) / 1.24) ** 2.7 + (np.abs(z) / .98) ** 2.7) ** (1 / 2.7)
+        d = (np.sqrt(flat ** 2 + (np.abs(y) / .60) ** 2) - 1) * .72
+        tail = np.minimum.reduce([cap((x, y, z + .16), (p[0], 0, p[1]), (q[0], 0, q[1]), p[2], q[2]) for p, q in zip(curl, curl[1:])])
+        return smin(d, tail, .12)
+    top, low = np.array(rgb('#6cc4ff')), np.array(rgb('#2a85ff'))
+    def shade(v):
+        t = np.clip((v[:, 2] + .95) / 2.0, 0, 1)[:, None]; t = t * t * (3 - 2 * t)
+        return low * (1 - t) + top * t
+    sdf('bubble', body, mat('chat', '#ffffff', .30, sss=.05, coat=.35, vc=True), s=.013, colf=shade)
+    xs = (-.57, 0, .57)
+    ys = front(xs, [.16] * 3, body)
+    sdf('dots', lambda P: np.minimum.reduce([ell(P, (x, y + .02, .16), (.205, .13, .205)) for x, y in zip(xs, ys)]), mat('dots', '#ffffff', .35, coat=.3, emit=.22), (-.9, -.9, -.2), (.9, 0, .5), .01)
 
 def twins():
     def one(name, col, cx, cy, cz, s, turn):
@@ -57,7 +65,7 @@ def mask():
         return puff(smax(d, -eye, .06), y, -.25, .17, .13)
     sdf('mask', f, mat('mask', '#ffc247', .32, sss=.06, coat=.45), (-1.6, -1.2, -1.2), (1.6, 1.4, 1.2), .0125)
 
-ICONS = {'chat': (chat, 12, -6), 'twins': (twins, 10, 0), 'verified': (verified, -14, 6), 'mask': (mask, 12, -8)}
+ICONS = {'chat': (chat, 9, -5), 'twins': (twins, 10, 0), 'verified': (verified, -14, 6), 'mask': (mask, 12, -8)}
 
 if __name__ == '__main__':
     size, samples = int(sys.argv[1]), int(sys.argv[2])
