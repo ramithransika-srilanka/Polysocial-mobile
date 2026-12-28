@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Truth by Polysocial</title>
+<meta name="claude:search" content="A one-page philosophical site about trust in online shopping, with essays and blog posts. It introduces Truth API, a check made before checkout, and the conversation economy. White, large grey and black Inter headlines, and a field of moving blue and grey needles.">
+<meta name="description" content="Can I trust this product? The better question is: can I trust it for me? Essays and ideas behind Truth API, by Polysocial.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600 700;font-display:swap;src:url(fonts/inter-latin-600.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#121212;--grey:#717171;--line:#DCDCDC;--band:#F6F6F6;--blue:#1548EB;--edge:clamp(20px,5vw,64px);--gap:clamp(96px,14vw,184px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+canvas{display:block}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,6.3vw,84px)}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h3{font-weight:600;letter-spacing:-.02em;line-height:1.2;font-size:clamp(22px,2.2vw,28px);text-wrap:balance}
+.g{color:var(--grey)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--edge)}
+.sec{padding-block:var(--gap)}
+.lead{color:var(--grey);font-weight:500;font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:34em;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500;font-size:16px;transition:transform .16s cubic-bezier(.23,1,.32,1),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.o{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.78);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+header nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,34px);height:60px;padding-inline:20px;font-weight:500;font-size:15px}
+header a{display:flex;align-items:center;min-height:44px;white-space:nowrap}
+header a:hover{color:var(--blue)}
+header .pill{min-height:34px;padding:0 15px;border:1px solid var(--blue);border-radius:99px;color:var(--blue)}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 60px);display:grid;place-items:center;padding:72px var(--edge) 96px;text-align:center;overflow:hidden}
+.field{position:absolute;inset:0;width:100%;height:100%}
+.hero>div,.hero>p{position:relative}
+.hero h1 span{display:block}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.hero .cap{position:absolute;bottom:22px;left:50%;translate:-50% 0;width:max-content;max-width:calc(100% - 40px);background:#fff;padding:4px 14px;border-radius:99px;color:var(--grey);font-weight:500;font-size:14px;line-height:1.4}
+.cap b{color:var(--blue);font-weight:500}
+
+/* thought */
+.thought{max-width:980px;margin:0 auto;font-weight:600;letter-spacing:-.03em;line-height:1.22;font-size:clamp(30px,4.4vw,56px)}
+.thought p+p{margin-top:.8em}
+.thought i{font-style:normal;color:#C9C9C9;transition:color .5s}
+.thought i.on{color:var(--ink)}
+
+/* truth api */
+.head{display:grid;gap:22px;justify-items:center;text-align:center}
+.rows{margin-top:clamp(56px,7vw,96px);border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px clamp(32px,7vw,110px);align-items:center;border-top:1px solid var(--line);padding-block:clamp(40px,5vw,68px)}
+.row p{color:var(--grey);margin-top:12px;max-width:27em}
+.row h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em}
+.pic{display:grid;place-items:center;min-height:300px}
+.pic>svg{width:100%;height:auto;max-width:520px;overflow:visible}
+svg text{font-family:Inter,sans-serif;font-weight:500}
+.tap{width:min(100%,360px);border-radius:24px;background:var(--band);padding:22px}
+.tap dl{display:flex;justify-content:space-between;gap:16px;font-weight:600;line-height:1.35}
+.tap dd{color:var(--grey);font-weight:500;font-size:15px}
+.tap .check{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;height:52px;border-radius:99px;background:var(--blue);color:#fff;font-weight:500}
+.tap .cart{display:grid;place-items:center;margin-top:10px;height:52px;border-radius:99px;border:1px solid #CFCFCF;color:var(--grey);font-weight:500}
+.tap .ok svg{flex:none}
+.tap .ok{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-weight:600}
+.sample{color:var(--grey);font-size:14px;margin-top:18px;text-align:center}
+
+/* assistant */
+.band{background:var(--band)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(56px,7vw,96px)}
+.steps li{border-top:1px solid #BDBDBD;padding-top:22px}
+.steps svg{display:block;width:100%;height:150px;margin-bottom:26px}
+.steps p{color:var(--grey);margin-top:8px}
+
+/* dialogue */
+.talk{max-width:980px;margin:clamp(56px,7vw,96px) auto 0;display:grid;gap:clamp(40px,5vw,68px)}
+.talk div{display:grid;gap:10px}
+.talk dt,.talk dd{font-weight:600;letter-spacing:-.03em;line-height:1.2;font-size:clamp(25px,3.2vw,42px);text-wrap:balance}
+.talk dt{color:var(--grey)}
+.talk dd{padding-left:clamp(28px,12vw,160px)}
+
+/* economy */
+.eco{position:relative;background:var(--blue);color:#fff;overflow:hidden;min-height:min(960px,110svh);display:grid;align-content:space-between;gap:140px;padding-block:clamp(72px,9vw,120px)}
+.eco .wrap{position:relative;width:100%}
+.eco h2{font-size:clamp(42px,8vw,112px);letter-spacing:-.045em;line-height:1;display:inline-block;max-width:8.5em}
+.eco .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);font-weight:500;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
+
+/* essays */
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(28px,5vw,72px);align-items:center;margin-top:clamp(48px,6vw,80px)}
+.feat img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+.feat h3{font-size:clamp(32px,4vw,52px);letter-spacing:-.035em;line-height:1.08}
+.feat p{color:var(--grey);margin:16px 0 22px;font-size:18px}
+.go{color:var(--blue);font-weight:500}
+a:hover .go,.go:hover{text-decoration:underline;text-underline-offset:4px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(20px,2.6vw,36px);margin-top:clamp(48px,6vw,80px)}
+.cards canvas{width:100%;aspect-ratio:1;border-radius:24px;background:var(--band)}
+.cards h3{margin-top:20px}
+.cards p{color:var(--grey);margin-top:8px;font-size:16px}
+.posts{margin-top:var(--gap)}
+.posts ul{margin-top:32px;border-bottom:1px solid var(--line)}
+.posts a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:8px 32px;align-items:baseline;padding-block:26px;border-top:1px solid var(--line);transition:color .2s}
+.posts a:hover h3{color:var(--blue)}
+.posts p{color:var(--grey);font-size:16px}
+
+/* close */
+.end{text-align:center;display:grid;justify-items:center;gap:36px}
+.end h2{font-size:clamp(38px,5.6vw,76px)}
+.end h2 span{display:block}
+footer{border-top:1px solid #A0A0A0;margin-inline:var(--edge);padding-block:20px 48px;color:var(--grey);font-weight:500;font-size:14px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:0 22px}
+footer nav a{min-height:44px}
+footer a:hover{color:var(--blue)}
+
+/* reader */
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:#fff;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog[open]{animation:up .42s cubic-bezier(.23,1,.32,1)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.bar{position:sticky;top:0;z-index:1;background:rgba(255,255,255,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.bar div,.read{max-width:768px;margin:0 auto;padding-inline:24px}
+.bar button{font:500 15px Inter,sans-serif;color:var(--blue);background:none;border:0;padding:0;min-height:60px;cursor:pointer}
+.read{padding-block:24px 120px}
+.read h2{font-size:clamp(34px,5vw,52px)}
+.read>p{margin-bottom:22px;font-size:18px;line-height:1.7;color:#242424}
+.read figure{margin:32px 0}
+.read img{width:100%;border-radius:22px}
+.read figcaption{margin-top:10px;text-align:center;color:var(--grey);font-size:14px;font-weight:500}
+.read blockquote{margin:44px 0;font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:-.03em}
+.read cite{display:block;margin-top:14px;font:500 15px Inter,sans-serif;letter-spacing:0;color:var(--grey)}
+.read .by{border-top:1px solid var(--line);margin:48px 0 0;padding-top:22px;font-size:15px;color:var(--grey)}
+
+@media(max-width:800px){
+ .row,.feat,.steps,.eco .cols{grid-template-columns:minmax(0,1fr)}
+ .pic{min-height:0}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .cards canvas{aspect-ratio:3/2}
+ .posts a{grid-template-columns:minmax(0,1fr)}
+ .steps svg{height:120px}
+ .eco{min-height:0}
+}
+@media(max-width:480px){header nav{gap:16px;font-size:14px;justify-content:space-between}header .opt{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Primary">
+  <a href="https://polysocial.cc" aria-label="Polysocial home"><svg width="23" height="16" viewBox="0 0 269 184" aria-hidden="true"><path d="M121.556 4.06404C141.556 -7.48297 166.556 6.9505 166.556 30.0445C166.556 31.0921 165.899 32.0212 164.936 32.4319C152.062 37.9179 143.037 50.6867 143.037 65.564V116.564C143.037 131.086 151.636 143.598 164.02 149.29C165.519 149.979 166.556 151.435 166.556 153.085C166.555 176.178 141.556 190.612 121.556 179.065L15 117.545C-5 105.998 -5 77.1306 15 65.5836L121.556 4.06404Z"/><path d="M227.969 0.278931C250.418 0.27893 268.617 18.478 268.617 40.9274V140.409C268.617 162.858 250.418 181.056 227.969 181.056C210.666 181.056 195.891 170.245 190.025 155.01C189.233 152.955 190.505 150.769 192.546 149.942C205.734 144.6 215.037 131.669 215.037 116.564V65.5641C215.037 50.3684 205.621 37.3734 192.306 32.0911C190.279 31.2867 188.994 29.1414 189.737 27.0903C195.397 11.453 210.378 0.278951 227.969 0.278931Z"/></svg></a>
+  <a href="#truth-api">Truth API</a>
+  <a href="#conversation" class="opt">Conversation</a>
+  <a href="#essays">Essays</a>
+  <a href="#join" class="pill">Join us</a>
+</nav></header>
+
+<main>
+<section class="hero">
+  <canvas class="field" data-mode="you" aria-hidden="true"></canvas>
+  <div data-clear>
+    <h1><span class="g">Can I trust this product?</span><span>Can I trust it for me?</span></h1>
+    <div class="acts"><a class="btn" href="#essays">Read the essays</a><a class="btn o" href="#truth-api">See Truth API</a></div>
+  </div>
+  <p class="cap" data-clear>Every line is an opinion. <b>Blue ones are people close to you.</b></p>
+</section>
+
+<section class="sec wrap"><div class="thought" id="thought">
+  <p>We all shop online. We scroll, we tap.</p>
+  <p>Then comes that little pause, right before checkout.</p>
+  <p>Everyone asks: can I trust this product?</p>
+  <p>But the better question is: can I trust it for me?</p>
+</div></section>
+
+<section class="wrap" id="truth-api" style="padding-bottom:var(--gap)">
+  <div class="head">
+    <h2><span class="g">Introducing</span> Truth API</h2>
+    <p class="lead">One tap on the product page, and you check the truth before checkout.</p>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <div><h3>Is the brand legit?</h3><p>First, see if the brand is legit. Then ask everything else.</p></div>
+      <div class="pic"><div class="tap">
+        <dl><div><dt>Linen relaxed shirt</dt><dd>Size M</dd></div><dd>Rs. 4,590</dd></dl>
+        <div class="check">Check the truth</div><div class="cart">Add to cart</div>
+        <div class="ok"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1548EB"/><path d="M7.5 13.4l3.7 3.7 7.3-7.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>This brand is legit</div>
+      </div></div>
+    </div>
+    <div class="row">
+      <div><h3>Who do I know that bought it?</h3><p>Hear from close friends who bought from the same brand.</p></div>
+      <div class="pic"><svg id="friends" viewBox="0 0 520 340" role="img" aria-label="You at the centre, three close friends near you in blue, and many strangers further away in grey"></svg></div>
+    </div>
+    <div class="row">
+      <div><h3>How will it fit me?</h3><p>See how it fits, compared with what you’ve bought before. Based on your fit check, M is the better choice.</p></div>
+      <div class="pic"><svg viewBox="0 0 520 360" role="img" aria-label="A size M shirt drawn over your fit, with about 8 centimetres of room at the chest and 12 at the waist">
+        <path d="M200 34L128 62 82 132l42 28 22-26v186h228V134l22 26 42-28-46-70-72-28c-10 26-110 26-120 0z" transform="translate(0 4)" fill="#F6F6F6" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M172 150c4 60 14 90 12 172M348 150c-4 60-14 90-12 172" fill="none" stroke="#1548EB" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <g stroke="#1548EB" stroke-width="4" stroke-linecap="round"><path d="M150 168h20M350 168h20M150 262h31M339 262h31"/></g>
+        <g font-size="19" fill="#121212"><text x="260" y="165" text-anchor="middle">8 cm of room</text><text x="260" y="259" text-anchor="middle">12 cm of room</text></g>
+        <g font-size="15" fill="#717171"><text x="260" y="186" text-anchor="middle">at the chest</text><text x="260" y="280" text-anchor="middle">at the waist</text></g>
+        <text x="260" y="92" text-anchor="middle" font-size="30" style="font-weight:600" fill="#1548EB">M</text>
+      </svg></div>
+    </div>
+    <div class="row">
+      <div><h3>Does it know my taste?</h3><p>The more you buy, the more fine-tuned your taste profile gets. So every answer fits you.</p></div>
+      <div class="pic"><svg id="taste" viewBox="0 0 520 250" role="img" aria-label="Scattered lines on the left gradually align toward the right as you buy more"></svg></div>
+    </div>
+  </div>
+  <p class="sample">Product, price and friends shown are an illustration.</p>
+</section>
+
+<section class="band sec"><div class="wrap">
+  <div class="head">
+    <h2><span class="g">And when an AI assistant</span> shops for you?</h2>
+    <p class="lead">It needs more than what brands say. It needs people you trust.</p>
+  </div>
+  <ol class="steps">
+    <li><svg viewBox="0 0 300 150" aria-hidden="true"><g stroke="#1548EB" stroke-width="2"><path d="M150 75L62 40M150 75l92-44M150 75l58 52"/></g><g fill="#1548EB"><circle cx="62" cy="40" r="15"/><circle cx="242" cy="31" r="15"/><circle cx="208" cy="127" r="15"/></g><circle cx="150" cy="75" r="24" fill="#121212"/></svg><h3>It asks your close friends</h3></li>
+    <li><svg viewBox="0 0 300 150" aria-hidden="true"><g font-size="40" text-anchor="middle" style="font-weight:600" fill="#B5B5B5"><text x="48" y="90">S</text><text x="196" y="90">L</text><text x="262" y="90">XL</text></g><circle cx="122" cy="75" r="38" fill="#1548EB"/><text x="122" y="90" font-size="40" text-anchor="middle" fill="#fff" style="font-weight:600">M</text></svg><h3>It finds your size</h3></li>
+    <li><svg viewBox="0 0 300 150" aria-hidden="true"><rect x="38" y="40" width="224" height="70" rx="35" fill="#121212"/><text x="150" y="83" font-size="23" text-anchor="middle" fill="#fff">Yes, buy it</text></svg><h3>It buys when you say so</h3></li>
+  </ol>
+</div></section>
+
+<section class="sec wrap" id="conversation">
+  <div class="head">
+    <h2><span class="g">Want to go deeper?</span> Talk it out on Polysocial</h2>
+  </div>
+  <dl class="talk">
+    <div><dt>Who should I ask?</dt><dd>Real customers who own it, without sharing your name.</dd></div>
+    <div><dt>What should I ask?</dt><dd>How it washes, how it wears, and how it holds up six months later.</dd></div>
+    <div><dt>Has anyone like me been here before?</dt><dd>Your taste twins. They like what you like, and they’ve already found what works.</dd></div>
+    <div><dt>And when I’m busy?</dt><dd>Your AI assistant can answer for you, from what you’ve really bought.</dd></div>
+  </dl>
+</section>
+
+<section class="eco" id="economy">
+  <canvas class="field" data-mode="flow" data-ink="255,255,255" aria-hidden="true"></canvas>
+  <div class="wrap"><h2 data-clear>Welcome to the conversation economy</h2></div>
+  <div class="wrap"><div class="cols" data-clear>
+    <p>Human conversations matter now more than ever, and your experience has real value.</p>
+    <p>Everything customers say flows into Truth API, with names removed. So brands learn what customers really think, week after week.</p>
+    <p>Finally, a way for you to earn for the data you share. Monetize your contribution to the conversation.</p>
+  </div></div>
+</section>
+
+<section class="sec wrap" id="essays">
+  <div class="head">
+    <h2><span class="g">Essays</span> on trust</h2>
+    <p class="lead">The thinking behind the truth, one question at a time.</p>
+  </div>
+  <a class="feat" href="#poverty-of-trust">
+    <img src="img/poverty-hero.webp" alt="A viewer standing before a large dark painting in a gallery" loading="lazy">
+    <div><h3>Poverty of Trust</h3><p>Information became abundant, and attention became poor. Now intelligence is becoming abundant. That creates a poverty of trust.</p><span class="go">Read the essay</span></div>
+  </a>
+  <!-- Essay slots: working titles taken from the narration. Replace with the real essays. -->
+  <div class="cards">
+    <article><canvas data-mode="pause" aria-hidden="true"></canvas><h3>The little pause</h3><p>What we are really asking, right before checkout. Essay to come.</p></article>
+    <article><canvas data-mode="twins" aria-hidden="true"></canvas><h3>Taste twins</h3><p>They like what you like, and they’ve already found what works. Essay to come.</p></article>
+    <article><canvas data-mode="flow" aria-hidden="true"></canvas><h3>An endless flow</h3><p>Why commerce needs a trust layer everywhere we shop. Essay to come.</p></article>
+  </div>
+  <div class="posts">
+    <h3>From the blog</h3>
+    <ul>
+      <li><a href="https://polysocial.cc/the-kumar-method"><h3>The Kumar Method</h3><p>A retired accountant walked onto Instagram with zero followers and one idea: be the last thing the feed expects.</p><span class="go">Read</span></a></li>
+      <li><a href="https://polysocial.cc/reach-vs-followers"><h3>Reach vs. Followers</h3><p>Follower count is no longer the game. The algorithm is favouring reach and engagement more and more.</p><span class="go">Read</span></a></li>
+      <li><a href="https://polysocial.cc/habibi-come-to-dubai"><h3>Habibi Come to Dubai</h3><p>How a catchy TikTok line became an unofficial, UGC-driven tourism campaign for Dubai.</p><span class="go">Read</span></a></li>
+      <li><a href="https://polysocial.cc/new-guy-in-town"><h3>There is a new guy in town</h3><p>The spotlight has shifted to the content creator, the new layer between brands and their customers.</p><span class="go">Read</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band sec" id="join"><div class="wrap end">
+  <h2><span class="g">Everywhere we shop,</span> commerce needs a trust layer</h2>
+  <p class="lead">Join us in building Truth API. Write to support@polysocial.cc.</p>
+  <a class="btn" href="mailto:support@polysocial.cc?subject=Truth%20API">Join us</a>
+</div></section>
+</main>
+
+<footer style="border-top:0">
+  <div><a href="https://polysocial.cc"><img src="img/polysocial.svg" alt="polysocial" width="131" height="24"></a><p style="margin-top:4px">Monetizing word-of-mouth</p></div>
+  <nav aria-label="Footer"><a href="https://polysocial.cc/about">Our Story</a><a href="https://polysocial.cc/privacy">Privacy policy</a><a href="https://polysocial.cc/terms">Terms and conditions</a></nav>
+  <p style="flex-basis:100%;font-size:13px">© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial. All rights reserved.</p>
+</footer>
+
+<!-- One <dialog class="essay"> per essay. Its id is its link: truth.polysocial.cc/#poverty-of-trust -->
+<dialog class="essay" data-slug="poverty-of-trust" aria-labelledby="t-poverty">
+  <div class="bar"><div><button type="button">Back to essays</button></div></div>
+  <article class="read">
+    <h2 id="t-poverty">Poverty of Trust</h2>
+    <figure>
+        <img src="img/poverty-hero.webp" alt="A viewer standing before a large dark Mark Rothko-style painting in a gallery" decoding="async">
+        <figcaption>Mark Rothko (1964) painting | Trust me it&rsquo;s valued at USD 98 mil</figcaption>
+      </figure>
+      <p>I doomscroll for many hours a day. For me, it is an experiment.</p>
+      <p>Sometimes, I wonder about the purpose of these videos, both from the content creator&rsquo;s side and from my side as the viewer.</p>
+      <p>The biggest category of reels I see is content created to go viral. Simple as that: the goal is to get more views. All of these reels tap into some kind of emotion in the viewer&rsquo;s mind. Some tap the lust of men, some tap the insecurities of women, some posts are just humorous. But all of them are designed with the expectation of going viral.</p>
+      <p>Meta, TikTok, YouTube, and other platforms heavily incentivize content creators because creators help keep my very limited attention inside the platform. It is a cost-arbitrage model for social media platforms. It is like a &ldquo;thank you, machan&rdquo; tip for keeping eyeballs on the platform, so that the same platform can bring in more and more ad revenue.</p>
+      <p>The other main category of reels is paid ads by brands. There are millions of ads running constantly, and I do not remember 99% of them even after one hour of scrolling. But I still keep scrolling. Even though my attention is available for these brands, something is missing.</p>
+      <p>There is a famous quote from the scientist from the 1970s:</p>
+      <blockquote>&ldquo;A wealth of information creates a poverty of attention.&rdquo;<cite>Herbert A. Simon</cite></blockquote>
+      <p>Information became abundant many years ago, and as a result, we saw the rise of attention poverty. Now, with AI, intelligence is becoming abundant. That creates a poverty of trust.</p>
+      <p>These days, I often tend to distrust any information coming to me through these platforms. Seeing is not believing anymore. Not now.</p>
+      <p>So what is the next effective thing for brands trying to acquire customers?</p>
+      <p>Paid ads are not enough.</p>
+      <p>There is another observation from my doomscrolling experiment. If I see several reels from different creators talking about the same message, event, or brand, then I tend to trust that message a little more. That is user-generated content, or UGC.</p>
+      <p>UGC has existed for the last few years, but there is now an increased need for it because we are in the era of &ldquo;trust poverty.&rdquo;</p>
+      <p>Humans are social animals. We are more likely to believe something if many people in our community believe it. That is how religions evolved. That is how stupid people get elected to the highest offices. It happens through word of mouth.</p>
+      <p>Religion was marketed through word of mouth. That is the ultimate form of marketing.</p>
+      <figure>
+        <img src="img/poverty-social.webp" alt="A hand holding a phone showing a folder of social apps — YouTube, WhatsApp, TikTok, Threads, X, Instagram, Facebook, Quora and Messenger" loading="lazy" decoding="async">
+      </figure>
+      <p>Digital attention was monetized by social media platforms. Now, trust needs to be monetized. Digital &ldquo;Word of mouth&rdquo; needs to be monetized.</p>
+      <p>We are seeing the poverty of trust in this AI-driven world.</p>
+      <p>Even with this article, one might wonder whether it was AI-generated.</p>
+    <p class="by">Written by Polysocial, August 8, 2026</p>
+  </article>
+</dialog>
+
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Repeatable random numbers, so every drawing looks the same on each visit.
+const rng=s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0)>>>0)/2**32;
+const turn=(a,b,k)=>{let d=(b-a)%Math.PI;if(d>Math.PI/2)d-=Math.PI;if(d<-Math.PI/2)d+=Math.PI;return a+d*k};
+
+// The needle field. Each mode decides where a needle points, and whether it is blue.
+const modes={
+ you(n,t,f){ // close friends turn to you; strangers only when you are right beside them
+  const d=Math.hypot(f.x-n.x,f.y-n.y),to=Math.atan2(f.y-n.y,f.x-n.x);
+  const near=Math.max(0,1-d/230);
+  n.blue=n.r<.13;
+  return n.blue||near>.35?to:n.a0+Math.sin(t*.0004+n.r*40)*.35},
+ flow(n,t,f){const q=f.small?3:1;n.fade=.35+.65*(.5+.5*Math.sin((n.x*.006+n.y*.004)*q-t*.0011));n.blue=f.small&&n.fade>.86;
+  return Math.sin(n.x/f.w*4.2+t*.00025)*.75+Math.cos(n.y/f.h*3.4-t*.0002)*.55},
+ pause(n,t,f){const c=Math.abs(n.x-f.w/2)/f.w;n.hide=c<.13;n.blue=!n.hide&&c<.2;return n.blue?Math.PI/2:n.a0},
+ twins(n,t,f){const s=n.x<f.w/2?.27:.73,x=f.w*s,y=f.h/2,d=Math.hypot(x-n.x,y-n.y)/Math.min(f.w,f.h);n.blue=d<.23;return d<.23?Math.atan2(y-n.y,x-n.x):n.a0}
+};
+const fields=[...document.querySelectorAll('canvas[data-mode]')].map((c,i)=>{
+ const f={c,g:c.getContext('2d'),mode:modes[c.dataset.mode],ink:c.dataset.ink,small:!c.classList.contains('field'),ns:[],seen:false,x:0,y:0,seed:i*977+41};
+ f.size=()=>{
+  const b=c.getBoundingClientRect(),p=Math.min(devicePixelRatio||1,2);if(!b.width)return;
+  f.w=b.width;f.h=b.height;c.width=b.width*p;c.height=b.height*p;f.g.setTransform(p,0,0,p,0,0);
+  if(!f.moved){f.x=f.w/2;f.y=f.h*.46}
+  const s=f.small?Math.max(20,f.w/15):Math.max(30,Math.min(40,f.w/34)),r=rng(f.seed),cols=Math.floor(f.w/s),rows=Math.floor(f.h/s);
+  const holes=f.small?[]:[...c.parentNode.querySelectorAll('[data-clear]')].map(e=>{const q=e.getBoundingClientRect();return[q.left-b.left-26,q.top-b.top-22,q.right-b.left+26,q.bottom-b.top+22]});
+  f.len=s*.62;f.ns=[];
+  for(let j=0;j<rows;j++)for(let k=0;k<cols;k++){
+   const n={x:(k+.5)*f.w/cols,y:(j+.5)*f.h/rows,a0:r()*Math.PI,r:r(),fade:1};n.a=n.a0;
+   if(!holes.some(q=>n.x>q[0]&&n.x<q[2]&&n.y>q[1]&&n.y<q[3]))f.ns.push(n)}
+  f.draw(performance.now(),1)};
+ f.draw=(t,k)=>{const g=f.g;g.clearRect(0,0,f.w,f.h);g.lineCap='round';
+  for(const n of f.ns){n.a=turn(n.a,f.mode(n,t,f),k);if(n.hide)continue;
+   const x=Math.cos(n.a)*f.len/2,y=Math.sin(n.a)*f.len/2;
+   g.strokeStyle=f.ink?`rgba(${f.ink},${n.fade*.75})`:n.blue?'#1548EB':f.small?'#ABABAB':'#C6C6C6';g.lineWidth=n.blue?2.4:1.6;
+   g.beginPath();g.moveTo(n.x-x,n.y-y);g.lineTo(n.x+x,n.y+y);g.stroke()}};
+ return f});
+const io=new IntersectionObserver(es=>es.forEach(e=>{fields.find(f=>f.c===e.target).seen=e.isIntersecting}));
+const ro=new ResizeObserver(es=>es.forEach(e=>fields.find(f=>f.c===e.target).size()));
+fields.forEach(f=>{io.observe(f.c);ro.observe(f.c)});
+document.fonts?.ready.then(()=>fields.forEach(f=>f.size()));
+const hero=fields[0];
+hero.c.parentNode.addEventListener('pointermove',e=>{const b=hero.c.getBoundingClientRect();hero.moved=true;hero.x=e.clientX-b.left;hero.y=e.clientY-b.top;if(still)hero.draw(0,1)});
+if(!still){const loop=t=>{fields.forEach(f=>f.seen&&(!f.small||f.mode===modes.flow)&&f.draw(t,.07));requestAnimationFrame(loop)};
+ // Open scattered, then let the close friends find you.
+ requestAnimationFrame(t=>{hero.ns.forEach(n=>n.a=n.a0);loop(t)})}
+
+// The opening thought darkens word by word as it is read.
+const words=[];
+document.querySelectorAll('#thought p').forEach(p=>{const ws=p.textContent.split(' ');p.textContent='';ws.forEach((w,i)=>{const s=document.createElement('i');s.textContent=w;p.append(s,i<ws.length-1?' ':'');words.push(s)})});
+const read=()=>{const y=innerHeight*.72;words.forEach(w=>{const b=w.getBoundingClientRect();w.classList.toggle('on',still||b.top+b.left/innerWidth*b.height<y)})};
+addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();
+
+// Friends near, strangers far.
+{const r=rng(7),cx=260,cy=170,out=[];
+ for(let i=0;i<150;i++){const a=r()*6.283,d=.62+r()*.42,x=cx+Math.cos(a)*245*d,y=cy+Math.sin(a)*160*d;out.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#CFCFCF"/>`)}
+ const near=[[188,118],[338,134],[238,240]];
+ out.push('<g stroke="#1548EB" stroke-width="2">'+near.map(p=>`<path d="M${cx} ${cy}L${p}"/>`).join('')+'</g>',near.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#1548EB"/>`).join(''),`<circle cx="${cx}" cy="${cy}" r="25" fill="#121212"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="15" fill="#fff">You</text>`);
+ document.getElementById('friends').innerHTML=out.join('')}
+
+// Taste: scattered at the first purchase, aligned after many.
+{const r=rng(23),out=[];
+ for(let j=0;j<7;j++)for(let i=0;i<18;i++){const k=i/17,a=(r()-.5)*180*(1-k)**1.3-28,x=18+i*28.5,y=16+j*29;
+  out.push(`<path d="M-9 0H9" transform="translate(${x} ${y}) rotate(${a.toFixed(1)})" stroke="${k>.72?'#1548EB':'#B5B5B5'}" stroke-width="2" stroke-linecap="round"/>`)}
+ out.push('<g font-size="16" fill="#717171"><text x="8" y="238">First purchase</text><text x="512" y="238" text-anchor="end" fill="#1548EB">Fits you</text></g>');
+ document.getElementById('taste').innerHTML=out.join('')}
+
+// Essays open over the page, each with its own link.
+const essays=[...document.querySelectorAll('dialog.essay')];
+const route=()=>{const h=location.hash.slice(1);essays.forEach(d=>{const on=d.dataset.slug===h;if(on&&!d.open){d.showModal();d.scrollTop=0}else if(!on&&d.open)d.close()});document.body.style.overflow=essays.some(d=>d.open)?'hidden':''};
+essays.forEach(d=>{d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>{if(location.hash.slice(1)===d.dataset.slug)location.hash='essays';document.body.style.overflow=''})});
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
