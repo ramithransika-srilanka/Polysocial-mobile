@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A one-screen landing page with the headline The trust layer for commerce, centred on light grey. A photo of a product sits inside the headline and flips to the next one, on its own and as the page scrolls. The header holds a logo and a Contact button.">
+<meta name="claude:search" content="A one-screen landing page with the headline The trust layer for commerce, centred on light grey. A product photo sits inside the headline and flips to the next one, on its own and as the page scrolls. The header holds a small logo mark and an outlined blue Contact button.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -11,19 +11,31 @@
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin.woff2) format("woff2")}
-:root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--ease:cubic-bezier(.16,1,.3,1);--bar:80px}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--ease:cubic-bezier(.16,1,.3,1);--bar:52px}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
 
-header{position:fixed;inset:0 0 auto;z-index:1}
-nav{display:flex;align-items:center;justify-content:space-between;height:var(--bar);max-width:1400px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
-.logo{display:flex;align-items:center;min-height:44px}
-.logo img{display:block;width:auto;height:24px}
-.contact{display:flex;align-items:center;height:44px;padding-inline:20px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;letter-spacing:-.01em;transition:transform .3s var(--ease),background-color .3s var(--ease)}
-.contact:hover{background:#333}
-.contact:active{transform:scale(.97)}
+/* Same bar as polysocial.cc (#siteNav), without the menu links. */
+header{position:fixed;inset:0 0 auto;z-index:1;background:rgba(246,246,246,.72);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);animation:riseIn .6s cubic-bezier(.23,1,.32,1) .05s both}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}}
+nav{display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding:14px 20px 12px 25px}
+.logo,.contact{position:relative}
+.logo::after,.contact::after{content:"";position:absolute;inset:-14px -10px} /* larger tap area */
+.logo svg{display:block;width:23px;height:16px}
+.contact{display:inline-flex;align-items:center;gap:4px;padding:4px 5px 4px 8px;border:1px solid #1548eb;border-radius:100px;color:#1548eb;font:500 12px/normal Inter,sans-serif;white-space:nowrap;transition:transform .16s ease-out}
+.contact svg{display:block;width:16px;height:16px}
+.contact:active{transform:scale(.96)}
+/* 576px is the full width of the main site's bar, so the logo and button land where they do there. */
+@media(min-width:768px){
+  :root{--bar:58px}
+  nav{width:576px;margin-inline:auto;padding-inline:0}
+  .logo svg{width:24px;height:16.8px}
+  .contact{gap:6px;padding:6px 8px 6px 12px;font-size:14px}
+  .contact svg{width:18px;height:18px}
+}
 
 /* The extra height is the scroll distance that turns the products. */
 .hero{height:280vh;height:280svh}
@@ -38,15 +50,14 @@ h1{font-size:clamp(34px,11.4vw,116px);font-weight:500;line-height:1.12;letter-sp
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden;backface-visibility:hidden}
 .slot img:first-child{visibility:visible}
 
-@media(max-width:600px){:root{--bar:68px}.logo img{height:21px}}
-@media(prefers-reduced-motion:reduce){.line{animation:none}.contact{transition:none}}
+@media(prefers-reduced-motion:reduce){.line,header{animation:none}.contact{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <nav aria-label="Primary">
-    <a class="logo" href="https://polysocial.cc"><img src="img/polysocial.svg" alt="Polysocial" width="131" height="24"></a>
-    <a class="contact" href="mailto:support@polysocial.cc" title="support@polysocial.cc">Contact</a>
+    <a class="logo" href="https://polysocial.cc" aria-label="Polysocial home"><svg viewBox="0 0 269 184" aria-hidden="true"><path d="M121.556 4.06404C141.556 -7.48297 166.556 6.9505 166.556 30.0445C166.556 31.0921 165.899 32.0212 164.936 32.4319C152.062 37.9179 143.037 50.6867 143.037 65.564V116.564C143.037 131.086 151.636 143.598 164.02 149.29C165.519 149.979 166.556 151.435 166.556 153.085C166.555 176.178 141.556 190.612 121.556 179.065L15 117.545C-5 105.998 -5 77.1306 15 65.5836L121.556 4.06404Z"/><path d="M227.969 0.278931C250.418 0.27893 268.617 18.478 268.617 40.9274V140.409C268.617 162.858 250.418 181.056 227.969 181.056C210.666 181.056 195.891 170.245 190.025 155.01C189.233 152.955 190.505 150.769 192.546 149.942C205.734 144.6 215.037 131.669 215.037 116.564V65.5641C215.037 50.3684 205.621 37.3734 192.306 32.0911C190.279 31.2867 188.994 29.1414 189.737 27.0903C195.397 11.453 210.378 0.278951 227.969 0.278931Z"/></svg></a>
+    <a class="contact" href="mailto:support@polysocial.cc" title="support@polysocial.cc">Contact<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1745e7"/><path d="M4.67 8H11.33M8.67 5.33L11.33 8L8.67 10.67" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </nav>
 </header>
 <main>
