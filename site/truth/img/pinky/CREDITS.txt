@@ -1,2 +1,0 @@
-frames.json: line drawing made from the "generic-hand" model in @webxr-input-profiles/assets
-(https://github.com/immersive-web/webxr-input-profiles), MIT License, Copyright (c) 2019 Amazon.

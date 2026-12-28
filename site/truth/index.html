@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A product photo sits inside the headline and flips to the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise, and two line-drawn hands curl their fingers, hook little fingers and shake on it in a looping animation. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A product photo sits inside the headline and flips to the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header and stays there while the next section scrolls. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -11,7 +11,7 @@
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin.woff2) format("woff2")}
-:root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--blue:#1548eb;--big:clamp(34px,11.4vw,116px);--ease:cubic-bezier(.16,1,.3,1);--bar:52px}
+:root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--coral:#ff6b4a;--big:min(clamp(34px,11.4vw,116px),(100vh - 108px)/5.4);--ease:cubic-bezier(.16,1,.3,1);--bar:52px}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -53,13 +53,33 @@ h1{white-space:nowrap}
 .stripe{position:relative;padding:.42em 16px .46em;background:var(--ink);color:var(--bg);font-size:var(--big)}
 .stripe h2{text-wrap:balance}
 
-/* Pinky promise: a hand-drawn loop, arms running off the bottom edge */
-.pact{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:clamp(24px,4svh,56px);min-height:100vh;min-height:100svh;padding:clamp(72px,10svh,128px) 0 0;overflow:hidden}
+/* The way in: a dot becomes the "Check the truth" button, the button becomes a stripe,
+   and the stripe rises to sit under the bar, where it stays for the rest of this section. */
+.how{position:relative}
+.scene{height:170vh;height:170svh} /* the extra height holds the button before it opens */
+.pin{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(32px,7vh,72px);height:100vh;height:100svh;padding:var(--bar) 0 16px;overflow:hidden}
+.spot{flex:none;height:2em;font-size:var(--big)} /* where the button sits under the sentence */
 .say{max-width:12.4em;padding-inline:16px;text-wrap:balance}
-.pinky{display:block;flex:none;width:min(760px,132vw,67svh);aspect-ratio:1200/780;margin-bottom:-6px}
+/* Always a full-width stripe under the bar. The script clips it down to the dot and the
+   button, and moves those to .spot.
+   Colour, white label and round ends come from .check-trust in trust-api-prototype. */
+.check{position:sticky;top:var(--bar);z-index:1;display:grid;place-items:center;height:2em;margin:var(--bar) 0 calc(-2em - var(--bar));background:var(--coral);color:#fff;font-size:var(--big);transition:background-color .15s}
+.check>*{grid-area:1/1}
+.check h2,.ask{white-space:pre}
+.ask{visibility:hidden;height:100%;padding:0 .6em;border:0;border-radius:1em;background:none;color:inherit;font:500 1em/1.12 Geist,system-ui,sans-serif;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ask:focus-visible{outline:3px solid #fff;outline-offset:-9px;border-radius:1em}
+.check:not(.open):has(.ask:hover){background:#ff7a5c}
+.roll{display:inline-block;overflow:hidden;padding-block:.06em .14em;margin-block:-.06em -.14em;vertical-align:top}
+.roll span{display:inline-block}
+.tick{visibility:hidden;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Placeholder until the next section is designed. */
+.next{padding:calc(var(--bar) + 2 * var(--big) + 16px) 16px 16px}
+.next p{display:grid;place-items:center;height:110vh;height:110svh;border-radius:32px;background:#ececec;color:#a3a3a3;font-size:var(--big);font-weight:500;line-height:1.12;letter-spacing:-.04em}
 
 /* Keeps the promise on one line from here up. */
-@media(min-width:900px){:root{--big:min(8.2vw,116px)}}
+@media(min-width:900px){:root{--big:min(8.2vw,116px,(100vh - 108px)/5.4)}
+.ask{padding-inline:.72em}}
 @media(prefers-reduced-motion:reduce){.line,header{animation:none}.contact{transition:none}}
 </style>
 </head>
@@ -84,9 +104,19 @@ h1{white-space:nowrap}
     <h2>This is our promise to you.</h2>
   </section>
 
-  <section class="pact">
-    <p class="say">We will show you the truth about every product in the way you want.</p>
-    <canvas class="pinky" role="img" aria-label="Two hands curl their fingers, hook little fingers and shake on a promise"></canvas>
+  <section class="how">
+    <div class="check">
+      <h2 aria-label="This is how"><span class="roll" aria-hidden="true">This is how</span></h2>
+      <button class="ask" type="button" aria-label="Check the truth"><span class="roll" aria-hidden="true">Check the truth</span></button>
+      <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7" pathLength="1"/></svg>
+    </div>
+    <div class="scene">
+      <div class="pin">
+        <p class="say">We will show you the truth about every product in the way you want.</p>
+        <div class="spot"></div>
+      </div>
+    </div>
+    <div class="next"><p>Next section</p></div>
   </section>
 </main>
 <script>
@@ -161,64 +191,104 @@ h1{white-space:nowrap}
   setup();
   addEventListener('resize', setup);
 }
-// Pinky promise: plays the drawing frame by frame while it is on screen.
-// Each frame is a list of outlines: a start point, then steps to the next points.
+// Dot -> tick -> "Check the truth" -> "This is how" stripe -> up under the bar.
+// Scrolling picks which stop to head for; the motion between stops runs on its own clock,
+// forwards or backwards, so it can be interrupted at any point.
 {
-  const canvas = document.querySelector('.pinky'), pen = canvas.getContext('2d');
+  const HIDDEN = 0, BUTTON = 2, STRIPE = 4; // stops, in seconds
+  const $ = q => document.querySelector(q);
+  const section = $('.how'), check = $('.check'), ask = $('.ask'), title = $('.check h2'), say = $('.say'), spot = $('.spot'), tick = $('.tick'), mark = $('.tick path');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const HOOKED = 78; // the frame shown when motion is reduced
-  let film, paths = [], shown = -1, visible = false, clock = 0, last = 0;
 
-  // Curve through the midpoints, so the line stays smooth at any size.
-  const trace = frame => {
-    const path = new Path2D();
-    for (const d of frame) {
-      const p = [];
-      for (let i = 0, x = 0, y = 0; i < d.length; i += 2) p.push([x += d[i], y += d[i + 1]]);
-      const mid = i => { const a = p[i % p.length], b = p[(i + 1) % p.length]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
-      path.moveTo(...mid(0));
-      for (let i = 1; i <= p.length; i++) path.quadraticCurveTo(...p[i % p.length], ...mid(i));
-      path.closePath();
-    }
-    return path;
+  const part = (t, from, length) => Math.min(1, Math.max(0, (t - from) / length));
+  const mix = (a, b, k) => a + (b - a) * k;
+  const out = k => 1 - (1 - k) ** 4;
+  const inOut = k => k < .5 ? 8 * k ** 4 : 1 - (2 - 2 * k) ** 4 / 2;
+  const spring = (t, damping, speed) => t <= 0 ? 0
+    : 1 - Math.exp(-damping * t) * (Math.cos(speed * t) + damping / speed * Math.sin(speed * t));
+
+  const letters = el => {
+    const roll = el.querySelector('.roll');
+    roll.replaceChildren(...[...roll.textContent].map(c => Object.assign(document.createElement('span'), { textContent: c })));
+    return [...roll.children];
   };
-  const draw = i => {
-    if (!film || i === shown) return;
-    shown = i;
-    pen.setTransform(1, 0, 0, 1, 0, 0);
-    pen.clearRect(0, 0, canvas.width, canvas.height);
-    pen.scale(canvas.width / film.w, canvas.height / film.h);
-    pen.fillStyle = getComputedStyle(canvas).color;
-    pen.fill(paths[i] ??= trace(film.frames[i]), 'evenodd');
-  };
-  const play = now => {
-    if (!visible || still.matches) return;
-    clock += Math.min(now - last, 100);
+  const askLetters = letters(ask), titleLetters = letters(title);
+
+  let width, height, button, drop, time = 0, stop = HIDDEN, last = 0, running = false;
+
+  function draw() {
+    const t = time, u = t - BUTTON;
+
+    // Shape: dot, then button, then past both edges so the round ends leave the screen.
+    const stretch = spring(t - .82, 8.5, 9);
+    const open = inOut(part(u, .24, .95));
+    const w = mix(mix(height, button, stretch), width + height, open);
+    const side = (width - w) / 2;
+    check.style.clipPath = open === 1 ? 'none' : `inset(0 ${side.toFixed(2)}px round ${height / 2}px)`;
+
+    // The stripe rises to the bar and pushes the sentence up behind it.
+    const rise = inOut(part(u, .8, 1.1));
+    say.style.transform = `translateY(${(-drop * rise).toFixed(2)}px)`;
+
+    // Pop in from below, then a small press before it opens.
+    const pop = spring(t, 9, 13);
+    const press = Math.sin(Math.PI * part(u, 0, .42)) * .06;
+    check.style.transform = `translateY(${(drop * (1 - rise) + (1 - pop) * height * .7).toFixed(2)}px) scale(${Math.max(0, pop * (1 - press * (1 - open))).toFixed(4)})`;
+    check.style.visibility = t > 0 ? 'visible' : 'hidden';
+
+    // Tick draws itself, then makes room for the words.
+    const drawn = inOut(part(t, .26, .36)), gone = inOut(part(t, .78, .24));
+    mark.style.strokeDasharray = `${drawn.toFixed(4)} 2`;
+    tick.style.visibility = drawn > 0 && gone < 1 ? 'visible' : 'hidden';
+    tick.style.opacity = 1 - gone;
+    tick.style.transform = `scale(${mix(1, .5, gone).toFixed(3)})`;
+
+    askLetters.forEach((el, i) => {
+      const y = 1 - out(part(t, .92 + i * .024, .6)) - out(part(u, .22 + i * .012, .5));
+      el.style.transform = `translateY(${(y * 130).toFixed(2)}%)`;
+    });
+    titleLetters.forEach((el, i) => {
+      el.style.transform = `translateY(${((1 - out(part(u, .42 + i * .032, .75))) * 130).toFixed(2)}%)`;
+    });
+    check.classList.toggle('open', u > .3);
+    ask.style.visibility = t > .82 && u < .95 ? 'visible' : 'hidden';
+    title.style.visibility = u > .4 ? 'visible' : 'hidden';
+  }
+
+  function run(now) {
+    const dt = Math.min(now - last, 64) / 1000;
     last = now;
-    draw(Math.floor(clock / 1000 * film.fps) % film.frames.length);
-    requestAnimationFrame(play);
-  };
-  const start = () => {
-    if (!film) return;
-    if (still.matches) return draw(HOOKED);
-    if (visible) { last = performance.now(); requestAnimationFrame(play); }
-  };
+    // Backwards is quicker, and so is catching up after a fast scroll.
+    const step = dt * (stop < time ? 2.2 : stop === STRIPE && time < BUTTON ? 1.5 : 1);
+    time = stop > time ? Math.min(stop, time + step) : Math.max(stop, time - step);
+    draw();
+    running = time !== stop;
+    if (running) requestAnimationFrame(run);
+  }
 
-  new ResizeObserver(() => {
-    const scale = Math.min(devicePixelRatio || 1, 3);
-    canvas.width = Math.round(canvas.clientWidth * scale);
-    canvas.height = Math.round(canvas.clientHeight * scale);
-    const i = Math.max(shown, 0);
-    shown = -1;
-    draw(still.matches ? HOOKED : i);
-  }).observe(canvas);
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting === visible) return;
-    visible = e.isIntersecting;
-    start();
-  }, { threshold: .25 }).observe(canvas);
-  still.addEventListener('change', start);
-  fetch('img/pinky/frames.json').then(r => r.json()).then(data => { film = data; draw(still.matches ? HOOKED : 0); start(); });
+  function choose() {
+    const top = section.getBoundingClientRect().top / innerHeight;
+    stop = top < -.4 ? STRIPE : top < .3 ? BUTTON : HIDDEN;
+    if (still.matches) { time = stop; draw(); }
+    else if (!running && time !== stop) { running = true; last = performance.now(); requestAnimationFrame(run); }
+  }
+
+  const measure = () => {
+    width = check.clientWidth;
+    height = check.clientHeight;
+    button = ask.offsetWidth;
+    drop = spot.offsetTop - parseFloat(getComputedStyle(check).top); // from under the bar down to the button
+    draw();
+  };
+  const sizes = new ResizeObserver(() => { measure(); choose(); });
+  sizes.observe(check);
+  sizes.observe($('.pin'));
+  sizes.observe(say);
+  new ResizeObserver(measure).observe(ask); // the font can arrive late
+  measure();
+  addEventListener('scroll', choose, { passive: true });
+  still.addEventListener('change', choose);
+  ask.addEventListener('click', () => scrollTo({ top: section.offsetTop + innerHeight * .55, behavior: still.matches ? 'auto' : 'smooth' }));
 }
 </script>
 </body>
