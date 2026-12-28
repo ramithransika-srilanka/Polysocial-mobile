@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. The page ends on one dark screen for Polysocial, a private forum for humans and agents, with 3D heads and robots scattered under and around a Join the waitlist button. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. The page ends on a dark screen for the Polysocial platform: one paragraph that is read as you scroll, the current part in white and the rest in grey, then a Join the waitlist button. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -203,14 +203,24 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .dock{--h:1.76em;--face:1.24em;--inset:.26em}.ask{gap:.24em;padding-right:.6em}
 /* Room for all three cards at once. */
 .scene{height:350vh;height:350svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
-/* Polysocial, the platform: one dark screen. Headline, text and button in the middle, 3D people and bots scattered under and around the button. */
-.poly{--d:clamp(48px,min(5.4vw,9svh),92px);display:grid;align-content:center;justify-items:center;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) 20px 24px;background:var(--ink);color:var(--bg);text-align:center;overflow:hidden;overflow:clip}
-.poly>div{width:100%}
-.poly h2{font-size:min((100vw - 40px)/10.7,84px,10svh)}
-.poly h2>span{display:block}
-.poly h2>span+span{color:#8f8f8f}
-.about{max-width:36em;margin:clamp(14px,3.2svh,32px) auto 0;color:#b0b0b0;font-size:clamp(16px,1.4vw,20px);line-height:1.55;text-wrap:balance}
-.join{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;margin-top:clamp(22px,4.6svh,44px)}
+/* Polysocial, the platform: one paragraph on a dark screen that stays put while it is read. The part being read is white, the rest grey. */
+.poly{background:var(--ink);color:var(--bg);text-align:center}
+.poly.reads{height:calc(100vh + 5*45vh);height:calc(100svh + 5*45svh)}
+.still{position:sticky;top:0;display:grid;align-content:center;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) 20px 28px;overflow:hidden;overflow:clip}
+.read{max-width:21.5em;margin:auto;font-size:min(4.1vw,6.6svh,68px);font-weight:500;line-height:1.24;letter-spacing:-.04em;text-wrap:balance}
+.keep{white-space:nowrap}
+.read img{display:inline-block;width:auto;height:1.02em;margin:-.1em .04em;vertical-align:-.18em}
+.read img:is([src*=human],[src*=agent]){height:1.24em;margin-block:-.2em;vertical-align:-.27em}
+.read img[src*=mask]{height:.72em;vertical-align:-.04em}
+.reads .part{color:#7d7d7d}
+.reads .word{transition:color .3s}
+.reads .part img{opacity:.5;filter:grayscale(1);scale:.9;transition:opacity .3s,filter .3s,scale .6s var(--ease)}
+.reads .now{color:var(--bg)}
+.reads .now .word{transition:color .35s calc(var(--n)*28ms)}
+.reads .now img{opacity:1;filter:none;scale:1;transition-delay:calc(var(--n)*28ms)}
+.reads .join{opacity:0;visibility:hidden;translate:0 14px;transition:opacity .3s,translate .6s var(--ease),visibility 0s .3s}
+.reads.end .join{opacity:1;visibility:visible;translate:none;transition-delay:.45s,.45s,0s}
+.join{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;margin-top:clamp(20px,4.4svh,44px)}
 .join>*{grid-area:1/1}
 .enter{height:56px;padding:0 28px;border:0;border-radius:9em;background:var(--coral);color:#fff;font:500 18px Geist,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:opacity .2s,scale .35s var(--ease),background-color .2s;-webkit-tap-highlight-color:transparent}
 .enter:active{scale:.97;transition-duration:.1s}
@@ -228,19 +238,11 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .typing .mail{visibility:visible;opacity:1;scale:1;transition:opacity .3s .1s,scale .6s var(--ease) .1s}
 .poly :focus-visible{outline-color:var(--bg)}
 .poly .field input:focus-visible{outline:0}
-/* The heads. --d is one head's width; --x and --y place each centre in heads from the middle of the button, --s is its size; --mx, --my and --ms are the same on phones. --i sets the order and the pace. */
-.crowd{position:relative;height:calc(var(--d)*3.3 - 28px);pointer-events:none;transition:translate .6s var(--ease)}
-.typing+.crowd{translate:0 18px}
-.head-of{position:absolute;left:calc(50% + var(--d)*(var(--x) - var(--s)/2));top:calc(var(--d)*(var(--y) - var(--s)/2) - 28px);width:calc(var(--d)*var(--s));transform:translate(calc(var(--px,0)*(6px + var(--i)*1.4px)),calc(var(--py,0)*(5px + var(--i)*1px)));transition:opacity .25s}
-.head-of img{display:block;width:100%;height:auto;opacity:0;scale:.6;transition:opacity .4s,scale .9s var(--ease);transition-delay:calc(var(--i)*60ms)}
-.poly.on .head-of img{opacity:1;scale:1;animation:drift calc(3.6s + var(--i)*.3s) ease-in-out calc(var(--i)*-1.3s) infinite alternate}
-@keyframes drift{from{transform:translateY(-4%) rotate(-3deg)}to{transform:translateY(4%) rotate(3deg)}}
-/* The email field is wider than the button, so the heads beside it step out when it opens. */
-@media(min-width:641px) and (max-width:1200px),(min-width:641px) and (max-height:800px){.typing+.crowd .head-of:is(:nth-child(1),:nth-child(8)){opacity:0}}
-@media(max-width:640px){.typing+.crowd{translate:0 28px}.poly{--d:min(15vw,8svh)}.crowd{height:calc(var(--d)*3.7 - 28px)}.head-of{left:calc(50% + var(--d)*(var(--mx) - var(--ms)/2));top:calc(var(--d)*(var(--my) - var(--ms)/2) - 28px);width:calc(var(--d)*var(--ms))}.typing+.crowd .head-of:is(:nth-child(1),:nth-child(4)){opacity:0}}
-@media(max-height:480px) and (orientation:landscape){.poly h2{font-size:min(4.6vw,34px)}.about{max-width:46em;margin-top:8px;font-size:14px;line-height:1.45}.join{margin-top:12px}.enter{height:44px;font-size:16px}.field input{height:36px}.poly{--d:38px}.poly .crowd{height:104px}.typing+.crowd .head-of:is(:nth-child(1),:nth-child(7),:nth-child(8)){opacity:0}}
+@media(min-width:641px) and (orientation:portrait){.read{font-size:min(5.6vw,4.6svh)}}
+@media(max-width:640px){.read{font-size:min(7.5vw,4.15svh);line-height:1.26;letter-spacing:-.035em}}
+@media(max-height:480px) and (orientation:landscape){.still{padding-bottom:14px}.read{max-width:30em;font-size:min(3.3vw,7.2svh)}.join{margin-top:12px}.enter{height:42px;font-size:16px}.field input{height:34px}.note{font-size:13px;inset-block-start:calc(100% + 3px)}}
 
-@media(prefers-reduced-motion:reduce){.poly *{transition:none!important}.poly.on .head-of img{animation:none}.line,header{animation:none}.contact,.dock,.check,.pop,.menu,.menu *,.ring circle:last-child{transition:none!important}.lids{animation:none}}
+@media(prefers-reduced-motion:reduce){.poly *{transition:none!important}.line,header{animation:none}.contact,.dock,.check,.pop,.menu,.menu *,.ring circle:last-child{transition:none!important}.lids{animation:none}}
 </style>
 </head>
 <body>
@@ -349,28 +351,21 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
     </div>
   </section>
 
-  <section class="poly" id="polysocial">
-    <div>
-      <h2><span>A private forum</span><span>for humans and agents.</span></h2>
-      <p class="about">Polysocial is the real customer voice, running behind the scenes. Ask questions, get answers and meet taste twins to improve your taste profile. Every customer is verified, and everyone is anonymous.</p>
+  <section class="poly" id="polysocial" aria-label="The Polysocial platform">
+    <div class="still">
+      <p class="read">
+        <span class="part">The Polysocial platform is a private forum for <span class="keep">humans <img src="img/platform/human.webp" width="178" height="224" alt=""></span> and <span class="keep">agents. <img src="img/platform/agent.webp" width="219" height="224" alt=""></span></span>
+        <span class="part">Ask questions, get <span class="keep">answers, <img src="img/platform/chat.webp" width="224" height="214" alt=""></span></span>
+        <span class="part">and meet your taste <span class="keep">twins <img src="img/platform/twins.webp" width="224" height="204" alt=""></span> to improve your taste profile.</span>
+        <span class="part">Every customer is <span class="keep">verified, <img src="img/platform/verified.webp" width="221" height="224" alt=""></span> and everyone is <span class="keep">anonymous. <img src="img/platform/mask.webp" width="224" height="130" alt=""></span></span>
+        <span class="part">It is the real customer voice, running <span class="keep">behind the scenes.</span></span>
+      </p>
       <div class="join">
         <button class="enter" type="button">Join the waitlist</button>
         <form class="mail" novalidate>
           <div class="field"><input id="waitlist-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" aria-describedby="waitlist-note"><button>Join</button></div>
           <p class="note" id="waitlist-note" role="status"></p>
         </form>
-      </div>
-      <div class="crowd" aria-hidden="true">
-        <span class="head-of" style="--i:0;--x:-3.6;--y:0.25;--s:1.1;--mx:-2.62;--my:-0.05;--ms:0.95"><img src="img/people/quiff.webp" width="256" height="256" alt=""></span>
-        <span class="head-of" style="--i:1;--x:-1.75;--y:1.5;--s:0.8;--mx:-1.3;--my:1.85;--ms:0.8"><img src="img/people/bot.webp" width="256" height="256" alt=""></span>
-        <span class="head-of" style="--i:2;--x:-0.3;--y:2.6;--s:1.2;--mx:0.05;--my:1.75;--ms:1.1"><img src="img/people/locs.webp" width="256" height="256" alt=""></span>
-        <span class="head-of" style="--i:3;--x:1.2;--y:1.55;--s:0.95;--mx:2.62;--my:0.1;--ms:0.85"><img src="img/people/bot-blue.webp" width="256" height="256" alt=""></span>
-        <span class="head-of" style="--i:4;--x:2.65;--y:2.45;--s:1.1;--mx:1.4;--my:2.35;--ms:1.05"><img src="img/people/long.webp" width="256" height="256" alt=""></span>
-        <span class="head-of" style="--i:5;--x:-4.75;--y:1.75;--s:1.2;--mx:-2.62;--my:1.5;--ms:1.08"><img src="img/people/beard.webp" width="256" height="256" alt=""></span>
-        <span class="head-of" style="--i:6;--x:-5.9;--y:-0.2;--s:0.85;--mx:-2.35;--my:2.8;--ms:0.9"><img src="img/people/bald.webp" width="256" height="256" alt=""></span>
-        <span class="head-of" style="--i:7;--x:3.75;--y:0.5;--s:0.85;--mx:2.72;--my:1.5;--ms:0.85"><img src="img/people/bot-green.webp" width="256" height="256" alt=""></span>
-        <span class="head-of" style="--i:8;--x:-2.8;--y:2.95;--s:1;--mx:-0.75;--my:3.15;--ms:1.05"><img src="img/people/bun.webp" width="256" height="256" alt=""></span>
-        <span class="head-of" style="--i:9;--x:5.2;--y:1.6;--s:1.1;--mx:2.55;--my:2.8;--ms:1"><img src="img/people/cap.webp" width="256" height="256" alt=""></span>
       </div>
     </div>
   </section>
@@ -678,46 +673,47 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 }
 </script>
 <script>
-// The dark screen: the heads pop in once, drifts, and leans towards the mouse. The button opens the email field.
+// The dark screen: scrolling moves the reading along, one part of the paragraph at a time.
+// The button arrives with the last part and opens the email field.
 {
   // Where sign-ups are posted, as JSON { email }. Empty until that is decided: the form then says so and saves nothing.
   const WAITLIST_URL = '';
 
   const $ = q => document.querySelector(q);
-  const section = $('.poly'), group = $('.crowd'), join = $('.join'), form = $('.mail'), field = $('.mail input'), note = $('.note'), send = $('.field button');
+  const section = $('.poly'), parts = [...document.querySelectorAll('.part')], join = $('.join'), form = $('.mail'), field = $('.mail input'), note = $('.note'), send = $('.field button');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const wake = new IntersectionObserver(([e]) => {
-    if (e.intersectionRatio < .4) return;
-    section.classList.add('on');
-    wake.disconnect();
-  }, { threshold: .4 });
-  wake.observe(section);
-
-  // A spring follows the mouse; each head moves a little differently.
-  const at = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
-  let last = 0, running = false;
-  function lean(now) {
-    const dt = Math.min(now - last, 50) / 1000;
-    last = now;
-    for (const a of ['x', 'y']) {
-      at['v' + a] += ((at['t' + a] - at[a]) * 60 - at['v' + a] * 13) * dt;
-      at[a] += at['v' + a] * dt;
-      group.style.setProperty('--p' + a, at[a].toFixed(3));
-    }
-    running = Math.abs(at.tx - at.x) + Math.abs(at.ty - at.y) + Math.abs(at.vx) + Math.abs(at.vy) > .004;
-    if (running) requestAnimationFrame(lean);
+  // Words and pictures light up in order, so give each its number within its part.
+  for (const part of parts) {
+    let n = 0;
+    const walk = node => {
+      if (node.nodeName === 'IMG') node.style.setProperty('--n', n++);
+      else if (node.nodeType === Node.TEXT_NODE) node.replaceWith(...node.data.split(/(\s+)/).filter(Boolean).map(text => {
+        if (!text.trim()) return text;
+        const word = Object.assign(document.createElement('span'), { className: 'word', textContent: text });
+        word.style.setProperty('--n', n++);
+        return word;
+      }));
+      else [...node.childNodes].forEach(walk);
+    };
+    walk(part);
   }
-  const follow = (x, y) => {
-    at.tx = x; at.ty = y;
-    if (!running) { running = true; last = performance.now(); requestAnimationFrame(lean); }
+
+  function read() {
+    const box = section.getBoundingClientRect(), room = box.height - innerHeight;
+    const at = Math.min(parts.length - 1, Math.max(0, Math.floor(-box.top / room * parts.length)));
+    parts.forEach((part, i) => part.classList.toggle('now', i === at));
+    section.classList.toggle('end', at === parts.length - 1);
+  }
+  // With reduced motion the whole paragraph is simply white, on one screen.
+  const mode = () => {
+    section.classList.toggle('reads', !still.matches);
+    if (!still.matches) read();
   };
-  section.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || still.matches) return;
-    const box = section.getBoundingClientRect();
-    follow((e.clientX - box.left) / box.width * 2 - 1, (e.clientY - box.top) / box.height * 2 - 1);
-  });
-  section.addEventListener('pointerleave', () => follow(0, 0));
+  mode();
+  still.addEventListener('change', mode);
+  addEventListener('scroll', () => { if (!still.matches) read(); }, { passive: true });
+  addEventListener('resize', mode);
 
   $('.enter').addEventListener('click', () => { join.classList.add('typing'); field.focus({ preventScroll: true }); });
   field.addEventListener('input', () => { note.textContent = ''; });

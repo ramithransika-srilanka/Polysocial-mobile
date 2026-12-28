@@ -1,0 +1,2 @@
+Avatar, robot and icons: modelled for Polysocial in Blender. No third-party artwork.
+The scripts that make them are in tools/avatars/.

@@ -1,9 +1,10 @@
-# Polysocial heads
+# Polysocial 3D heads and icons
 
-The ten 3D heads and robots on truth.polysocial.cc (`site/truth/img/people/`), modelled in code and rendered with Blender.
+Modelled in code and rendered with Blender. The Polysocial section of truth.polysocial.cc uses six of them (`site/truth/img/platform/`).
 
     python3 -m venv v && v/bin/pip install bpy scikit-image pillow   # bpy 5.3, Python 3.13
-    v/bin/python heads.py 640 32 beard bot                           # size, samples, names
+    v/bin/python heads.py 640 32 beard bot-blue                      # size, samples, names
+    v/bin/python icons.py 512 32 chat twins verified mask
 
-Pictures land in `out/`. Expressions are the arguments of `human()`, poses are in `POSE`.
-The site's `quiff`, `locs`, `long` and `cap` are `curls`, `coils`, `red` and `fringe` here. Each is trimmed, centred on a square and saved as a 256px WebP.
+Pictures land in `out/`. In `heads.py`, expressions are the arguments of `human()` and poses are in `POSE`.
+On the site `beard` is `human.webp` and `bot-blue` is `agent.webp`. Each picture is trimmed to its edges and saved as WebP, at most 224px a side.
