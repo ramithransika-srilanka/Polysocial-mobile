@@ -262,19 +262,20 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .brands :focus-visible{outline-color:var(--ink)}
 .brands .field input:focus-visible{outline:0}
 
-/* The essay: a white sheet over the coral one. The whole of it is one link. */
-.essay{position:relative;z-index:2;display:grid;align-content:center;min-height:100vh;min-height:100svh;padding:calc(var(--bar) + 32px) clamp(20px,4.4vw,64px) 64px;background:#fff}
+/* Four articles on a white sheet over the coral one. Below 900px they are a row to swipe. */
+.essay{--side:max(clamp(20px,4.4vw,64px),(100% - 1312px)/2);position:relative;z-index:2;display:grid;align-content:center;min-height:100vh;min-height:100svh;padding:calc(var(--bar) + 24px) 0 56px;background:#fff}
 .flow .essay{margin-top:-100vh;margin-top:-100svh}
-.essay>a{display:grid;gap:28px;width:100%;max-width:1312px;margin:auto;color:inherit;text-decoration:none}
-.thumb{display:block;border-radius:clamp(20px,2.4vw,36px);overflow:hidden;overflow:clip;background:#ffc9b8}
-.thumb img{display:block;width:100%;height:auto;transition:scale 1s var(--ease)}
-.intro{display:block}
+.essay h2{margin-inline:var(--side);padding-bottom:18px;border-bottom:1px solid #ddd;font-size:18px;line-height:1.3;letter-spacing:-.02em;text-align:left}
+.essay ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:28px var(--side) 0;list-style:none}
+.essay a{display:block}
+.top{display:flex;align-items:center;height:32px;margin-bottom:14px;color:#6b6b6b;font-size:16px;letter-spacing:-.01em}
 .essay .label{background:var(--coral);color:#fff}
-.title{display:block;margin-top:.42em;font-size:clamp(38px,5.1vw,76px);font-weight:500;line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
-.more{display:inline-flex;align-items:center;gap:.4em;margin-top:clamp(20px,2.6vw,36px);font-size:18px;font-weight:500;letter-spacing:-.02em}
-.more svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .5s var(--ease)}
-@media(hover:hover){.essay>a:hover img{scale:1.03}.essay>a:hover .more svg{translate:4px}}
-@media(min-width:900px){.essay>a{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:center;gap:clamp(36px,4.6vw,72px)}}
+.pic{display:grid;place-items:center;width:100%;aspect-ratio:4/5;max-height:max(180px,100vh - 378px);max-height:max(180px,100svh - 378px);border-radius:6px;background:#ededed;color:#b3b3b3;transition:background-color .3s}
+.pic svg{width:32px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.essay h3{margin-top:18px;font-size:clamp(20px,1.7vw,24px);font-weight:500;line-height:1.18;letter-spacing:-.035em;text-wrap:balance}
+.essay p{margin-top:8px;color:#6b6b6b;font-size:16px;line-height:1.45;letter-spacing:-.01em}
+@media(hover:hover){.essay a[href]:hover .pic{background:#e2e2e2}.essay a[href]:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
+@media(max-width:899px){.essay ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76vw,340px);gap:16px;padding-bottom:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none}.essay ul::-webkit-scrollbar{display:none}.essay li{scroll-snap-align:start}}
 /* Text and links as on polysocial.cc. */
 footer{position:relative;z-index:2;padding:0 clamp(20px,4.4vw,64px) 40px;background:#fff;color:#6b6b6b;font-size:15px;line-height:1.5}
 footer>div{max-width:1312px;margin:auto;padding-top:20px;border-top:1px solid #c9c9c9}
@@ -432,15 +433,35 @@ header{z-index:4}
     </div>
   </section>
 
-  <section class="essay" id="essay">
-    <a href="conversation-economy.html">
-      <span class="thumb"><img src="img/conversation-economy.webp" width="1600" height="1000" alt="A person in a green beanie and a blue robot talking, each with a speech bubble" loading="lazy"></span>
-      <span class="intro">
-        <span class="label">Must read</span>
-        <span class="title" role="heading" aria-level="2">Welcome to the conversation economy.</span>
-        <span class="more">Read the essay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </span>
-    </a>
+  <!-- Placeholders: the pictures, the short lines, and the titles and links of the last three. -->
+  <section class="essay" id="essay" aria-labelledby="ideas">
+    <h2 id="ideas">Ideas worth sharing</h2>
+    <ul>
+      <li><a href="conversation-economy.html">
+        <span class="top"><span class="label">Must read</span></span>
+        <span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.6-3.6 3 2.2 4-4.1 4.9 4.6"/></svg></span>
+        <h3>Welcome to the conversation economy</h3>
+        <p>A short line about this article goes here.</p>
+      </a></li>
+      <li><a>
+        <span class="top">Topic</span>
+        <span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.6-3.6 3 2.2 4-4.1 4.9 4.6"/></svg></span>
+        <h3>Article title goes here</h3>
+        <p>A short line about this article goes here.</p>
+      </a></li>
+      <li><a>
+        <span class="top">Topic</span>
+        <span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.6-3.6 3 2.2 4-4.1 4.9 4.6"/></svg></span>
+        <h3>Article title goes here</h3>
+        <p>A short line about this article goes here.</p>
+      </a></li>
+      <li><a>
+        <span class="top">Topic</span>
+        <span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.6-3.6 3 2.2 4-4.1 4.9 4.6"/></svg></span>
+        <h3>Article title goes here</h3>
+        <p>A short line about this article goes here.</p>
+      </a></li>
+    </ul>
   </section>
 </main>
 <footer>
