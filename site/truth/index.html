@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. Then a dark screen for the Polysocial platform holds one paragraph that is read as you scroll, a coral sheet for brands slides over it with a Join the waitlist button, and a white sheet holds a row of four articles, the first tagged Must read, then a video box, above the footer. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. Then a dark screen for the Polysocial platform holds one paragraph that is read as you scroll, a coral sheet for brands slides over it with a Join the waitlist button, and a white sheet holds a row of four articles, the first tagged Must read, then a YouTube video, above the footer. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -278,10 +278,9 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .essay p{margin-top:8px;color:#6b6b6b;font-size:16px;line-height:1.45;letter-spacing:-.01em}
 @media(hover:hover){.essay a[href]:hover .pic{background:#e2e2e2}.essay a[href]:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
 @media(max-width:899px){.essay ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76vw,340px);gap:16px;padding-bottom:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none}.essay ul::-webkit-scrollbar{display:none}.essay li{scroll-snap-align:start}}
-/* One 16:9 box, never taller than the screen under the bar. */
+/* One 16:9 YouTube video, never taller than the screen under the bar. */
 .video{position:relative;z-index:2;padding:24px clamp(20px,4.4vw,64px) clamp(64px,8vw,112px);background:#fff}
-.screen{display:grid;place-items:center;width:100%;max-width:min(1312px,(100vh - var(--bar) - 48px)*16/9);max-width:min(1312px,(100svh - var(--bar) - 48px)*16/9);aspect-ratio:16/9;margin:auto;border-radius:6px;background:#ededed;color:#b3b3b3;overflow:hidden}
-.screen svg{width:clamp(40px,5vw,64px);fill:currentColor}
+.screen{display:grid;place-items:center;width:100%;max-width:min(1312px,(100vh - var(--bar) - 48px)*16/9);max-width:min(1312px,(100svh - var(--bar) - 48px)*16/9);aspect-ratio:16/9;margin:auto;border-radius:6px;background:var(--ink);overflow:hidden}
 .screen iframe{width:100%;height:100%;border:0}
 /* Text and links as on polysocial.cc. */
 footer{position:relative;z-index:2;padding:0 clamp(20px,4.4vw,64px) 40px;background:#fff;color:#6b6b6b;font-size:15px;line-height:1.5}
@@ -472,7 +471,7 @@ header{z-index:4}
   </section>
 
   <section class="video" aria-label="Video">
-    <div class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z"/></svg></div>
+    <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/JJyfrgnIi6I?rel=0" title="We are launching Truth API for commerce." loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
   </section>
 </main>
 <footer>
@@ -870,10 +869,6 @@ header{z-index:4}
     }
   });
 }
-
-// The video under the articles. Put its YouTube id here, the part after "v=" in the link. Until then the box is a grey placeholder.
-const VIDEO_ID = '';
-if (VIDEO_ID) document.querySelector('.screen').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 </script>
 </body>
 </html>
