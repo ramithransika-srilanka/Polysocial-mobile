@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A product photo sits inside the headline and flips to the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise, and two line-drawn hands make a pinky promise in a looping animation. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A product photo sits inside the headline and flips to the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise, and two line-drawn hands curl their fingers, hook little fingers and shake on it in a looping animation. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -53,42 +53,10 @@ h1{white-space:nowrap}
 .stripe{position:relative;padding:.42em 16px .46em;background:var(--ink);color:var(--bg);font-size:var(--big)}
 .stripe h2{text-wrap:balance}
 
-/* Pinky promise: line art over the sentence's frame, arms running off the bottom edge */
-.pact{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:clamp(40px,5svh,72px);min-height:100vh;min-height:100svh;padding:clamp(72px,10svh,128px) 16px 0;overflow:hidden}
-.say{max-width:12.4em;text-wrap:balance}
-.pinky{display:block;width:min(680px,118vw,66svh);flex:none;overflow:visible;fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-.skin{fill:var(--bg);stroke:none}
-.hand{transform-box:view-box}
-.left{transform-origin:10% 100%}
-.right{transform-origin:90% 100%}
-/* Before it is seen the hands wait apart; .go draws them, then the loop runs: meet, hook, shake twice, let go. */
-.wait .left{transform:translate(-58px,26px) rotate(-5deg)}
-.wait .right{transform:translate(58px,26px) rotate(5deg)}
-.wait [pathLength]{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;opacity:0}
-.go [pathLength]{animation:draw .9s cubic-bezier(.5,0,.2,1) calc(var(--i)*70ms) forwards}
-.go .left{animation:left 4.8s 1.7s infinite}
-.go .right{animation:right 4.8s 1.7s infinite}
-@keyframes draw{1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
-@keyframes left{
-  0%,100%{transform:translate(-58px,26px) rotate(-5deg);animation-timing-function:cubic-bezier(.5,0,.15,1)}
-  20%{transform:none;animation-timing-function:ease-in-out}
-  24%{transform:translate(-5px,2px);animation-timing-function:ease-in-out}
-  28%{transform:none;animation-timing-function:ease-in-out}
-  34%,48%{transform:translateY(20px);animation-timing-function:ease-in-out}
-  41%{transform:translateY(-14px);animation-timing-function:ease-in-out}
-  54%{transform:translateY(-8px);animation-timing-function:ease-in-out}
-  60%,82%{transform:none;animation-timing-function:cubic-bezier(.5,0,.3,1)}
-}
-@keyframes right{
-  0%,100%{transform:translate(58px,26px) rotate(5deg);animation-timing-function:cubic-bezier(.5,0,.15,1)}
-  20%{transform:none;animation-timing-function:ease-in-out}
-  24%{transform:translate(5px,2px);animation-timing-function:ease-in-out}
-  28%{transform:none;animation-timing-function:ease-in-out}
-  34%,48%{transform:translateY(20px);animation-timing-function:ease-in-out}
-  41%{transform:translateY(-14px);animation-timing-function:ease-in-out}
-  54%{transform:translateY(-8px);animation-timing-function:ease-in-out}
-  60%,82%{transform:none;animation-timing-function:cubic-bezier(.5,0,.3,1)}
-}
+/* Pinky promise: a hand-drawn loop, arms running off the bottom edge */
+.pact{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:clamp(24px,4svh,56px);min-height:100vh;min-height:100svh;padding:clamp(72px,10svh,128px) 0 0;overflow:hidden}
+.say{max-width:12.4em;padding-inline:16px;text-wrap:balance}
+.pinky{display:block;flex:none;width:min(760px,132vw,67svh);aspect-ratio:1200/780;margin-bottom:-6px}
 
 /* Keeps the promise on one line from here up. */
 @media(min-width:900px){:root{--big:min(8.2vw,116px)}}
@@ -118,41 +86,7 @@ h1{white-space:nowrap}
 
   <section class="pact">
     <p class="say">We will show you the truth about every product in the way you want.</p>
-    <svg class="pinky" viewBox="0 20 866 560" role="img" aria-label="Two hands making a pinky promise">
-      <g class="hand left">
-        <path class="skin" d="M0 552C10.7 540 38.6 511.2 60 485C81.4 458.8 103 429.1 120 405C135 383.7 145.7 364.3 155 350C161.6 339.9 167.4 333.9 172 325C176.6 316.1 179.6 309.8 181 300C182.4 290.2 180.4 281.6 180 270C179.6 258.4 178.6 247.5 179 235C179.4 222.5 180.4 210.7 182 200C183.5 189.8 185.9 182.1 188 175C189.9 168.8 191 164.6 194 160C197 155.4 200 152.7 205 149C210.5 144.9 217.3 141.5 225 137C232.7 132.5 240.7 127.4 248 124C254.9 120.8 260.3 121.9 266 118C271.7 114.1 274.8 107.7 280 102C285.2 96.3 290.2 89.9 295 86C299.2 82.6 302.5 80.4 307 80C311.5 79.6 315.9 81.1 320 84C324.1 86.9 326.2 93.1 330 96C333.7 98.8 337.3 97.1 341 100C345.3 103.4 349.4 112.1 354 115C358.4 117.7 362.4 113.6 367 116C371.8 118.5 375.1 126 381 129C386.9 132 392.6 130.5 400 133C407.9 135.7 417.5 140.4 425 144C431.9 147.3 437.4 149.2 442 153C446.6 156.8 450.2 159.1 451 165C451.9 171.6 449 181.1 447 190C445 198.9 442.9 206.1 440 215C437.1 223.9 434.6 232 431 240C427.4 248 425.3 252.6 420 260C414.5 267.7 408 273.8 400 283C391.1 293.2 379.8 306.5 370 317C360.4 327.3 353.9 334.3 345 342C336.1 349.7 328 353 320 360C312 367 307.3 373.1 300 381C292.7 388.9 284.7 395.6 279 404C273.3 412.4 273.1 418.8 268 428C261.9 438.9 254.8 450.6 245 465C233.8 481.4 220.2 498.6 205 520C189.8 541.4 175.2 561.8 160 585C144.8 608.2 134.3 626.6 120 650C105.7 673.4 87.1 704.2 80 716"/>
-        <path pathLength="1" style="--i:0" d="M-12 566C0.9 551.5 36.4 513.8 60 485C83.6 456.2 103 429.1 120 405C135 383.7 145.7 364.3 155 350C161.6 339.9 167.4 333.9 172 325C176.6 316.1 179.6 309.8 181 300C182.4 290.2 180.4 281.6 180 270C179.6 258.4 178.6 247.5 179 235C179.4 222.5 180.4 210.7 182 200C183.5 189.8 185.7 182.3 188 175C190.1 168.3 191.8 163.6 195 159C198.2 154.4 201.2 152.5 206 149C211.4 145.1 217.5 141.5 225 137C232.5 132.5 240.7 127.4 248 124C254.9 120.8 260.1 118.5 266 118C271.9 117.5 276.2 118.7 281 121C285.8 123.3 289.1 126.5 293 131C296.9 135.5 299.6 141 303 146C306.4 151 309.3 154.7 312 159C314.7 163.3 318 166.2 318 170C318 173.8 315.4 177.3 312 180C308.6 182.7 304 184.1 299 185C294 185.9 289.5 185.5 284 185C278.5 184.5 274.1 183.2 268 182C261.9 180.8 256.8 179.8 250 178C243.2 176.2 236.4 174.9 230 172C223.6 169.1 216.9 163.8 214 162"/>
-        <path pathLength="1" style="--i:1" d="M266 118C268.5 115.1 274.8 107.7 280 102C285.2 96.3 290.2 89.9 295 86C299.2 82.6 302.5 80.4 307 80C311.5 79.6 315.9 81.1 320 84C324.1 86.9 328.2 93.9 330 96"/>
-        <path pathLength="1" style="--i:2" d="M306 147C304.8 144 299.5 136.2 299 130C298.5 123.8 300.3 117.7 303 112C305.7 106.3 309.2 101 314 98C318.8 95 325 94.5 330 95C335 95.5 337.9 97.6 342 101C346.3 104.6 351.9 112.5 354 115"/>
-        <path pathLength="1" style="--i:3" d="M318 163C318.7 160.5 319.2 154.1 322 149C325.2 143.1 331.2 135.7 336 130C340.7 124.4 344.7 119.9 349 117C352.8 114.5 355.9 113.6 360 114C364.1 114.4 368.2 116.3 372 119C375.8 121.7 379.4 127.2 381 129"/>
-        <path pathLength="1" style="--i:4" d="M381 129C384.4 129.7 392.6 130.5 400 133C407.9 135.7 417.5 140.4 425 144C431.9 147.3 437.4 149.2 442 153C446.6 156.8 450.3 160.5 451 165C451.7 169.5 449.4 173.6 446 178C442.6 182.5 437.4 186.4 432 190C426.6 193.6 421.7 196.2 416 198C410.3 199.8 405.4 200.4 400 200C394.6 199.6 389.9 198.7 386 196C382.1 193.3 378.5 189.1 378 185C377.5 180.9 379.8 176.8 383 173C386.2 169.2 390.6 166.5 396 164C401.4 161.5 410 159.9 413 159"/>
-        <path pathLength="1" style="--i:5" d="M381 129C380.6 132 381.3 139.8 379 146C376.7 152.2 372.8 157.4 368 164C363.2 170.6 357.7 177.8 352 183C346.4 188.1 340.1 188.5 336 193C331.9 197.5 332.2 202.2 329 208C325.6 214.1 321.3 221.8 317 227C313 231.8 309.3 234.7 305 237C300.7 239.3 297.5 239.8 293 240C288.5 240.2 283.2 239.4 280 238C277.1 236.7 275.3 235.1 275 232C274.6 228.1 276.2 220.8 278 216C279.8 211.2 283.8 207 285 205"/>
-        <path pathLength="1" style="--i:6" d="M273 186C272.1 189.4 270 197.7 268 205C266 212.3 262 222 262 227C262 230.4 265.7 232.1 268 233C270.3 233.9 273.8 232.2 275 232"/>
-        <path pathLength="1" style="--i:7" d="M451 165C450.3 169.5 449 181.1 447 190C445 198.9 442.9 206.1 440 215C437.1 223.9 434.6 232 431 240C427.4 248 425.3 252.6 420 260C414.5 267.7 408 273.8 400 283C391.1 293.2 379.8 306.5 370 317C360.4 327.3 353.9 334.3 345 342C336.1 349.7 328 353 320 360C312 367 307.3 373.1 300 381C292.7 388.9 284.7 395.6 279 404C273.3 412.4 273.1 418.8 268 428C261.9 438.9 254.8 450.6 245 465C233.8 481.4 220.2 498.6 205 520C189.8 541.4 175.2 561.8 160 585C144.8 608.2 135 625.5 120 650C105 674.5 83.9 709.1 76 722"/>
-        <path pathLength="1" style="--i:8" d="M312 159C310.4 157.2 306.8 151.5 303 149C299.2 146.5 295.3 144.8 291 145C286.7 145.2 281 147 279 150C277 153 278.2 158.2 280 162C281.8 165.8 284.9 169.8 289 171C293.1 172.2 297.8 169.2 303 169C308.2 168.8 315.3 169.8 318 170"/>
-        <path pathLength="1" style="--i:9" d="M283 248C278.9 251.6 269.1 261.4 260 268C250.9 274.6 241.6 281.1 232 285C222.4 288.9 210.6 289.1 206 290"/>
-        <path pathLength="1" style="--i:10" d="M338 212C339.6 215.2 342 224.1 347 230C352 235.9 359.2 240.2 366 245C372.8 249.8 380 252.5 385 257C389.7 261.2 392.4 267.7 394 270"/>
-        <path pathLength="1" style="--i:11" d="M190 314C194.5 317 206.8 323.1 215 331C223.2 338.9 228.7 349.6 236 358C243.3 366.4 249.6 373 256 378C261.6 382.4 269.1 384.6 272 386"/>
-      </g>
-      <g class="hand right">
-        <path class="skin" d="M657 712C654 699.1 647 668.7 640 640C632.5 609.3 622.5 572.1 615 540C607.6 508.1 603.7 484.1 598 460C592.7 437.8 588 419.3 583 405C579.3 394.4 575.4 388.9 570 380C564.6 371.1 558.7 361.8 553 355C547.9 348.9 544 347.2 538 342C531.2 336.1 523.6 329.5 515 322C506.4 314.5 499.4 309.4 490 300C480.2 290.2 470.5 277.9 460 267C449.5 256.1 441.7 248.3 431 239C420.3 229.7 408.9 222 400 215C392.4 209 386.7 205.9 381 200C375.3 194.1 371.2 188.2 368 182C364.8 175.8 363.9 171.6 363 165C362.1 158.4 361.8 150.7 363 145C364.2 139.6 366.6 136 370 133C373.4 130 376.8 128.2 382 128C387.4 127.8 393.2 129.7 400 132C406.8 134.3 415.4 137.8 420 141C423.6 143.5 425.5 146.6 426 150C426.5 153.4 425.7 157 423 160C420.3 163 415.5 165.6 411 167C406.5 168.4 402.1 167.1 398 168C393.9 168.9 390.1 169.7 388 172C385.9 174.3 385.1 178 386 181C386.9 184 389.2 187.2 393 189C396.8 190.8 401.6 191.5 407 191C412.4 190.5 417.5 188.1 423 186C428.5 183.9 432.8 181.5 438 179C443.2 176.5 449.3 175.4 452 172C454.7 168.6 453.7 164.8 453 160C452.3 155.2 449.2 151.2 448 145C446.8 138.8 445.8 130.9 446 125C446.2 119.7 446.5 115.9 449 112C451.5 108.1 455.9 105.1 460 103C464.1 100.9 467.9 99.8 472 100C476.1 100.2 479.4 101.5 483 104C486.6 106.5 490 115.4 492 114C494 112.6 492.2 101.4 494 96C495.8 90.6 497.4 87 502 84C506.6 81 514.6 79.5 520 79C524.8 78.5 529 79.8 532 81C534.6 82.1 535.6 88 537 86C538.4 84 538 74.6 540 70C542 65.4 543.9 62.7 548 60C552.1 57.3 557.6 55.5 563 55C568.4 54.5 573.2 55.2 578 57C582.8 58.8 586.8 62.5 590 65C592.7 67.1 592.8 70 596 71C600.5 72.4 608.6 72.6 615 73C621.4 73.4 626.6 74.1 632 73C637.4 71.9 640 68.4 645 67C650 65.6 655.4 64.5 660 65C664.6 65.5 667.3 66.8 671 70C674.9 73.4 677.4 78.6 682 84C687.2 90.1 693.6 96.7 700 104C706.4 111.3 713.2 117.7 718 125C722.8 132.3 725.4 137.9 727 145C728.6 152.1 727.8 157 727 165C726.1 173.9 723.8 184.3 722 195C720.2 205.7 719 214.3 717 225C715 235.7 712.2 246.1 711 255C709.9 262.9 709.4 267 710 275C710.7 284.8 712.9 296.6 715 310C717.1 323.4 719 335.7 722 350C725 364.3 727.4 375.7 732 390C736.6 404.3 741.2 414.2 748 430C755.7 447.9 763.9 466.8 775 490C786.1 513.2 797.5 536.8 810 560C822.5 583.2 832.5 600 845 620C857.5 640 873.8 662.7 880 672"/>
-        <path pathLength="1" style="--i:0" d="M661 722C657.2 707.4 648.2 672.5 640 640C631.8 607.5 622.5 572.1 615 540C607.6 508.1 603.7 484.1 598 460C592.7 437.8 588 419.3 583 405C579.3 394.4 575.4 388.9 570 380C564.6 371.1 558.7 361.8 553 355C547.9 348.9 544 347.2 538 342C531.2 336.1 523.6 329.5 515 322C506.4 314.5 499.4 309.4 490 300C480.2 290.2 470.5 277.9 460 267C449.5 256.1 441.7 248.3 431 239C420.3 229.7 408.9 222 400 215C392.4 209 386.7 205.9 381 200C375.3 194.1 371.2 188.2 368 182C364.8 175.8 363.9 171.6 363 165C362.1 158.4 361.8 150.7 363 145C364.2 139.6 366.6 136 370 133C373.4 130 376.8 128.2 382 128C387.4 127.8 393.2 129.7 400 132C406.8 134.3 415.4 137.8 420 141C423.6 143.5 425.5 146.6 426 150C426.5 153.4 425.7 157 423 160C420.3 163 415.5 165.6 411 167C406.5 168.4 402.1 167.1 398 168C393.9 168.9 390.1 169.7 388 172C385.9 174.3 385.1 178 386 181C386.9 184 389.2 187.2 393 189C396.8 190.8 401.6 191.5 407 191C412.4 190.5 417.5 188.1 423 186C428.5 183.9 432.8 181.5 438 179C443.2 176.5 446.8 173.8 452 172C457.2 170.2 464.3 169.5 467 169"/>
-        <path pathLength="1" style="--i:1" d="M452 172C452.2 169.9 453.7 164.8 453 160C452.3 155.2 449.2 151.2 448 145C446.8 138.8 445.8 130.9 446 125C446.2 119.7 446.5 115.9 449 112C451.5 108.1 455.9 105.1 460 103C464.1 100.9 467.9 99.8 472 100C476.1 100.2 479.4 101.5 483 104C486.6 106.5 488.6 109.8 492 114C496.5 119.5 502.1 126.8 508 135C513.9 143.2 518.9 151.1 525 160C531.1 168.9 536.5 177 542 185C547.5 193 552.6 199.3 556 205C558.7 209.5 561 212.9 561 217C561 221.1 559.2 225.5 556 228C552.8 230.5 547.6 231.4 543 231C538.4 230.6 534.5 229.3 530 226C525 222.2 520.4 215.2 515 210C509.6 204.8 505.2 201.6 500 197C494.8 192.4 488.5 186.3 486 184"/>
-        <path pathLength="1" style="--i:2" d="M492 114C492.4 110.8 492.2 101.4 494 96C495.8 90.6 497.4 87 502 84C506.6 81 514.6 79.5 520 79C524.8 78.5 529 79.8 532 81C534.6 82.1 535.5 83.6 537 86C540.2 91.2 545 101.2 550 110C555 118.8 559.6 127 565 135C570.4 143 574.8 147.9 580 155C585.2 162.1 590.2 167.9 594 175C597.8 182.1 599.9 188.4 601 195C602.1 201.6 601.8 207 600 212C598.2 217 594.9 221 591 223C587.1 225 582.5 224.6 578 223C573.5 221.4 569.9 217.6 566 214C562.1 210.4 557.8 205 556 203"/>
-        <path pathLength="1" style="--i:3" d="M537 86C537.5 83.1 538 74.6 540 70C542 65.4 543.9 62.7 548 60C552.1 57.3 557.6 55.5 563 55C568.4 54.5 573.4 55.4 578 57C582.6 58.6 585.8 61.5 589 64C592.1 66.4 594.8 69.8 596 71"/>
-        <path pathLength="1" style="--i:4" d="M604 104C606.5 108.6 613.7 121.8 618 130C622.1 137.9 625.5 142.9 628 150C630.5 157.1 632.2 163.8 632 170C631.8 176.2 630.4 181.2 627 185C623.6 188.8 617.6 191 613 191C608.4 191 604.4 187.9 601 185C597.6 182.1 595.2 176.8 594 175"/>
-        <path pathLength="1" style="--i:5" d="M674 96C672.8 98.5 670.4 106.1 667 110C663.6 113.9 660.2 116.9 655 118C649.8 119.1 644.6 117.2 638 116C631.4 114.8 624.4 113.5 618 111C611.6 108.5 607 105.8 602 102C597 98.2 592.7 94.1 590 90C587.5 86.2 585.9 82.4 587 79C588.1 75.6 591.3 72 596 71C601 69.9 608.6 72.6 615 73C621.4 73.4 626.6 74.1 632 73C637.4 71.9 640 68.4 645 67C650 65.6 655.4 64.5 660 65C664.6 65.5 667.3 66.8 671 70C674.9 73.4 677.4 78.6 682 84C687.2 90.1 693.6 96.7 700 104C706.4 111.3 713.2 117.7 718 125C722.8 132.3 725.4 137.9 727 145C728.6 152.1 727.8 157 727 165C726.1 173.9 723.8 184.3 722 195C720.2 205.7 719 214.3 717 225C715 235.7 712.2 246.1 711 255C709.9 262.9 709.4 267 710 275C710.7 284.8 712.9 296.6 715 310C717.1 323.4 719 335.7 722 350C725 364.3 727.4 375.7 732 390C736.6 404.3 741.2 414.2 748 430C755.7 447.9 763.9 466.8 775 490C786.1 513.2 797.5 536.8 810 560C822.5 583.2 831.8 598.9 845 620C858.2 641.1 877 667.6 884 678"/>
-        <path pathLength="1" style="--i:6" d="M643 118C644.4 120.1 649.2 125.5 651 130C652.8 134.5 653.2 138.7 653 143C652.8 147.3 650.5 152 650 154"/>
-        <path pathLength="1" style="--i:7" d="M632 162C633.8 160.8 637.3 156.3 642 155C647 153.6 652.9 154.2 660 154C667.1 153.8 678.1 154 682 154"/>
-        <path pathLength="1" style="--i:8" d="M536 227C535.5 224.9 532.6 218.8 533 215C533.4 211.2 535.1 208 538 206C540.9 204 545.4 203.3 549 204C552.6 204.7 556.4 208.9 558 210"/>
-        <path pathLength="1" style="--i:9" d="M574 220C573.6 217.5 571.1 210.3 572 206C572.9 201.7 575.8 198.1 579 196C582.2 193.9 586.2 193.3 590 194C593.8 194.7 598.2 198.9 600 200"/>
-        <path pathLength="1" style="--i:10" d="M605 186C605 183.5 603.8 176.1 605 172C606.2 167.9 609 164.6 612 163C615 161.4 618.6 161.8 622 163C625.4 164.2 629.4 168.8 631 170"/>
-        <path pathLength="1" style="--i:11" d="M398 133C397.3 134.6 393.8 138.6 394 142C394.2 145.4 396 149.9 399 152C402 154.1 407.1 154.9 411 154C414.9 153.1 419.2 148.2 421 147"/>
-        <path pathLength="1" style="--i:12" d="M478 214C481.9 216.3 490.7 222.9 500 227C509.3 231.1 518.9 235.8 530 237C541.1 238.2 556.3 234.5 562 234"/>
-        <path pathLength="1" style="--i:13" d="M604 222C602.2 225.9 594 235.8 594 244C594 252.2 597.6 260.5 604 268C610.4 275.5 625.4 282.8 630 286"/>
-        <path pathLength="1" style="--i:14" d="M574 372C578.3 371.1 589.4 369.7 598 367C606.6 364.3 617.7 358.8 622 357"/>
-      </g>
-    </svg>
+    <canvas class="pinky" role="img" aria-label="Two hands curl their fingers, hook little fingers and shake on a promise"></canvas>
   </section>
 </main>
 <script>
@@ -227,18 +161,64 @@ h1{white-space:nowrap}
   setup();
   addEventListener('resize', setup);
 }
-// Draw the hands when they are first seen, and rest the loop while they are off screen.
+// Pinky promise: plays the drawing frame by frame while it is on screen.
+// Each frame is a list of outlines: a start point, then steps to the next points.
 {
-  const art = document.querySelector('.pinky');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    art.classList.add('wait');
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) art.classList.add('go');
-      art.getAnimations({ subtree: true }).forEach(a => {
-        if (a.playState !== 'finished') e.isIntersecting ? a.play() : a.pause();
-      });
-    }, { threshold: .35 }).observe(art);
-  }
+  const canvas = document.querySelector('.pinky'), pen = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const HOOKED = 78; // the frame shown when motion is reduced
+  let film, paths = [], shown = -1, visible = false, clock = 0, last = 0;
+
+  // Curve through the midpoints, so the line stays smooth at any size.
+  const trace = frame => {
+    const path = new Path2D();
+    for (const d of frame) {
+      const p = [];
+      for (let i = 0, x = 0, y = 0; i < d.length; i += 2) p.push([x += d[i], y += d[i + 1]]);
+      const mid = i => { const a = p[i % p.length], b = p[(i + 1) % p.length]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+      path.moveTo(...mid(0));
+      for (let i = 1; i <= p.length; i++) path.quadraticCurveTo(...p[i % p.length], ...mid(i));
+      path.closePath();
+    }
+    return path;
+  };
+  const draw = i => {
+    if (!film || i === shown) return;
+    shown = i;
+    pen.setTransform(1, 0, 0, 1, 0, 0);
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    pen.scale(canvas.width / film.w, canvas.height / film.h);
+    pen.fillStyle = getComputedStyle(canvas).color;
+    pen.fill(paths[i] ??= trace(film.frames[i]), 'evenodd');
+  };
+  const play = now => {
+    if (!visible || still.matches) return;
+    clock += Math.min(now - last, 100);
+    last = now;
+    draw(Math.floor(clock / 1000 * film.fps) % film.frames.length);
+    requestAnimationFrame(play);
+  };
+  const start = () => {
+    if (!film) return;
+    if (still.matches) return draw(HOOKED);
+    if (visible) { last = performance.now(); requestAnimationFrame(play); }
+  };
+
+  new ResizeObserver(() => {
+    const scale = Math.min(devicePixelRatio || 1, 3);
+    canvas.width = Math.round(canvas.clientWidth * scale);
+    canvas.height = Math.round(canvas.clientHeight * scale);
+    const i = Math.max(shown, 0);
+    shown = -1;
+    draw(still.matches ? HOOKED : i);
+  }).observe(canvas);
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting === visible) return;
+    visible = e.isIntersecting;
+    start();
+  }, { threshold: .25 }).observe(canvas);
+  still.addEventListener('change', start);
+  fetch('img/pinky/frames.json').then(r => r.json()).then(data => { film = data; draw(still.matches ? HOOKED : 0); start(); });
 }
 </script>
 </body>
