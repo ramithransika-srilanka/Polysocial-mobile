@@ -847,8 +847,8 @@ header{z-index:4}
   addEventListener('resize', mode);
 
   // Sign-ups become rows in a Google Sheet, through the script in tools/waitlist/Code.gs.
-  // Put its web app address here, the one that ends in /exec. While this is empty the form says so and saves nothing.
-  const WAITLIST_URL = '';
+  // This is that script's web app address. A new deployment there gets a new address; a new version keeps this one.
+  const WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbwEUQK49-OtMB06_kVdam3LDd1mpweFKikrU7N_uImI80m7lAzr1ngyA9KGK6FuyTzeUA/exec';
   const join = $('.join'), form = $('.mail'), field = form.email, note = $('.note'), send = $('.field button');
   $('.enter').addEventListener('click', () => { join.classList.add('typing'); field.focus({ preventScroll: true }); });
   field.addEventListener('input', () => { note.textContent = ''; });
@@ -856,7 +856,6 @@ header{z-index:4}
     e.preventDefault();
     field.value = field.value.trim();
     if (!field.value || !field.checkValidity()) { note.textContent = 'Please check your email address.'; field.focus({ preventScroll: true }); return; }
-    if (!WAITLIST_URL) { note.textContent = 'Sign-ups aren’t open yet, so nothing was saved.'; return; }
     send.disabled = true;
     note.textContent = 'One moment…';
     try {
