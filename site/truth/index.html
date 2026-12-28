@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. The page ends on a dark screen for the Polysocial platform: one paragraph that is read as you scroll, the current part in white and the rest in grey, then a Join the waitlist button. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. Then a dark screen for the Polysocial platform holds one paragraph that is read as you scroll, a coral sheet for brands slides over it with a Join the waitlist button, and a white sheet links to a must-read essay, above the footer. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -205,9 +205,9 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .scene{height:350vh;height:350svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
 /* Polysocial, the platform: one paragraph on a dark screen that stays put while it is read. The part being read is white, the rest grey. */
 .poly{background:var(--ink);color:var(--bg);text-align:center}
-.poly.reads{height:calc(100vh + 5*45vh);height:calc(100svh + 5*45svh)}
+.poly.reads{height:calc(200vh + 5*45vh);height:calc(200svh + 5*45svh)}
 .still{position:sticky;top:0;display:grid;align-content:center;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) 20px 28px;overflow:hidden;overflow:clip}
-.read{max-width:21.5em;margin:auto;font-size:min(4.1vw,6.6svh,68px);font-weight:500;line-height:1.24;letter-spacing:-.04em;text-wrap:balance}
+.read{max-width:21.5em;scale:calc(1 - .07*var(--c,0));opacity:calc(1 - .75*var(--c,0));margin:auto;font-size:min(4.1vw,6.6svh,68px);font-weight:500;line-height:1.24;letter-spacing:-.04em;text-wrap:balance}
 .keep{white-space:nowrap}
 .read img{display:inline-block;width:auto;height:1.02em;margin:-.1em .04em;vertical-align:-.18em}
 .read img:is([src*=human],[src*=agent]){height:1.24em;margin-block:-.2em;vertical-align:-.27em}
@@ -221,31 +221,81 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .reads .now{color:var(--bg)}
 .reads .now .word{transition:color .35s calc(var(--n)*28ms)}
 .reads .now img{opacity:1;filter:none;scale:1;transition-delay:calc(var(--n)*28ms)}
-.reads .join{opacity:0;visibility:hidden;translate:0 14px;transition:opacity .3s,translate .6s var(--ease),visibility 0s .3s}
-.reads.end .join{opacity:1;visibility:visible;translate:none;transition-delay:.45s,.45s,0s}
-.join{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;margin-top:clamp(20px,4.4svh,44px)}
+@media(min-width:641px) and (orientation:portrait){.read{font-size:min(5.6vw,4.6svh)}}
+@media(max-width:640px){.read{font-size:min(7.5vw,4.15svh);line-height:1.26;letter-spacing:-.035em}}
+@media(max-height:480px) and (orientation:landscape){.still{padding-bottom:14px}.read{max-width:30em;font-size:min(3.3vw,7.2svh)}}
+
+/* Brands: a coral sheet that slides up over the paragraph, which stays put and sinks back. --r rounds its corners until it fills the screen. */
+.brands{position:relative;z-index:1}
+.flow .brands{height:240vh;height:240svh;margin-top:-100vh;margin-top:-100svh}
+.panel{position:sticky;top:0;display:grid;place-items:center;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) 20px 40px;border-radius:calc(var(--r,0)*56px) calc(var(--r,0)*56px) 0 0;background:var(--coral);color:#fff;text-align:center;overflow:hidden;overflow:clip}
+.panel>div{width:100%;scale:calc(1 - .07*var(--c,0));opacity:calc(1 - .75*var(--c,0))}
+.label{display:inline-block;padding:.5em 1em .54em;border-radius:9em;background:var(--ink);color:#fff;font-size:15px;font-weight:500;line-height:1.2;letter-spacing:-.02em}
+.panel h2{margin-top:clamp(20px,3.6svh,36px);font-size:min((100vw - 40px)/12.1,104px,12svh)}
+.panel h2>span{display:block;padding-bottom:.12em;margin-bottom:-.12em;overflow:hidden;overflow:clip}
+.panel h2>span>span{display:block;transition:transform .9s var(--ease)}
+.panel h2>span:nth-child(2)>span{transition-delay:.07s}
+.panel h2>span:nth-child(3)>span{transition-delay:.1s}
+.panel h2>span:nth-child(4)>span{transition-delay:.16s}
+@media(min-width:641px){.panel h2>span:nth-child(2),.panel h2>span:nth-child(3){display:inline-block;vertical-align:top}}
+@media(max-width:640px){.panel h2{font-size:min((100vw - 40px)/9.4,56px)}}
+.panel .label,.join{transition:opacity .5s .1s,translate .8s var(--ease) .1s}
+.join{transition-delay:.35s}
+.flow .brands:not(.on) h2>span>span{transform:translateY(115%)}
+.flow .brands:not(.on) :is(.label,.join){opacity:0;translate:0 16px}
+.join{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;margin-top:clamp(28px,5.6svh,56px)}
 .join>*{grid-area:1/1}
-.enter{height:56px;padding:0 28px;border:0;border-radius:9em;background:var(--coral);color:#fff;font:500 18px Geist,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:opacity .2s,scale .35s var(--ease),background-color .2s;-webkit-tap-highlight-color:transparent}
+.enter{height:56px;padding:0 28px;border:0;border-radius:9em;background:var(--ink);color:#fff;font:500 18px Geist,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:opacity .2s,scale .35s var(--ease),background-color .2s;-webkit-tap-highlight-color:transparent}
 .enter:active{scale:.97;transition-duration:.1s}
-@media(hover:hover){.enter:hover{background:#f9623f}}
+@media(hover:hover){.enter:hover{background:#333}}
 .mail{position:relative;width:min(100%,440px);visibility:hidden;opacity:0;scale:.96;transition:opacity .2s,scale .3s,visibility 0s .3s}
 .field{display:flex;padding:5px;border-radius:9em;background:var(--bg)}
 .field input{flex:1;min-width:0;height:46px;padding:0 8px 0 20px;border:0;background:none;color:var(--ink);font:500 17px Geist,system-ui,sans-serif;letter-spacing:-.02em;outline:0}
 .field input::placeholder{color:#6f6f6f}
-.field:focus-within{box-shadow:0 0 0 3px var(--coral)}
+.field:focus-within{box-shadow:0 0 0 3px var(--ink)}
 .field button{padding-inline:1.4em;border:0;border-radius:9em;background:var(--ink);color:var(--bg);font:500 16px Geist,system-ui,sans-serif;letter-spacing:-.02em;cursor:pointer}
 .field button:active{scale:.97}
 .field button:disabled{opacity:.6;cursor:default}
-.note{position:absolute;inset:calc(100% + 8px) 0 auto;color:#b5b5b5;font-size:15px;line-height:1.4}
+.note{position:absolute;inset:calc(100% + 8px) 0 auto;color:var(--ink);font-size:15px;line-height:1.4}
 .join.typing .enter,.sent .field{opacity:0;scale:.96;visibility:hidden}
 .typing .mail{visibility:visible;opacity:1;scale:1;transition:opacity .3s .1s,scale .6s var(--ease) .1s}
-.poly :focus-visible{outline-color:var(--bg)}
-.poly .field input:focus-visible{outline:0}
-@media(min-width:641px) and (orientation:portrait){.read{font-size:min(5.6vw,4.6svh)}}
-@media(max-width:640px){.read{font-size:min(7.5vw,4.15svh);line-height:1.26;letter-spacing:-.035em}}
-@media(max-height:480px) and (orientation:landscape){.still{padding-bottom:14px}.read{max-width:30em;font-size:min(3.3vw,7.2svh)}.join{margin-top:12px}.enter{height:42px;font-size:16px}.field input{height:34px}.note{font-size:13px;inset-block-start:calc(100% + 3px)}}
+.brands :focus-visible{outline-color:var(--ink)}
+.brands .field input:focus-visible{outline:0}
 
-@media(prefers-reduced-motion:reduce){.poly *{transition:none!important;animation:none!important}.line,header{animation:none}.contact,.dock,.check,.pop,.menu,.menu *,.ring circle:last-child{transition:none!important}.lids{animation:none}}
+/* The essay: a white sheet over the coral one. The whole of it is one link. */
+.essay{position:relative;z-index:2;display:grid;align-content:center;min-height:100vh;min-height:100svh;padding:calc(var(--bar) + 32px) clamp(20px,4.4vw,64px) 64px;border-radius:calc(var(--r,0)*56px) calc(var(--r,0)*56px) 0 0;background:#fff}
+.flow .essay{margin-top:-100vh;margin-top:-100svh}
+.essay>a{display:grid;gap:28px;width:100%;max-width:1312px;margin:auto;color:inherit;text-decoration:none}
+.thumb{display:block;border-radius:clamp(20px,2.4vw,36px);overflow:hidden;overflow:clip;background:#ffc9b8}
+.thumb img{display:block;width:100%;height:auto;transition:scale 1s var(--ease)}
+.intro{display:block}
+.essay .label{background:var(--coral)}
+.title{display:block;margin-top:.42em;font-size:clamp(38px,5.1vw,76px);font-weight:500;line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.more{display:inline-flex;align-items:center;gap:.4em;margin-top:clamp(20px,2.6vw,36px);font-size:18px;font-weight:500;letter-spacing:-.02em}
+.more svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .5s var(--ease)}
+@media(hover:hover){.essay>a:hover img{scale:1.03}.essay>a:hover .more svg{translate:4px}}
+@media(min-width:900px){.essay>a{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:center;gap:clamp(36px,4.6vw,72px)}}
+/* Text and links as on polysocial.cc. */
+footer{position:relative;z-index:2;padding:0 clamp(20px,4.4vw,64px) 40px;background:#fff;color:#6b6b6b;font-size:15px;line-height:1.5}
+footer>div{max-width:1312px;margin:auto;padding-top:20px;border-top:1px solid #c9c9c9}
+footer>div>img{display:block}
+footer p{margin-top:4px;font-weight:500}
+footer .reach{margin-top:14px;font-size:14px}
+footer .reach a{color:var(--ink)}
+footer a{color:inherit;text-decoration:none}
+footer nav{display:block;height:auto;margin:20px 0;padding:0 0 14px;border-bottom:1px solid #c9c9c9}
+footer nav a{display:flex;align-items:center;justify-content:space-between;min-height:34px;font-size:14px;font-weight:500}
+footer nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){footer a:hover{color:var(--ink)}}
+.legal{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.legal span{flex-basis:100%}
+@media(max-width:640px){.legal{flex-direction:column}}
+@media(max-height:480px) and (orientation:landscape){.panel{padding-bottom:20px}.label{font-size:13px}.panel h2{margin-top:10px;font-size:min(6vw,13svh)}.join{margin-top:16px}.enter{height:42px;font-size:16px}.field input{height:34px}.note{font-size:13px;inset-block-start:calc(100% + 3px)}}
+.coral{background:var(--coral)}
+.white{background:#fff}
+header{z-index:4}
+
+@media(prefers-reduced-motion:reduce){:is(.poly,.brands,.essay) *{transition:none!important;animation:none!important}.line,header{animation:none}.contact,.dock,.check,.pop,.menu,.menu *,.ring circle:last-child{transition:none!important}.lids{animation:none}}
 </style>
 </head>
 <body>
@@ -363,16 +413,60 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
         <span class="part">Every customer is <span class="keep">verified, <img src="img/platform/verified.webp" width="221" height="224" alt=""></span> and everyone is <span class="keep">anonymous. <img src="img/platform/mask.webp" width="224" height="130" alt=""></span></span>
         <span class="part">It is the real customer voice, running <span class="keep">behind the scenes.</span></span>
       </p>
-      <div class="join">
-        <button class="enter" type="button">Join the waitlist</button>
-        <form class="mail" novalidate>
-          <div class="field"><input id="waitlist-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" aria-describedby="waitlist-note"><button>Join</button></div>
-          <p class="note" id="waitlist-note" role="status"></p>
-        </form>
+    </div>
+  </section>
+
+  <section class="brands" id="brands">
+    <div class="panel">
+      <div>
+        <p class="label">For brands</p>
+        <h2 aria-label="Stay in conversation with all of your customers all the time."><span aria-hidden="true"><span>Stay in conversation</span></span><span aria-hidden="true"><span>with all of&nbsp;</span></span><span aria-hidden="true"><span>your customers</span></span><span aria-hidden="true"><span>all the time.</span></span></h2>
+        <div class="join">
+          <button class="enter" type="button">Join the waitlist</button>
+          <form class="mail" novalidate>
+            <div class="field"><input id="waitlist-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" aria-describedby="waitlist-note"><button>Join</button></div>
+            <p class="note" id="waitlist-note" role="status"></p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
+
+  <section class="essay" id="essay">
+    <a href="conversation-economy.html">
+      <span class="thumb"><img src="img/conversation-economy.webp" width="1600" height="1000" alt="A person in a green beanie and a blue robot talking, each with a speech bubble" loading="lazy"></span>
+      <span class="intro">
+        <span class="label">Must read</span>
+        <span class="title" role="heading" aria-level="2">Welcome to the conversation economy.</span>
+        <span class="more">Read the essay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </span>
+    </a>
+  </section>
 </main>
+<footer>
+  <div>
+    <img src="img/polysocial.svg" width="131" height="24" alt="Polysocial">
+    <p>Monetizing word-of-mouth</p>
+    <p class="reach">You can call us on <a href="tel:+94772540134">+94 772 540 134</a> or email us on <a href="mailto:support@polysocial.cc">support@polysocial.cc</a></p>
+    <p class="reach">Sri Lanka</p>
+    <nav aria-label="Footer">
+      <a href="https://polysocial.cc/creators">For content creators<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/brands">For brands<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/partner">Partner business<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/pricing">Pricing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/linkedin-ugc-campaigns">LinkedIn UGC campaigns<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/clipping">Podcast clipping<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/about">Our Story<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+    </nav>
+    <div class="legal">
+      <span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial. All rights reserved.</span>
+      <a href="https://polysocial.cc/privacy">Privacy policy</a>
+      <a href="https://polysocial.cc/terms">Terms and conditions</a>
+      <a href="https://polysocial.cc/support">Support</a>
+      <a href="https://polysocial.cc/data-deletion">Data deletion &amp; retention policy</a>
+    </div>
+  </div>
+</footer>
 <script>
 {
   const EVERY = 500;       // ms between flips when nobody is scrolling
@@ -446,19 +540,20 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 }
 </script>
 <script>
-// Swap the bar's colours while a dark section is behind it.
+// Give the bar the colours of the section behind it. Sheets overlap, so the last one in the page wins.
 {
-  const bar = document.querySelector('header'), dark = document.querySelectorAll('.stripe,.poly'), behind = new Set();
+  const bar = document.querySelector('header'), looks = [['.stripe', 'over'], ['.poly', 'over'], ['.brands', 'coral'], ['.essay', 'white'], ['footer', 'white']].map(([q, look]) => [document.querySelector(q), look]), behind = new Set();
   let watch;
   const setup = () => {
     watch?.disconnect();
     const half = Math.round(bar.offsetHeight / 2);
     watch = new IntersectionObserver(list => {
       for (const e of list) behind[e.isIntersecting ? 'add' : 'delete'](e.target);
-      bar.classList.toggle('over', behind.size > 0);
+      const now = looks.findLast(([el]) => behind.has(el))?.[1];
+      for (const look of ['over', 'coral', 'white']) bar.classList.toggle(look, look === now);
     },
       { rootMargin: `-${half}px 0px ${half + 1 - innerHeight}px 0px` });
-    dark.forEach(el => watch.observe(el));
+    looks.forEach(([el]) => watch.observe(el));
   };
   setup();
   addEventListener('resize', setup);
@@ -676,14 +771,14 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 }
 </script>
 <script>
-// The dark screen: scrolling moves the reading along, one part of the paragraph at a time.
-// The button arrives with the last part and opens the email field.
+// The end of the page: a paragraph read by scrolling, then two sheets that slide over it, coral for brands and white for the essay.
+// The waitlist button on the coral sheet opens the email field.
 {
   // Where sign-ups are posted, as JSON { email }. Empty until that is decided: the form then says so and saves nothing.
   const WAITLIST_URL = '';
 
   const $ = q => document.querySelector(q);
-  const section = $('.poly'), parts = [...document.querySelectorAll('.part')], join = $('.join'), form = $('.mail'), field = $('.mail input'), note = $('.note'), send = $('.field button');
+  const main = $('main'), section = $('.poly'), brands = $('.brands'), essay = $('.essay'), parts = [...document.querySelectorAll('.part')], join = $('.join'), form = $('.mail'), field = $('.mail input'), note = $('.note'), send = $('.field button');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Words and pictures light up in order, so give each its number within its part.
@@ -702,16 +797,25 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
     walk(part);
   }
 
+  // How far a sheet has come up over the screen: 0 below it, 1 covering it.
+  const cover = el => Math.min(1, Math.max(0, 1 - el.getBoundingClientRect().top / innerHeight));
   function read() {
-    const box = section.getBoundingClientRect(), room = box.height - innerHeight;
+    const box = section.getBoundingClientRect(), room = box.height - 2 * innerHeight; // the last screen is for the coral sheet
     const at = Math.min(parts.length - 1, Math.max(0, Math.floor(-box.top / room * parts.length)));
     parts.forEach((part, i) => part.classList.toggle('now', i === at));
-    section.classList.toggle('end', at === parts.length - 1);
+    for (const [under, sheet] of [[section, brands], [brands, essay]]) {
+      const up = cover(sheet);
+      under.style.setProperty('--c', up.toFixed(4));
+      sheet.style.setProperty('--r', Math.min(1, (1 - up) * 4).toFixed(4)); // corners straighten over the last quarter
+    }
+    brands.classList.toggle('on', cover(brands) > .5);
   }
-  // With reduced motion the whole paragraph is simply white, on one screen.
+  // With reduced motion the paragraph is simply white and the sections follow each other.
   const mode = () => {
     section.classList.toggle('reads', !still.matches);
-    if (!still.matches) read();
+    main.classList.toggle('flow', !still.matches);
+    if (still.matches) for (const el of [section, brands, essay]) el.removeAttribute('style');
+    else read();
   };
   mode();
   still.addEventListener('change', mode);
