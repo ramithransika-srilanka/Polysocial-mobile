@@ -1,0 +1,8 @@
+3D models from the Khronos glTF Sample Assets library, https://github.com/KhronosGroup/glTF-Sample-Assets
+Rendered for this page in Blender Cycles, 25 poses each, 5 x 5 per sheet.
+
+shoe.webp     "Materials Variants Shoe" by Shopify, 2021. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+sofa.webp     "Glam Velvet Sofa" by Eric Chadwick, (c) 2021 Wayfair, LLC. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+chair.webp    "Sheen Chair" by Eric Chadwick, Wayfair, LLC, 2020. CC0 1.0
+boombox.webp  "Boom Box" by Microsoft, 2017. CC0 1.0
+bottle.webp   "Water Bottle" by Microsoft, 2017. CC0 1.0

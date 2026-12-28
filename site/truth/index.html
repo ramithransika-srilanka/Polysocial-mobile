@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A product photo sits inside the headline and flips to the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header and stays there while the next section scrolls. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header and stays there while the next section scrolls. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -11,7 +11,7 @@
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin.woff2) format("woff2")}
-:root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--coral:#ff6b4a;--big:min(clamp(34px,11.4vw,116px),(100vh - 108px)/5.4);--ease:cubic-bezier(.16,1,.3,1);--bar:52px}
+:root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--coral:#ff6b4a;--big:min(clamp(32px,10.1vw,116px),(100vh - 108px)/5.4);--ease:cubic-bezier(.16,1,.3,1);--bar:52px}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -45,9 +45,9 @@ h1{white-space:nowrap}
 @keyframes rise{from{opacity:0;transform:translateY(.25em)}}
 
 /* Fixed width, so the words never move when the product changes. */
-.slot{position:relative;display:inline-block;width:1.4em;height:1.12em;margin-inline:.02em .01em;vertical-align:-.23em;perspective:5em}
-.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden;backface-visibility:hidden}
-.slot img:first-child{visibility:visible}
+.slot{position:relative;display:inline-block;width:1.4em;height:1.12em;margin-inline:.02em .01em;vertical-align:-.23em}
+/* Larger than the slot, so a product can tumble past its edges. */
+.slot canvas{position:absolute;left:50%;top:50%;width:1.6em;height:1.6em;margin:-.8em;pointer-events:none}
 
 /* Promise: a still, full-width stripe */
 .stripe{position:relative;padding:.42em 16px .46em;background:var(--ink);color:var(--bg);font-size:var(--big)}
@@ -66,8 +66,12 @@ h1{white-space:nowrap}
 .check{position:sticky;top:var(--bar);z-index:1;display:grid;place-items:center;height:2em;margin:var(--bar) 0 calc(-2em - var(--bar));background:var(--coral);color:#fff;font-size:var(--big);transition:background-color .15s}
 .check>*{grid-area:1/1}
 .check h2,.ask{white-space:pre}
-.ask{visibility:hidden;height:100%;padding:0 .6em;border:0;border-radius:1em;background:none;color:inherit;font:500 1em/1.12 Geist,system-ui,sans-serif;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ask{visibility:hidden;display:flex;align-items:center;gap:.18em;height:100%;padding:0 .46em 0 .3em;border:0;border-radius:1em;background:none;color:inherit;font:500 1em/1.12 Geist,system-ui,sans-serif;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ask:focus-visible{outline:3px solid #fff;outline-offset:-9px;border-radius:1em}
+/* Avatar, ring and divider, as on the Truth button in trust-api-prototype. */
+.face{background:#4c82cf;flex:none;width:.88em;height:.88em;border-radius:50%;box-shadow:0 0 0 .055em rgba(255,255,255,.85);overflow:hidden}
+.face img{display:block;width:100%;height:100%}
+.rule{flex:none;width:.02em;min-width:1px;height:.86em;background:rgba(255,255,255,.6)}
 .check:not(.open):has(.ask:hover){background:#ff7a5c}
 .roll{display:inline-block;overflow:hidden;padding-block:.06em .14em;margin-block:-.06em -.14em;vertical-align:top}
 .roll span{display:inline-block}
@@ -79,7 +83,7 @@ h1{white-space:nowrap}
 
 /* Keeps the promise on one line from here up. */
 @media(min-width:900px){:root{--big:min(8.2vw,116px,(100vh - 108px)/5.4)}
-.ask{padding-inline:.72em}}
+.ask{gap:.27em;padding-inline:.42em .66em}.face{width:1.06em;height:1.06em}}
 @media(prefers-reduced-motion:reduce){.line,header{animation:none}.contact{transition:none}}
 </style>
 </head>
@@ -95,7 +99,7 @@ h1{white-space:nowrap}
     <div class="stage">
       <h1>
         <span class="line">The trust layer</span>
-        <span class="line">for <span class="slot" id="slot" aria-hidden="true"><img src="img/products/heel.webp" alt=""><img src="img/products/headphones.webp" alt=""><img src="img/products/coralbag.webp" alt=""><img src="img/products/sofa.webp" alt=""><img src="img/products/dropper.webp" alt=""><img src="img/products/shirt.webp" alt=""><img src="img/products/chair.webp" alt=""><img src="img/products/backpack.webp" alt=""><img src="img/products/mug.webp" alt=""></span> commerce</span>
+        <span class="line">for <span class="slot" aria-hidden="true"><canvas></canvas></span> commerce</span>
       </h1>
     </div>
   </section>
@@ -107,7 +111,7 @@ h1{white-space:nowrap}
   <section class="how">
     <div class="check">
       <h2 aria-label="This is how"><span class="roll" aria-hidden="true">This is how</span></h2>
-      <button class="ask" type="button" aria-label="Check the truth"><span class="roll" aria-hidden="true">Check the truth</span></button>
+      <button class="ask" type="button" aria-label="Check the truth"><span class="face"><img src="img/avatar.webp" alt=""></span><span class="rule"></span><span class="roll" aria-hidden="true">Check the truth</span></button>
       <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7" pathLength="1"/></svg>
     </div>
     <div class="scene">
@@ -125,10 +129,15 @@ h1{white-space:nowrap}
   const PX_PER_FLIP = 140; // scroll distance that turns one product
   const SETTLE = 160;      // ms without scrolling before the timer takes over
 
-  const items = [...document.getElementById('slot').children];
+  // Each product is a real 3D model rendered as 25 poses, from tipped away to tipped forward.
+  // img/objects/CREDITS.txt says where the models come from.
+  const POSES = 25, COLS = 5;
+  const items = ['shoe', 'chair', 'boombox', 'sofa', 'bottle'].map(name => Object.assign(new Image(), { src: `img/objects/${name}.webp` }));
+  const canvas = document.querySelector('.slot canvas'), pen = canvas.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const smooth = x => x * x * (3 - 2 * x);
 
+  let drawn = -1;                        // the pose on the canvas now
   let pos = 0, target = 0;               // measured in products; whole number = facing front
   let y = scrollY, last = performance.now(), scrolledAt = -Infinity, flippedAt = last;
 
@@ -137,12 +146,21 @@ h1{white-space:nowrap}
     const turn = base + smooth(pos - base);
     const front = Math.round(turn);
     const n = items.length, shown = ((front % n) + n) % n;
-    const angle = still.matches ? 0 : (front - turn) * 180;
-    items.forEach((el, i) => {
-      el.style.visibility = i === shown ? 'visible' : 'hidden';
-      if (i === shown) el.style.transform = `rotateX(${angle.toFixed(2)}deg)`;
-    });
+    const lean = still.matches ? 0 : turn - front; // -.5 arriving, 0 facing you, .5 leaving
+    const pose = Math.round((lean + .5) * (POSES - 1));
+    if (shown * POSES + pose === drawn) return;
+    drawn = shown * POSES + pose;
+    const size = items[shown].naturalWidth / COLS;
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    if (size) pen.drawImage(items[shown], pose % COLS * size, Math.floor(pose / COLS) * size, size, size, 0, 0, canvas.width, canvas.height);
   }
+
+  new ResizeObserver(() => {
+    canvas.width = canvas.height = Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 2));
+    pen.imageSmoothingQuality = 'high';
+    drawn = -1;
+    draw();
+  }).observe(canvas);
 
   function frame(now) {
     const dt = Math.min(now - last, 64);
@@ -162,7 +180,7 @@ h1{white-space:nowrap}
       }
     }
 
-    pos += (target - pos) * (1 - Math.exp(-dt / 60));
+    pos += (target - pos) * (1 - Math.exp(-dt / 95));
     if (Math.abs(target - pos) < .002) pos = target;
     draw();
     requestAnimationFrame(frame);
@@ -172,6 +190,7 @@ h1{white-space:nowrap}
   Promise.allSettled(items.map(el => el.decode())).then(() => {
     last = flippedAt = performance.now();
     y = scrollY;
+    drawn = -1;
     requestAnimationFrame(frame);
   });
 }
@@ -197,7 +216,7 @@ h1{white-space:nowrap}
 {
   const HIDDEN = 0, BUTTON = 2, STRIPE = 4; // stops, in seconds
   const $ = q => document.querySelector(q);
-  const section = $('.how'), check = $('.check'), ask = $('.ask'), title = $('.check h2'), say = $('.say'), spot = $('.spot'), tick = $('.tick'), mark = $('.tick path');
+  const section = $('.how'), check = $('.check'), ask = $('.ask'), title = $('.check h2'), say = $('.say'), spot = $('.spot'), tick = $('.tick'), face = $('.face'), head = $('.face img'), rule = $('.rule'), mark = $('.tick path');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const part = (t, from, length) => Math.min(1, Math.max(0, (t - from) / length));
@@ -243,8 +262,14 @@ h1{white-space:nowrap}
     tick.style.opacity = 1 - gone;
     tick.style.transform = `scale(${mix(1, .5, gone).toFixed(3)})`;
 
+    // The avatar pops in, looks up from below, and leaves with the words.
+    const leave = inOut(part(u, .2, .34));
+    face.style.transform = `scale(${Math.max(0, spring(t - .9, 9, 12) * (1 - leave)).toFixed(4)})`;
+    head.style.transform = `translateY(${((1 - spring(t - 1.02, 8, 10)) * 100).toFixed(2)}%)`;
+    rule.style.transform = `scaleY(${(out(part(t, 1.05, .5)) * (1 - leave)).toFixed(3)})`;
+
     askLetters.forEach((el, i) => {
-      const y = 1 - out(part(t, .92 + i * .024, .6)) - out(part(u, .22 + i * .012, .5));
+      const y = 1 - out(part(t, 1 + i * .024, .6)) - out(part(u, .22 + i * .012, .5));
       el.style.transform = `translateY(${(y * 130).toFixed(2)}%)`;
     });
     titleLetters.forEach((el, i) => {
