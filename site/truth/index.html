@@ -212,9 +212,12 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .read img{display:inline-block;width:auto;height:1.02em;margin:-.1em .04em;vertical-align:-.18em}
 .read img:is([src*=human],[src*=agent]){height:1.24em;margin-block:-.2em;vertical-align:-.27em}
 .read img[src*=mask]{height:.72em;vertical-align:-.04em}
-.reads .part{color:#7d7d7d}
+/* A slow sway of a few degrees, each picture at its own moment. */
+.read img{animation:sway 2.6s ease-in-out calc(var(--n,0)*-.7s) infinite alternate}
+@keyframes sway{from{transform:translateY(2.5%) rotate(-3.5deg)}to{transform:translateY(-2.5%) rotate(3.5deg)}}
+.reads .part{color:#4d4d4d}
 .reads .word{transition:color .3s}
-.reads .part img{opacity:.5;filter:grayscale(1);scale:.9;transition:opacity .3s,filter .3s,scale .6s var(--ease)}
+.reads .part img{opacity:.3;filter:grayscale(1);scale:.9;transition:opacity .3s,filter .3s,scale .6s var(--ease)}
 .reads .now{color:var(--bg)}
 .reads .now .word{transition:color .35s calc(var(--n)*28ms)}
 .reads .now img{opacity:1;filter:none;scale:1;transition-delay:calc(var(--n)*28ms)}
@@ -242,7 +245,7 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 @media(max-width:640px){.read{font-size:min(7.5vw,4.15svh);line-height:1.26;letter-spacing:-.035em}}
 @media(max-height:480px) and (orientation:landscape){.still{padding-bottom:14px}.read{max-width:30em;font-size:min(3.3vw,7.2svh)}.join{margin-top:12px}.enter{height:42px;font-size:16px}.field input{height:34px}.note{font-size:13px;inset-block-start:calc(100% + 3px)}}
 
-@media(prefers-reduced-motion:reduce){.poly *{transition:none!important}.line,header{animation:none}.contact,.dock,.check,.pop,.menu,.menu *,.ring circle:last-child{transition:none!important}.lids{animation:none}}
+@media(prefers-reduced-motion:reduce){.poly *{transition:none!important;animation:none!important}.line,header{animation:none}.contact,.dock,.check,.pop,.menu,.menu *,.ring circle:last-child{transition:none!important}.lids{animation:none}}
 </style>
 </head>
 <body>
