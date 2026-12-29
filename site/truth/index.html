@@ -8,12 +8,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
 <meta name="robots" content="noindex">
-<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
 :root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--coral:#ff6b4a;--big:min(clamp(32px,10.1vw,116px),(100vh - 108px)/5.4);--ease:cubic-bezier(.16,1,.3,1);--bar:52px}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
 
@@ -71,7 +71,7 @@ h1{white-space:nowrap}
 .check{flex:none;display:grid;place-items:center;width:max(100%,27em);height:4em;background:var(--coral);color:#fff;pointer-events:auto;transition:background-color .3s}
 .roll{white-space:pre}
 /* The avatar sits the same distance from the top, bottom and round end of the button. */
-.ask{position:relative;visibility:hidden;display:flex;align-items:center;gap:.17em;height:var(--h);padding:0 .44em 0 var(--inset);border:0;border-radius:9em;background:none;color:inherit;font:500 1em/1.12 Geist,system-ui,sans-serif;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ask{position:relative;visibility:hidden;display:flex;align-items:center;gap:.17em;height:var(--h);padding:0 .44em 0 var(--inset);border:0;border-radius:9em;background:none;color:inherit;font:500 1em/1.12 Inter,system-ui,sans-serif;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ask::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -1.5px 0 rgba(122,48,30,.14);opacity:var(--settled,0);pointer-events:none}
 .open .ask{pointer-events:none}
 .ask:focus-visible{outline:3px solid #fff;outline-offset:-9px;border-radius:9em}
@@ -149,7 +149,7 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 /* Same height, type and shape as the Truth button that lands above it. */
 .slot-button,.go{height:var(--btn);border-radius:9em}
 .slot-button{box-shadow:inset 0 0 0 1.5px #e8e8e8}
-.go{display:grid;place-items:center;background:var(--ink);color:#fff;font-size:19px;font-weight:500;letter-spacing:-.04em}
+.go{display:grid;place-items:center;background:var(--ink);color:#fff;font-size:19px;font-weight:500;letter-spacing:-.03em}
 
 /* The assistant: a message box, its plus menu, and the connectors list. */
 .agent{align-self:start;position:relative;width:min(100%,760px);margin-top:clamp(0px,2svh,20px);font-size:16px;line-height:1.3;--row:44px}
@@ -246,15 +246,15 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 /* The button gives way to the email field in the same spot. */
 .join{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;margin-top:clamp(28px,5.6svh,56px)}
 .join>*{grid-area:1/1}
-.enter{height:56px;padding:0 28px;border:0;border-radius:9em;background:var(--ink);color:#fff;font:500 18px Geist,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:opacity .2s,scale .35s var(--ease),background-color .2s}
+.enter{height:56px;padding:0 28px;border:0;border-radius:9em;background:var(--ink);color:#fff;font:500 18px Inter,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:opacity .2s,scale .35s var(--ease),background-color .2s}
 .enter:active{scale:.97;transition-duration:.1s}
 @media(hover:hover){.enter:hover{background:#333}}
 .mail{position:relative;width:min(100%,440px);visibility:hidden;opacity:0;scale:.96;transition:opacity .2s,scale .3s,visibility 0s .3s}
 .field{display:flex;padding:5px;border-radius:9em;background:#fff;transition:opacity .25s,scale .25s}
-.field input{flex:1;min-width:0;height:46px;padding:0 8px 0 20px;border:0;background:none;color:var(--ink);font:500 17px Geist,system-ui,sans-serif;letter-spacing:-.02em;outline:0}
+.field input{flex:1;min-width:0;height:46px;padding:0 8px 0 20px;border:0;background:none;color:var(--ink);font:500 17px Inter,system-ui,sans-serif;letter-spacing:-.02em;outline:0}
 .field input::placeholder{color:#6f6f6f}
 .field:focus-within{box-shadow:0 0 0 3px var(--ink)}
-.field button{padding-inline:1.4em;border:0;border-radius:9em;background:var(--ink);color:#fff;font:500 16px Geist,system-ui,sans-serif;letter-spacing:-.02em;cursor:pointer}
+.field button{padding-inline:1.4em;border:0;border-radius:9em;background:var(--ink);color:#fff;font:500 16px Inter,system-ui,sans-serif;letter-spacing:-.02em;cursor:pointer}
 .field button:active{scale:.97}
 .field button:disabled{opacity:.6;cursor:default}
 .note{position:absolute;inset:calc(100% + 8px) 0 auto;color:var(--ink);font-size:15px;line-height:1.4}
