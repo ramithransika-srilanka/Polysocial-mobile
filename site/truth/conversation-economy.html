@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome to the conversation economy</title>
+<meta name="claude:search" content="An essay page in the style of a blog post: a back link, a large headline, a wide picture of a 3D person and a blue robot talking with speech bubbles, then a single column of text with short headings and one large quote, and a footer with links. It argues that buying and selling is moving from attention to conversation. Black text on white.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Attention can be bought. Trust has to be talked into existence.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f6f6f6;--ink:#161616;--coral:#ff6b4a;--ease:cubic-bezier(.16,1,.3,1);--bar:52px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
+
+/* Same bar height, logo and 32px gap as polysocial.cc (#siteNav), without the menu links. */
+header{position:fixed;inset:0 0 auto;z-index:2;background:var(--bg);color:var(--ink);transition:background-color .25s,color .25s;animation:riseIn .6s cubic-bezier(.23,1,.32,1) .05s both}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}}
+nav{display:flex;align-items:center;justify-content:center;gap:32px;height:var(--bar);padding-top:2px}
+.logo,.contact{position:relative}
+.logo::after,.contact::after{content:"";position:absolute;inset:-14px -10px} /* larger tap area */
+.logo svg{display:block;width:23px;height:16px;fill:currentColor}
+.contact{display:flex;align-items:center;height:32px;padding-inline:15px;border-radius:100px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;letter-spacing:-.01em;transition:transform .16s ease-out,background-color .2s}
+.contact:hover{background:#333}
+header,body{background:#fff}
+main{max-width:760px;margin:auto;padding:calc(var(--bar) + clamp(28px,6vw,64px)) 20px clamp(64px,9vw,120px)}
+.back{display:inline-flex;align-items:center;gap:.4em;min-height:32px;font-size:15px;font-weight:500;letter-spacing:-.01em}
+.back svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .4s var(--ease)}
+@media(hover:hover){.back:hover svg{translate:-3px}}
+h1{margin:.32em 0 .56em;font-size:clamp(40px,8.4vw,72px);font-weight:500;line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.cover{display:block;width:100%;height:auto;margin-bottom:clamp(32px,5vw,56px);border-radius:clamp(20px,3vw,32px);background:#ffc9b8}
+article p{margin-top:1.1em;color:#2b2b2b;font-size:clamp(18px,2vw,20px);line-height:1.62;letter-spacing:-.01em;text-wrap:pretty}
+article h2{margin-top:1.9em;font-size:clamp(25px,3.2vw,31px);font-weight:500;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+article h2+p{margin-top:.6em}
+blockquote{margin:1.3em 0;font-size:clamp(30px,5vw,44px);font-weight:500;line-height:1.14;letter-spacing:-.045em;color:#d9421f;text-wrap:balance}
+.by{display:flex;align-items:center;gap:12px;margin:56px 0 28px;padding-top:28px;border-top:1px solid #ddd;font-size:15px;line-height:1.35}
+.by svg{flex:none;width:44px;height:44px;padding:13px 11px;border-radius:50%;background:#f1f1f1}
+.by span{display:block;color:#6b6b6b}
+/* Text and links as on polysocial.cc. */
+footer{position:relative;z-index:2;padding:0 clamp(20px,4.4vw,64px) 40px;background:#fff;color:#6b6b6b;font-size:15px;line-height:1.5}
+footer>div{max-width:1312px;margin:auto;padding-top:20px;border-top:1px solid #c9c9c9}
+footer>div>img{display:block}
+footer p{margin-top:4px;font-weight:500}
+footer .reach{margin-top:14px;font-size:14px}
+footer .reach a{color:var(--ink)}
+footer a{color:inherit;text-decoration:none}
+footer nav{display:block;height:auto;margin:20px 0;padding:0 0 14px;border-bottom:1px solid #c9c9c9}
+footer nav a{display:flex;align-items:center;justify-content:space-between;min-height:34px;font-size:14px;font-weight:500}
+footer nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){footer a:hover{color:var(--ink)}}
+.legal{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.legal span{flex-basis:100%}
+@media(max-width:640px){.legal{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){header{animation:none}.back svg{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Primary">
+    <a class="logo" href="https://polysocial.cc" aria-label="Polysocial home"><svg viewBox="0 0 269 184" aria-hidden="true"><path d="M121.556 4.06404C141.556 -7.48297 166.556 6.9505 166.556 30.0445C166.556 31.0921 165.899 32.0212 164.936 32.4319C152.062 37.9179 143.037 50.6867 143.037 65.564V116.564C143.037 131.086 151.636 143.598 164.02 149.29C165.519 149.979 166.556 151.435 166.556 153.085C166.555 176.178 141.556 190.612 121.556 179.065L15 117.545C-5 105.998 -5 77.1306 15 65.5836L121.556 4.06404Z"/><path d="M227.969 0.278931C250.418 0.27893 268.617 18.478 268.617 40.9274V140.409C268.617 162.858 250.418 181.056 227.969 181.056C210.666 181.056 195.891 170.245 190.025 155.01C189.233 152.955 190.505 150.769 192.546 149.942C205.734 144.6 215.037 131.669 215.037 116.564V65.5641C215.037 50.3684 205.621 37.3734 192.306 32.0911C190.279 31.2867 188.994 29.1414 189.737 27.0903C195.397 11.453 210.378 0.278951 227.969 0.278931Z"/></svg></a>
+    <a class="contact" href="contact.html">Contact</a>
+  </nav>
+</header>
+<main>
+  <a class="back" href="index.html#essay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to Truth</a>
+  <article>
+    <h1>Welcome to the conversation economy.</h1>
+    <img class="cover" src="img/conversation-economy.webp" width="1600" height="1000" alt="A person in a green beanie and a blue robot talking, each with a speech bubble">
+    <p>For years, business online was a race for attention. The brand with the loudest ad won the click.</p>
+    <p>That race is ending. AI can now make a good ad, a good photo and a good review in seconds. When everything looks good, looking good stops meaning anything.</p>
+    <p>So people do what they have always done before they buy. They ask someone.</p>
+    <blockquote>Attention can be bought. Trust has to be talked into existence.</blockquote>
+    <h2>Every purchase starts with a question</h2>
+    <p>Will it fit me? Did it last? Would you buy it again?</p>
+    <p>Nobody asks an ad these things. They ask a friend, a forum, or a stranger with the same taste. And now they ask an AI agent, which goes and asks on their behalf.</p>
+    <h2>Agents need the truth too</h2>
+    <p>An agent can compare a thousand products, but it can only be as honest as what it reads. A fake review misleads an agent the same way it misleads you.</p>
+    <p>What an agent needs is what you need: real customers, who really bought the thing, saying what really happened.</p>
+    <h2>From campaigns to conversations</h2>
+    <p>A campaign has a start date and an end date. A conversation does not.</p>
+    <p>Many brands talk to a customer until the sale, then go quiet. But that is when the customer has the most to say. What they love. What broke. What they wish existed.</p>
+    <p>In the conversation economy, the brand stays in the room. It listens, and it answers. And the next customer can see that it answered.</p>
+    <h2>What we are building</h2>
+    <p>This is why we are building the trust layer for commerce. Truth shows you the truth about any product, in the way you want.</p>
+    <p>Behind it, the Polysocial platform is a private forum where verified customers and their agents ask questions, get answers and meet their taste twins. Everyone is anonymous. Nobody is performing for followers.</p>
+    <p>For customers, it is a place to ask. For brands, it is a way to stay in conversation with all of their customers, all the time.</p>
+    <p>Welcome to the conversation economy.</p>
+  </article>
+  <div class="by"><svg viewBox="0 0 269 184" aria-hidden="true"><path d="M121.556 4.06404C141.556 -7.48297 166.556 6.9505 166.556 30.0445C166.556 31.0921 165.899 32.0212 164.936 32.4319C152.062 37.9179 143.037 50.6867 143.037 65.564V116.564C143.037 131.086 151.636 143.598 164.02 149.29C165.519 149.979 166.556 151.435 166.556 153.085C166.555 176.178 141.556 190.612 121.556 179.065L15 117.545C-5 105.998 -5 77.1306 15 65.5836L121.556 4.06404Z"/><path d="M227.969 0.278931C250.418 0.27893 268.617 18.478 268.617 40.9274V140.409C268.617 162.858 250.418 181.056 227.969 181.056C210.666 181.056 195.891 170.245 190.025 155.01C189.233 152.955 190.505 150.769 192.546 149.942C205.734 144.6 215.037 131.669 215.037 116.564V65.5641C215.037 50.3684 205.621 37.3734 192.306 32.0911C190.279 31.2867 188.994 29.1414 189.737 27.0903C195.397 11.453 210.378 0.278951 227.969 0.278931Z"/></svg><div>Written by <b>Polysocial</b><span>Draft</span></div></div>
+  <a class="back" href="index.html#essay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to Truth</a>
+</main>
+<footer>
+  <div>
+    <img src="img/polysocial.svg" width="131" height="24" alt="Polysocial">
+    <p>Monetizing word-of-mouth</p>
+    <p class="reach">You can call us on <a href="tel:+94772540134">+94 772 540 134</a> or email us on <a href="mailto:support@polysocial.cc">support@polysocial.cc</a></p>
+    <p class="reach">Sri Lanka</p>
+    <nav aria-label="Footer">
+      <a href="https://polysocial.cc/creators">For content creators<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/brands">For brands<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/partner">Partner business<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/pricing">Pricing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/linkedin-ugc-campaigns">LinkedIn UGC campaigns<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/clipping">Podcast clipping<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+      <a href="https://polysocial.cc/about">Our Story<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 3 4-3 4"/></svg></a>
+    </nav>
+    <div class="legal">
+      <span>© 2026 Hygge Industries (Pvt) Ltd, operator of Polysocial. All rights reserved.</span>
+      <a href="https://polysocial.cc/privacy">Privacy policy</a>
+      <a href="https://polysocial.cc/terms">Terms and conditions</a>
+      <a href="https://polysocial.cc/support">Support</a>
+      <a href="https://polysocial.cc/data-deletion">Data deletion &amp; retention policy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
