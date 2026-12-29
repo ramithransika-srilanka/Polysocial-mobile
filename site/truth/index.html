@@ -56,7 +56,7 @@ h1{white-space:nowrap}
 /* The way in: a dot becomes the "Check the truth" button, the button becomes a stripe,
    and the stripe rises to sit under the bar, where it stays for the rest of this section. */
 .how{position:relative}
-.scene{height:470vh;height:470svh} /* the extra height is the scroll distance between the stops in the script */
+.scene{height:700vh;height:700svh} /* the extra height is the scroll distance between the stops in the script */
 .pin{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(32px,7vh,72px);height:100vh;height:100svh;padding:var(--bar) 0 16px;overflow:hidden}
 .spot{flex:none;height:2em;font-size:var(--big)} /* where the button sits under the sentence */
 .say{max-width:12.4em;padding-inline:16px;text-wrap:balance}
@@ -203,10 +203,10 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 @media(min-width:900px){:root{--big:min(8.2vw,116px,(100vh - 108px)/5.4)}
 .dock{--h:1.76em;--face:1.24em;--inset:.26em}.ask{gap:.26em;padding-right:.66em}.ask .roll{font-size:1em}
 /* Room for all three cards at once. */
-.scene{height:350vh;height:350svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
+.scene{height:515vh;height:515svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
 /* Polysocial, the platform: one paragraph on a dark screen that stays put while it is read. The part being read is white, the rest grey. */
 .poly{background:var(--ink);color:var(--bg);text-align:center}
-.poly.reads{height:calc(200vh + 560vh);height:calc(200svh + 560svh)}
+.poly.reads{height:calc(200vh + 860vh);height:calc(200svh + 860svh)}
 .still{position:sticky;top:0;display:grid;align-content:center;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) 20px 28px;overflow:hidden;overflow:clip}
 .read{max-width:21.5em;margin:auto;font-size:min(4.1vw,6.6svh,68px);font-weight:500;line-height:1.24;letter-spacing:-.04em;text-wrap:balance}
 .keep{white-space:nowrap}
@@ -231,13 +231,14 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
    The script draws the bits, sets --in, and adds .named when it is time for the name. */
 .bits{display:none}
 .point{max-width:21.5em;margin:clamp(56px,12svh,120px) auto 0;font-size:min(4.1vw,6.6svh,68px);font-weight:500;line-height:1.18;letter-spacing:-.04em;text-wrap:balance}
-.dot{display:block;width:clamp(16px,1.9vw,28px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:#fff}
+.dot{position:relative;display:block;width:clamp(16px,1.9vw,28px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:#fff}
 .says p{margin-top:.8em}
 @media(max-width:640px){.point{font-size:min(7.5vw,4.15svh);letter-spacing:-.035em}}
 .reads .bits{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .reads .point{position:absolute;inset:0;max-width:none;margin:0;visibility:hidden;scale:calc(1 - .07*var(--c,0));opacity:calc(1 - .75*var(--c,0))}
 .falling .read{visibility:hidden}
 .falling .point{visibility:visible}
+.dot::before{content:'';position:absolute;inset:-190%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.42) 18%,rgba(255,255,255,.17) 42%,rgba(255,255,255,.05) 70%,transparent)}
 .reads .dot{position:absolute;inset:0;margin:auto;transform:translateY(var(--far,0)) scale(var(--dot,0))}
 .reads .says{position:absolute;inset:calc(50% + clamp(30px,6.5svh,72px)) 20px auto;display:grid;max-width:19em;margin:auto;opacity:var(--in,0);translate:0 calc((1 - var(--in,0))*28px)}
 .says p{white-space:pre-line}
@@ -247,7 +248,7 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 
 /* Brands: a coral sheet that slides up over the paragraph, which stays put and sinks back. */
 .brands{position:relative;z-index:1}
-.flow .brands{height:240vh;height:240svh;margin-top:-100vh;margin-top:-100svh}
+.flow .brands{height:320vh;height:320svh;margin-top:-100vh;margin-top:-100svh}
 .panel{position:sticky;top:0;display:grid;place-items:center;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) 20px 40px;background:var(--coral);color:#fff;text-align:center;overflow:hidden;overflow:clip}
 .panel>div{width:100%;scale:calc(1 - .07*var(--c,0));opacity:calc(1 - .75*var(--c,0))}
 .label{display:inline-block;padding:.5em 1em .54em;border-radius:9em;background:#fff;color:var(--ink);font-size:15px;font-weight:500;line-height:1.2;letter-spacing:-.02em}
@@ -301,7 +302,11 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 /* One 16:9 YouTube video, never taller than the screen under the bar. */
 .video{position:relative;z-index:2;padding:24px clamp(20px,4.4vw,64px) clamp(64px,8vw,112px);background:#fff}
 .screen{display:grid;place-items:center;width:100%;max-width:min(1312px,(100vh - var(--bar) - 48px)*16/9);max-width:min(1312px,(100svh - var(--bar) - 48px)*16/9);aspect-ratio:16/9;margin:auto;border-radius:6px;background:var(--ink);overflow:hidden}
-.screen iframe{width:100%;height:100%;border:0}
+.screen :is(iframe,.play){width:100%;height:100%;border:0}
+.play{position:relative;display:grid;place-items:center;padding:0;background:none;cursor:pointer}
+.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play svg{position:relative;width:clamp(56px,6vw,84px);padding:clamp(14px,1.5vw,21px);border-radius:50%;background:var(--coral);fill:#fff;transition:scale .3s var(--ease)}
+.play:hover svg{scale:1.06}
 /* Text and links as on polysocial.cc. */
 footer{position:relative;z-index:2;padding:0 clamp(20px,4.4vw,64px) 40px;background:#fff;color:#6b6b6b;font-size:15px;line-height:1.5}
 footer>div{max-width:1312px;margin:auto;padding-top:20px;border-top:1px solid #c9c9c9}
@@ -500,7 +505,7 @@ for commerce.</p>
   </section>
 
   <section class="video" aria-label="Video">
-    <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/JJyfrgnIi6I?rel=0" title="We are launching Truth API for commerce." loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="screen"><button class="play" aria-label="Play the video: We are launching Truth API for commerce."><img src="https://i.ytimg.com/vi/JJyfrgnIi6I/hqdefault.jpg" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z"/></svg></button></div>
   </section>
 </main>
 <footer>
@@ -630,7 +635,7 @@ for commerce.</p>
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const deck = $('.cards'), cards = [...document.querySelectorAll('.card')], dots = $('.dots');
   const wide = matchMedia('(min-width: 900px)'); // all cards at once; below that, one at a time
-  const FIRST = .55, EACH = .6, FLIP = .7;       // screens of scroll to card 1, then per card; seconds per flip
+  const FIRST = .6, EACH = .9, FLIP = .7;       // screens of scroll to card 1, then per card; seconds per flip
 
   const part = (t, from, length) => Math.min(1, Math.max(0, (t - from) / length));
   const mix = (a, b, k) => a + (b - a) * k;
@@ -774,7 +779,7 @@ for commerce.</p>
   function choose() {
     const top = section.getBoundingClientRect().top / innerHeight;
     const last = FIRST + (wide.matches ? 0 : 2 * EACH); // the last card's place
-    stop = top < -last - 1.35 ? ASSISTANT : top < -last - .6 ? BAG : top < -.4 ? STRIPE : top < .3 ? BUTTON : HIDDEN;
+    stop = top < -last - 2.3 ? ASSISTANT : top < -last - 1.1 ? BAG : top < -.4 ? STRIPE : top < .3 ? BUTTON : HIDDEN;
     card = wide.matches ? 0 : Math.min(2, Math.max(0, Math.round((-top - FIRST) / EACH)));
     if (still.matches) { time = stop; turned = card; draw(); }
     else if (time !== stop || turned !== card) wake();
@@ -856,7 +861,7 @@ for commerce.</p>
   // How far a sheet has come up over the screen: 0 below it, 1 covering it.
   const cover = el => Math.min(1, Math.max(0, 1 - el.getBoundingClientRect().top / innerHeight));
   // The dark screen's timeline, in screens of scroll: five parts to read, the whole paragraph lit, the fall, the sentence, the name.
-  const READ = 2.25, LIT = 2.6, LANDED = 4.1, NAME = 4.85, END = 5.6;
+  const READ = 3.5, LIT = 4, LANDED = 6.1, NAME = 7.4, END = 8.6;
   const span = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a))), smooth = x => x * x * (3 - 2 * x);
   let now = 0, target = 0, frame = 0;
   function read() {
@@ -873,19 +878,23 @@ for commerce.</p>
     now += (target - now) * .16;
     if (Math.abs(target - now) < .0008) now = target;
     fall(now, time);
-    const flowing = now > LIT && section.getBoundingClientRect().bottom > 0;
+    const flowing = now > LIT && brands.getBoundingClientRect().top > 0;
     frame = now === target && !flowing ? 0 : requestAnimationFrame(follow);
   }
 
-  // The bits: a picture of the paragraph cut into small squares, each with its own way down to the dot.
-  const text = $('.read'), canvas = $('.bits'), pen = canvas.getContext('2d'), picture = document.createElement('canvas');
+  // The bits: the paragraph cut into small squares, each with its own way down to the dot. What has not fallen yet is one
+  // picture, drawn once a frame with holes where bits have left. Falling bits are plain squares in the picture's colours:
+  // copying thousands of pieces out of a picture this size every frame is too much for some graphics cards.
+  const text = $('.read'), point = $('.point'), canvas = $('.bits'), pen = canvas.getContext('2d'), picture = document.createElement('canvas');
   let bits = null, stream = [], wide = 0, high = 0, dense = 1;
+  const whole = document.createElement('canvas'), hole = picture.getContext('2d');
   function cut() {
+    section.style.setProperty('--c', 0); // measure the paragraph at full size
     const frameBox = canvas.getBoundingClientRect(), box = text.getBoundingClientRect(), style = getComputedStyle(text);
-    dense = Math.min(2, devicePixelRatio);
     wide = frameBox.width; high = frameBox.height;
-    for (const c of [canvas, picture]) { c.width = Math.round(wide * dense); c.height = Math.round(high * dense); }
-    const ink = picture.getContext('2d', { willReadFrequently: true });
+    dense = Math.min(2, devicePixelRatio, Math.sqrt(4e6 / (wide * high)));
+    for (const c of [canvas, picture, whole]) { c.width = Math.round(wide * dense); c.height = Math.round(high * dense); }
+    const ink = whole.getContext('2d', { willReadFrequently: true });
     ink.scale(dense, dense);
     ink.fillStyle = '#fff';
     ink.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -900,34 +909,47 @@ for commerce.</p>
       const r = img.getBoundingClientRect();
       if (img.complete && img.naturalWidth) ink.drawImage(img, r.left - frameBox.left, r.top - frameBox.top, r.width, r.height);
     }
-    const size = Math.max(4, Math.round(Math.sqrt(box.width * box.height / 7500) * dense)), data = ink.getImageData(0, 0, picture.width, picture.height).data;
+    const size = Math.max(4, Math.round(Math.sqrt(box.width * box.height / (wide < 700 ? 4500 : 7500)) * dense)), data = ink.getImageData(0, 0, picture.width, picture.height).data;
     const top = (box.top - frameBox.top) * dense, tall = box.height * dense, any = () => Math.random() * 2 - 1;
-    const filled = (x, y) => { for (let b = y; b < y + size; b += 2) for (let a = x; a < x + size; a += 2) if (data[(b * picture.width + a) * 4 + 3] > 24) return true; return false; };
+    // How much of a square is inked, and its colour.
+    const look = (x, y) => {
+      let n = 0, all = 0, r = 0, g = 0, b = 0;
+      for (let v = y; v < Math.min(y + size, picture.height); v++) for (let u = x; u < Math.min(x + size, picture.width); u++) {
+        const k = (v * picture.width + u) * 4, a = data[k + 3] / 255;
+        all++; n += a; r += data[k] * a; g += data[k + 1] * a; b += data[k + 2] * a;
+      }
+      return n / all > .06 && { ink: n / all, colour: `rgb(${[r, g, b].map(c => Math.round(c / n / 16) * 16).join()})` };
+    };
     bits = [];
-    for (let y = 0; y < picture.height; y += size) for (let x = 0; x < picture.width; x += size) if (filled(x, y)) {
+    for (let y = 0; y < picture.height; y += size) for (let x = 0; x < picture.width; x += size) {
+      const seen = look(x, y);
+      if (!seen) continue;
       const depth = (y - top) / tall, turn = Math.random() * Math.PI * 2, reach = (.06 + .2 * Math.random()) * Math.min(wide, high * 1.4);
       bits.push({
-        x, y, wait: .3 * (1 - depth) + .22 * Math.random(), spin: any() * 7,
+        x, y, colour: seen.colour, side: size / dense * Math.max(.4, Math.sqrt(seen.ink)), wait: .3 * (1 - depth) + .22 * Math.random(), spin: any() * 7,
         // First a drift outwards, then a wide ring above the dot, then the dot.
         ax: any() * .16 * wide, ay: (.1 + .5 * Math.random()) * high, bx: Math.cos(turn) * reach * 1.5, by: Math.sin(turn) * reach - .16 * high,
       });
     }
+    bits.sort((a, b) => a.colour < b.colour ? -1 : 1); // fewer changes of colour while drawing
     bits.size = size;
+    hole.drawImage(whole, 0, 0);
     // The stream that never stops: bits that enter above the screen and take a few seconds to reach the dot, over and over.
-    stream = Array.from({ length: Math.round(Math.min(640, 280 + wide * .2)) }, () => {
+    if (bits.length) stream = Array.from({ length: Math.round(Math.min(640, 280 + wide * .2)) }, () => {
       const bit = bits[Math.floor(Math.random() * bits.length)], turn = Math.random() * Math.PI * 2, reach = (.05 + .14 * Math.random()) * Math.min(wide, high);
       return { ...bit, from: any() * .5 * wide, rise: (.56 + .2 * Math.random()) * high, start: Math.random(), speed: 1 / (3200 + 2600 * Math.random()), ax: any() * .1 * wide, ay: .2 * high, bx: Math.cos(turn) * reach, by: Math.sin(turn) * reach * .5 - .14 * high };
     });
   }
   // Draws a bit at t of the way along its curve, from (x0, y0) to (x3, y3).
   function draw(bit, t, x0, y0, x3, y3, down) {
-    const u = 1 - t, half = bits.size / 2;
+    const u = 1 - t;
     const x = u * u * u * x0 + 3 * u * u * t * (x0 + bit.ax) + 3 * u * t * t * (x3 + bit.bx) + t * t * t * x3;
     const y = u * u * u * y0 + 3 * u * u * t * (y0 + bit.ay) + 3 * u * t * t * (y3 + bit.by) + t * t * t * y3 - down;
     if (y < -20 || y > high + 20) return;
-    const k = 1 - .72 * t, turn = bit.spin * t, c = Math.cos(turn) * k, s = Math.sin(turn) * k;
-    if (t) pen.setTransform(c, s, -s, c, x * dense, y * dense); else pen.setTransform(1, 0, 0, 1, bit.x + half, Math.round(y * dense - half) + half);
-    pen.drawImage(picture, bit.x, bit.y, bits.size, bits.size, -half, -half, bits.size, bits.size);
+    const k = (1 - .72 * t) * dense, turn = bit.spin * t, c = Math.cos(turn) * k, s = Math.sin(turn) * k;
+    pen.setTransform(c, s, -s, c, x * dense, y * dense);
+    if (pen.last !== bit.colour) pen.fillStyle = pen.last = bit.colour;
+    pen.fillRect(-bit.side / 2, -bit.side / 2, bit.side, bit.side);
   }
   function fall(at, time) {
     const falling = at > LIT;
@@ -939,7 +961,18 @@ for commerce.</p>
     const p = span(at, LIT, LANDED), down = smooth(span(p, .08, .82)) * high; // the view travels one screen down with the bits
     const endX = wide / 2, endY = high * 1.5;
     let landed = 0;
+    pen.last = '';
+    const size = bits.size, lift = Math.round(down * dense);
+    for (const bit of bits) {
+      const gone = p > bit.wait; // a bit that leaves takes its square out of the picture, and puts it back on the way up
+      if (gone !== !!bit.gone) {
+        bit.gone = gone;
+        if (gone) hole.clearRect(bit.x, bit.y, size, size); else hole.drawImage(whole, bit.x, bit.y, size, size, bit.x, bit.y, size, size);
+      }
+    }
+    if (p < .55 && lift < canvas.height) pen.drawImage(picture, 0, -lift);
     if (p < 1) for (const bit of bits) {
+      if (!bit.gone) continue;
       const q = span(p, bit.wait, bit.wait + .46);
       if (q === 1) { landed++; continue; }
       draw(bit, q * q * (1.7 - .7 * q), (bit.x + bits.size / 2) / dense, (bit.y + bits.size / 2) / dense, endX, endY, down);
@@ -950,10 +983,10 @@ for commerce.</p>
       const bit = stream[i], q = (bit.start + time * bit.speed) % 1;
       draw(bit, q * q * (1.6 - .6 * q) || .0001, endX + bit.from, endY - bit.rise, endX, endY, down);
     }
-    const full = p < 1 ? landed / bits.length : 1;
-    section.style.setProperty('--far', (high - down).toFixed(1) + 'px');
-    section.style.setProperty('--dot', (Math.sqrt(full) * (1 + .5 * Math.sin(Math.PI * span(p, .55, 1)) + .05 * Math.sin(time / 420))).toFixed(3));
-    section.style.setProperty('--in', smooth(span(at, LANDED - .12, LANDED + .16)).toFixed(3));
+    const full = p < 1 ? landed / (bits.length || 1) : 1;
+    point.style.setProperty('--far', (high - down).toFixed(1) + 'px');
+    point.style.setProperty('--dot', (Math.sqrt(full) * (1 + .5 * Math.sin(Math.PI * span(p, .55, 1)) + .05 * Math.sin(time / 420))).toFixed(3));
+    point.style.setProperty('--in', smooth(span(at, LANDED - .12, LANDED + .16)).toFixed(3));
     section.classList.toggle('named', at > NAME);
   }
 
@@ -961,13 +994,34 @@ for commerce.</p>
   const mode = () => {
     section.classList.toggle('reads', !still.matches);
     main.classList.toggle('flow', !still.matches);
-    if (still.matches) { section.classList.remove('falling', 'named'); for (const el of [section, brands]) el.removeAttribute('style'); }
+    if (still.matches) { section.classList.remove('falling', 'named'); for (const el of [section, brands, point]) el.removeAttribute('style'); }
     else read();
   };
   mode();
   still.addEventListener('change', mode);
   addEventListener('scroll', () => { if (!still.matches) read(); }, { passive: true });
-  addEventListener('resize', () => { bits = null; mode(); });
+  // A phone's address bar resizes the window all the time. Cutting the paragraph again takes memory, so only do it when the
+  // picture itself has a new size, once things are quiet.
+  let quiet;
+  addEventListener('resize', () => {
+    mode();
+    clearTimeout(quiet);
+    quiet = setTimeout(() => {
+      if (!bits || canvas.clientWidth === wide && canvas.clientHeight === high) return;
+      bits = null;
+      mode();
+    }, 250);
+  });
+
+  const thumb = $('.play img');
+  thumb.addEventListener('error', () => thumb.remove()); // no picture, just the play button
+  // YouTube's player is heavy, so it only loads when someone presses play.
+  $('.play').addEventListener('click', e => {
+    const player = Object.assign(document.createElement('iframe'), { src: 'https://www.youtube-nocookie.com/embed/JJyfrgnIi6I?rel=0&autoplay=1', title: 'We are launching Truth API for commerce.', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' });
+    player.allowFullscreen = true;
+    e.currentTarget.replaceWith(player);
+    player.focus();
+  });
 
   // Sign-ups become rows in a Google Sheet, through the script in tools/waitlist/Code.gs.
   // This is that script's web app address. A new deployment there gets a new address; a new version keeps this one.
