@@ -206,9 +206,9 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .scene{height:350vh;height:350svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
 /* Polysocial, the platform: one paragraph on a dark screen that stays put while it is read. The part being read is white, the rest grey. */
 .poly{background:var(--ink);color:var(--bg);text-align:center}
-.poly.reads{height:calc(200vh + 5*45vh);height:calc(200svh + 5*45svh)}
+.poly.reads{height:calc(200vh + 585vh);height:calc(200svh + 585svh)}
 .still{position:sticky;top:0;display:grid;align-content:center;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) 20px 28px;overflow:hidden;overflow:clip}
-.read{max-width:21.5em;scale:calc(1 - .07*var(--c,0));opacity:calc(1 - .75*var(--c,0));margin:auto;font-size:min(4.1vw,6.6svh,68px);font-weight:500;line-height:1.24;letter-spacing:-.04em;text-wrap:balance}
+.read{max-width:21.5em;margin:auto;font-size:min(4.1vw,6.6svh,68px);font-weight:500;line-height:1.24;letter-spacing:-.04em;text-wrap:balance}
 .keep{white-space:nowrap}
 .read img{display:inline-block;width:auto;height:1.02em;margin:-.1em .04em;vertical-align:-.18em}
 .read img:is([src*=human],[src*=agent]){height:1.24em;margin-block:-.2em;vertical-align:-.27em}
@@ -225,6 +225,27 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 @media(min-width:641px) and (orientation:portrait){.read{font-size:min(5.6vw,4.6svh)}}
 @media(max-width:640px){.read{font-size:min(7.5vw,4.15svh);line-height:1.26;letter-spacing:-.035em}}
 @media(max-height:480px) and (orientation:landscape){.still{padding-bottom:14px}.read{max-width:30em;font-size:min(3.3vw,7.2svh)}}
+
+/* After the last part the whole paragraph lights up, breaks into bits and falls one screen down into a white dot.
+   Bits keep streaming into it from then on. Under the dot a sentence turns over, letter by letter in a wave, to show the product's name.
+   The script draws the bits, sets --in and --turn, and gives each letter its place in the wave, --i. */
+.bits{display:none}
+.point{max-width:21.5em;margin:clamp(56px,12svh,120px) auto 0;font-size:min(4.1vw,6.6svh,68px);font-weight:500;line-height:1.18;letter-spacing:-.04em;text-wrap:balance}
+.dot{display:block;width:clamp(16px,1.9vw,28px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:#fff}
+.flip p{margin-top:.8em}
+@media(max-width:640px){.point{font-size:min(7.5vw,4.15svh);letter-spacing:-.035em}}
+.reads .bits{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.reads .point{position:absolute;inset:0;max-width:none;margin:0;visibility:hidden;scale:calc(1 - .07*var(--c,0));opacity:calc(1 - .75*var(--c,0))}
+.falling .read{visibility:hidden}
+.falling .point{visibility:visible}
+.reads .dot{position:absolute;inset:0;margin:auto;transform:translateY(var(--far,0)) scale(var(--dot,0))}
+.reads .flip{position:absolute;inset:calc(50% + clamp(30px,6.5svh,72px)) 20px auto;display:grid;max-width:19em;margin:auto;opacity:var(--in,0);translate:0 calc((1 - var(--in,0))*28px)}
+.flip p{white-space:pre-line}
+.reads .flip p{grid-area:1/1;margin:0}
+.flip span{display:inline-block}
+/* Each letter is one side of a turning block: the old side rolls up and away, the new one rolls in from below. */
+.reads .flip span span{--k:clamp(0,var(--turn,0)*2.8 - var(--i,0),1);transform-origin:50% 50% -.55em;transform:perspective(9em) rotateX(calc(var(--k)*90deg));opacity:calc(1 - var(--k)*var(--k))}
+.reads .flip p+p span span{--k:clamp(0,var(--turn,0)*2.8 - var(--i,0) - .8,1);transform:perspective(9em) rotateX(calc((var(--k) - 1)*90deg));opacity:var(--k)}
 
 /* Brands: a coral sheet that slides up over the paragraph, which stays put and sinks back. */
 .brands{position:relative;z-index:1}
@@ -421,6 +442,15 @@ header{z-index:4}
         <span class="part">Every customer is <span class="keep">verified, <img src="img/platform/verified.webp" width="221" height="224" alt=""></span> and everyone is <span class="keep">anonymous. <img src="img/platform/mask.webp" width="224" height="130" alt=""></span></span>
         <span class="part">It is the real customer voice, running <span class="keep">behind the scenes.</span></span>
       </p>
+      <canvas class="bits" aria-hidden="true"></canvas>
+      <div class="point">
+        <span class="dot"></span>
+        <div class="flip">
+          <p>Every conversation is filtered, structured and anonymized into insights for brands and AI shopping agents to access.</p>
+          <p>Truth API
+for commerce.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -827,24 +857,129 @@ header{z-index:4}
 
   // How far a sheet has come up over the screen: 0 below it, 1 covering it.
   const cover = el => Math.min(1, Math.max(0, 1 - el.getBoundingClientRect().top / innerHeight));
+  // The dark screen's timeline, in screens of scroll: five parts to read, the whole paragraph lit, the fall, the sentence, its turn, a rest.
+  const READ = 2.25, LIT = 2.6, LANDED = 4.1, TURN = 4.55, TURNED = 5.35, END = 5.85;
+  const span = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a))), smooth = x => x * x * (3 - 2 * x);
+  let now = 0, target = 0, frame = 0;
   function read() {
     const box = section.getBoundingClientRect(), room = box.height - 2 * innerHeight; // the last screen is for the coral sheet
-    const at = Math.min(parts.length - 1, Math.max(0, Math.floor(-box.top / room * parts.length)));
-    parts.forEach((part, i) => part.classList.toggle('now', i === at));
+    target = Math.min(END, Math.max(0, -box.top / room * END));
+    const at = Math.floor(target / READ * parts.length);
+    parts.forEach((part, i) => part.classList.toggle('now', i === at || at >= parts.length));
     for (const [under, sheet] of [[section, brands], [brands, essay]]) under.style.setProperty('--c', cover(sheet).toFixed(4));
     brands.classList.toggle('on', cover(brands) > .5);
+    frame ||= requestAnimationFrame(follow);
   }
+  for (const line of document.querySelectorAll('.flip p')) {
+    line.setAttribute('role', 'img');
+    line.setAttribute('aria-label', line.textContent);
+    line.innerHTML = line.textContent.split(/(\s)/).map(word => !word.trim() ? word : `<span>${[...word].map(letter => `<span>${letter}</span>`).join('')}</span>`).join('');
+  }
+  // The fall trails the scroll a little, so a wheel's steps don't show.
+  function follow(time) {
+    now += (target - now) * .16;
+    if (Math.abs(target - now) < .0008) now = target;
+    fall(now, time);
+    const flowing = now > LIT && section.getBoundingClientRect().bottom > 0;
+    frame = now === target && !flowing ? 0 : requestAnimationFrame(follow);
+  }
+
+  // The bits: a picture of the paragraph cut into small squares, each with its own way down to the dot.
+  const text = $('.read'), canvas = $('.bits'), pen = canvas.getContext('2d'), picture = document.createElement('canvas');
+  let bits = null, stream = [], wide = 0, high = 0, dense = 1;
+  function cut() {
+    const frameBox = canvas.getBoundingClientRect(), box = text.getBoundingClientRect(), style = getComputedStyle(text);
+    dense = Math.min(2, devicePixelRatio);
+    wide = frameBox.width; high = frameBox.height;
+    for (const c of [canvas, picture]) { c.width = Math.round(wide * dense); c.height = Math.round(high * dense); }
+    const ink = picture.getContext('2d', { willReadFrequently: true });
+    ink.scale(dense, dense);
+    ink.fillStyle = '#fff';
+    ink.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const rise = ink.measureText('x').fontBoundingBoxAscent, letters = document.createTreeWalker(text, NodeFilter.SHOW_TEXT), range = document.createRange();
+    for (let node; (node = letters.nextNode());) for (let i = 0; i < node.length; i++) {
+      if (!node.data[i].trim()) continue;
+      range.setStart(node, i); range.setEnd(node, i + 1);
+      const r = range.getBoundingClientRect();
+      ink.fillText(node.data[i], r.left - frameBox.left, r.top - frameBox.top + rise);
+    }
+    for (const img of text.querySelectorAll('img')) {
+      const r = img.getBoundingClientRect();
+      if (img.complete && img.naturalWidth) ink.drawImage(img, r.left - frameBox.left, r.top - frameBox.top, r.width, r.height);
+    }
+    const size = Math.max(4, Math.round(Math.sqrt(box.width * box.height / 7500) * dense)), data = ink.getImageData(0, 0, picture.width, picture.height).data;
+    const top = (box.top - frameBox.top) * dense, tall = box.height * dense, any = () => Math.random() * 2 - 1;
+    const filled = (x, y) => { for (let b = y; b < y + size; b += 2) for (let a = x; a < x + size; a += 2) if (data[(b * picture.width + a) * 4 + 3] > 24) return true; return false; };
+    bits = [];
+    for (let y = 0; y < picture.height; y += size) for (let x = 0; x < picture.width; x += size) if (filled(x, y)) {
+      const depth = (y - top) / tall, turn = Math.random() * Math.PI * 2, reach = (.06 + .2 * Math.random()) * Math.min(wide, high * 1.4);
+      bits.push({
+        x, y, wait: .3 * (1 - depth) + .22 * Math.random(), spin: any() * 7,
+        // First a drift outwards, then a wide ring above the dot, then the dot.
+        ax: any() * .16 * wide, ay: (.1 + .5 * Math.random()) * high, bx: Math.cos(turn) * reach * 1.5, by: Math.sin(turn) * reach - .16 * high,
+      });
+    }
+    bits.size = size;
+    // The stream that never stops: bits that enter above the screen and take a few seconds to reach the dot, over and over.
+    stream = Array.from({ length: Math.round(Math.min(640, 280 + wide * .2)) }, () => {
+      const bit = bits[Math.floor(Math.random() * bits.length)], turn = Math.random() * Math.PI * 2, reach = (.05 + .14 * Math.random()) * Math.min(wide, high);
+      return { ...bit, from: any() * .5 * wide, rise: (.56 + .2 * Math.random()) * high, start: Math.random(), speed: 1 / (3200 + 2600 * Math.random()), ax: any() * .1 * wide, ay: .2 * high, bx: Math.cos(turn) * reach, by: Math.sin(turn) * reach * .5 - .14 * high };
+    });
+    // The wave crosses the sentence from left to right, each line a little after the one above.
+    for (const line of document.querySelectorAll('.flip p')) for (const letter of line.querySelectorAll('span span')) {
+      const x = (letter.offsetLeft - line.offsetLeft) / line.offsetWidth, y = (letter.offsetTop - line.offsetTop) / line.parentNode.offsetHeight;
+      letter.style.setProperty('--i', (.8 * x + .2 * y).toFixed(3));
+    }
+  }
+  // Draws a bit at t of the way along its curve, from (x0, y0) to (x3, y3).
+  function draw(bit, t, x0, y0, x3, y3, down) {
+    const u = 1 - t, half = bits.size / 2;
+    const x = u * u * u * x0 + 3 * u * u * t * (x0 + bit.ax) + 3 * u * t * t * (x3 + bit.bx) + t * t * t * x3;
+    const y = u * u * u * y0 + 3 * u * u * t * (y0 + bit.ay) + 3 * u * t * t * (y3 + bit.by) + t * t * t * y3 - down;
+    if (y < -20 || y > high + 20) return;
+    const k = 1 - .72 * t, turn = bit.spin * t, c = Math.cos(turn) * k, s = Math.sin(turn) * k;
+    if (t) pen.setTransform(c, s, -s, c, x * dense, y * dense); else pen.setTransform(1, 0, 0, 1, bit.x + half, Math.round(y * dense - half) + half);
+    pen.drawImage(picture, bit.x, bit.y, bits.size, bits.size, -half, -half, bits.size, bits.size);
+  }
+  function fall(at, time) {
+    const falling = at > LIT;
+    if (falling && !bits) cut();
+    section.classList.toggle('falling', falling);
+    pen.setTransform(1, 0, 0, 1, 0, 0);
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    if (!falling) return;
+    const p = span(at, LIT, LANDED), down = smooth(span(p, .08, .82)) * high; // the view travels one screen down with the bits
+    const endX = wide / 2, endY = high * 1.5;
+    let landed = 0;
+    if (p < 1) for (const bit of bits) {
+      const q = span(p, bit.wait, bit.wait + .46);
+      if (q === 1) { landed++; continue; }
+      draw(bit, q * q * (1.7 - .7 * q), (bit.x + bits.size / 2) / dense, (bit.y + bits.size / 2) / dense, endX, endY, down);
+    }
+    // The stream thickens as the last of the paragraph comes in.
+    const running = Math.round(stream.length * span(p, .5, .95));
+    for (let i = 0; i < running; i++) {
+      const bit = stream[i], q = (bit.start + time * bit.speed) % 1;
+      draw(bit, q * q * (1.6 - .6 * q) || .0001, endX + bit.from, endY - bit.rise, endX, endY, down);
+    }
+    const full = p < 1 ? landed / bits.length : 1;
+    section.style.setProperty('--far', (high - down).toFixed(1) + 'px');
+    section.style.setProperty('--dot', (Math.sqrt(full) * (1 + .5 * Math.sin(Math.PI * span(p, .55, 1)) + .05 * Math.sin(time / 420))).toFixed(3));
+    section.style.setProperty('--in', smooth(span(at, LANDED - .12, LANDED + .16)).toFixed(3));
+    section.style.setProperty('--turn', smooth(span(at, TURN, TURNED)).toFixed(4));
+  }
+
   // With reduced motion the paragraph is simply white and the sections follow each other.
   const mode = () => {
     section.classList.toggle('reads', !still.matches);
     main.classList.toggle('flow', !still.matches);
-    if (still.matches) for (const el of [section, brands]) el.removeAttribute('style');
+    if (still.matches) { section.classList.remove('falling'); for (const el of [section, brands]) el.removeAttribute('style'); }
     else read();
   };
   mode();
   still.addEventListener('change', mode);
   addEventListener('scroll', () => { if (!still.matches) read(); }, { passive: true });
-  addEventListener('resize', mode);
+  addEventListener('resize', () => { bits = null; mode(); });
 
   // Sign-ups become rows in a Google Sheet, through the script in tools/waitlist/Code.gs.
   // This is that script's web app address. A new deployment there gets a new address; a new version keeps this one.
