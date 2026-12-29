@@ -56,7 +56,7 @@ h1{white-space:nowrap}
 /* The way in: a dot becomes the "Check the truth" button, the button becomes a stripe,
    and the stripe rises to sit under the bar, where it stays for the rest of this section. */
 .how{position:relative}
-.scene{height:790vh;height:790svh} /* the extra height is the scroll distance between the stops in the script */
+.scene{height:560vh;height:560svh} /* the extra height is the scroll distance between the stops in the script */
 .pin{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(32px,7vh,72px);height:100vh;height:100svh;padding:var(--bar) 0 16px;overflow:hidden}
 .spot{flex:none;height:2em;font-size:var(--big)} /* where the button sits under the sentence */
 .say{max-width:12.4em;padding-inline:16px;text-wrap:balance}
@@ -204,10 +204,11 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 @media(min-width:900px){:root{--big:min(8.2vw,116px,(100vh - 108px)/5.4)}
 .dock{--h:1.76em;--face:1.24em;--inset:.26em}.ask{gap:.26em;padding-right:.66em}.ask .roll{font-size:1em}
 /* Room for all three cards at once. */
-.scene{height:545vh;height:545svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
+.scene{height:400vh;height:400svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
 /* Polysocial, the platform: one paragraph on a dark screen that stays put while it is read. The part being read is white, the rest grey. */
 .poly{background:var(--ink);color:var(--bg);text-align:center}
-.poly.reads{height:calc(200vh + 890vh);height:calc(200svh + 890svh)}
+.poly.reads{height:530vh;height:530svh}
+.wait-dark .poly~section,.wait-coral .brands~section,:is(.wait-dark,.wait-coral) footer{display:none}
 .still{position:sticky;top:0;display:grid;align-content:center;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) 20px 28px;overflow:hidden;overflow:clip}
 .read{max-width:21.5em;margin:auto;font-size:min(4.1vw,6.6svh,68px);font-weight:500;line-height:1.24;letter-spacing:-.04em;text-wrap:balance}
 .keep{white-space:nowrap}
@@ -265,7 +266,7 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 
 /* Brands: a coral sheet that slides up over the paragraph, which stays put and sinks back. */
 .brands{position:relative;z-index:1}
-.flow .brands{height:320vh;height:320svh;margin-top:-100vh;margin-top:-100svh}
+.flow .brands{height:240vh;height:240svh;margin-top:-100vh;margin-top:-100svh}
 .panel{position:sticky;top:0;display:grid;place-items:center;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) 20px 40px;background:var(--coral);color:#fff;text-align:center;overflow:hidden;overflow:clip}
 .panel>div{width:100%;scale:calc(1 - .07*var(--c,0));opacity:calc(1 - .75*var(--c,0))}
 .label{display:inline-block;padding:.5em 1em .54em;border-radius:9em;background:#fff;color:var(--ink);font-size:15px;font-weight:500;line-height:1.2;letter-spacing:-.02em}
@@ -373,7 +374,7 @@ header{z-index:4}
           <article class="card"><div class="in">
             <div class="words">
               <h3>Is it your taste?</h3>
-              <p>We compare it with everything you have bought before and show you how well it matches.</p>
+              <p>We compare it with what you have bought before and show you how well it matches.</p>
             </div>
             <div class="art" aria-hidden="true"><div class="box">
               <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="45" pathLength="1"/></svg>
@@ -386,7 +387,7 @@ header{z-index:4}
           <article class="card"><div class="in">
             <div class="words">
               <h3>Did it work for your friends?</h3>
-              <p>See how this brand has treated the people closest to you.</p>
+              <p>See the experience your trust circle had with this brand.</p>
             </div>
             <div class="art" aria-hidden="true"><div class="talk">
               <div class="pop" style="--n:1"><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#ffd9a8" d="M0 0h56v56H0z"/><path fill="#2c2a33" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M11 45c-3-14-2-37 17-37s20 23 17 37z"/><path fill="#5b7f6a" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M12 58c0-11 7-16 16-16s16 5 16 16z"/><path fill="#f3cda9" stroke="#1b1c26" stroke-width="1.6" d="M15 27c0-9 6-14 13-14s13 5 13 14-6 14-13 14-13-5-13-14z"/><path fill="#2c2a33" stroke="#1b1c26" stroke-width="1.6" stroke-linejoin="round" d="M14 27c1-9 6-16 14-16 9 0 14 7 14 16-5-1-9-4-11-8-3 5-10 8-17 8z"/><g fill="#1b1c26"><ellipse cx="24" cy="29" rx="1.8" ry="2.7"/><ellipse cx="34" cy="29" rx="1.8" ry="2.7"/></g><path fill="none" stroke="#1b1c26" stroke-width="1.6" stroke-linecap="round" d="M26 35q3.500 2.600 7 0"/></svg><span>Still my favourite pair.</span></div>
@@ -579,6 +580,20 @@ for commerce.</p>
 }
 </script>
 <script>
+// Is a scroll still going? The sections below open their next step only once a scroll has come to rest, and hear of that
+// through a 'rest' event.
+const hand = { touching: false, moved: 0, resting: () => !hand.touching && performance.now() - hand.moved > 140 };
+{
+  let timer;
+  const wait = () => { clearTimeout(timer); timer = setTimeout(() => { if (!hand.touching) dispatchEvent(new Event('rest')); }, 160); };
+  const move = e => { if (e.isTrusted) { hand.moved = performance.now(); wait(); } };
+  addEventListener('scroll', move, { passive: true });
+  addEventListener('wheel', move, { passive: true });
+  addEventListener('touchstart', () => { hand.touching = true; }, { passive: true });
+  for (const type of ['touchend', 'touchcancel']) addEventListener(type, e => { hand.touching = e.touches.length > 0; wait(); }, { passive: true });
+}
+</script>
+<script>
 // Give the bar the colours of the section behind it. Sheets overlap, so the last one in the page wins.
 {
   const bar = document.querySelector('header'), looks = [['.stripe', 'over'], ['.poly', 'over'], ['.brands', 'coral'], ['.video', 'white'], ['footer', 'white']].map(([q, look]) => [document.querySelector(q), look]), behind = new Set();
@@ -609,7 +624,7 @@ for commerce.</p>
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const deck = $('.cards'), cards = [...document.querySelectorAll('.card')], dots = $('.dots');
   const wide = matchMedia('(min-width: 900px)'); // all cards at once; below that, one at a time
-  const FIRST = .9, EACH = 1.1, FLIP = .9, REST = 1.1; // screens of scroll to card 1, then per card; seconds per flip, and that a card stays before the next
+  const FIRST = .9, EACH = .6, FLIP = .9, REST = .8; // screens of scroll to card 1, then per card; seconds per flip, and that a card stays before the next
 
   const part = (t, from, length) => Math.min(1, Math.max(0, (t - from) / length));
   const mix = (a, b, k) => a + (b - a) * k;
@@ -728,40 +743,45 @@ for commerce.</p>
     ask.style.visibility = (t > .82 && u < .95) || (v > .7 && w < .6) ? 'visible' : 'hidden';
   }
 
-  // Until the animation has played to its end once, the page ends at the step on show: this section is only as tall as
-  // that step needs and what follows is taken out of the layout. So one swipe moves one step, however fast it is, and a
-  // scroll stops by itself, without fighting a phone's glide. It starts with the first scroll, so search engines and
-  // anyone who lands further down get the whole page.
-  let played = false, step = 0;
-  const steps = () => { // in screens of scroll: the cards, one by one where only one fits, the product card, the assistant
+  // One scroll, one step. The page ends at the step on show: the scene is only as tall as that step needs and what follows
+  // is taken out of the layout, so a scroll stops there by itself, without fighting a phone's glide. The next step opens
+  // once this one has been seen AND the scroll has come to rest, so it always takes a new scroll. After the last step the
+  // whole page is back; on the way through the section again the same goes. At the very top nothing is held back, so
+  // search engines get the whole page.
+  let reach = Infinity; // the furthest step the page goes to now; Infinity is all of it
+  const steps = () => { // in screens of scroll: the cards (one by one where only one fits), the product card, the assistant
     const last = wide.matches ? 0 : 2;
-    return [...Array.from({ length: last + 1 }, (_, i) => FIRST + i * EACH), FIRST + last * EACH + 1.3, FIRST + last * EACH + 2.6];
+    return [...Array.from({ length: last + 1 }, (_, i) => FIRST + i * EACH), FIRST + last * EACH + .8, FIRST + last * EACH + 1.6];
   };
-  const looking = () => !wide.matches && turned === step && rested < REST; // this card hasn't been up for long enough
+  const looking = () => reach < Infinity && !wide.matches && stop === STRIPE && rested < REST; // give this card its time
   function hold() {
-    played ||= still.matches || time === ASSISTANT;
-    const held = !played && scrollY > 0, last = steps().length - 1;
-    if (held) {
-      const seen = step === last ? false : step === last - 1 ? time >= BAG : wide.matches ? time >= STRIPE : turned > step || (turned === step && !looking());
-      if (seen) step++;
-      step = Math.min(step, last);
+    const at = steps(), end = at.length - 1, box = section.getBoundingClientRect(), top = box.top / innerHeight;
+    if (still.matches || scrollY <= 0 || (reach === Infinity && box.bottom < innerHeight - 1)) reach = Infinity;
+    else if (top > .2 - at[0]) reach = 0;
+    else if (hand.resting()) {
+      const now = stop === ASSISTANT ? end : stop === BAG ? end - 1 : wide.matches ? 0 : card;
+      const seen = time === stop && (now >= end - 1 || wide.matches || (turned === now && rested >= REST));
+      reach = !seen ? now : now === end ? Infinity : now + 1;
     }
-    $('.scene').style.height = held ? `${((steps()[step] + 1) * 100).toFixed()}vh` : '';
+    const held = reach < Infinity;
+    $('.scene').style.height = held ? `${Math.ceil((at[reach] + 1) * innerHeight)}px` : '';
     if (document.documentElement.classList.contains('held') === held) return;
     document.documentElement.classList.toggle('held', held);
     if (!held) dispatchEvent(new Event('scroll')); // the sections are back, so let them look where they are
   }
+  addEventListener('rest', () => { choose(); hold(); });
+  addEventListener('resize', () => choose()); // a phone's address bar comes and goes
 
   function run(now) {
     const dt = Math.min(Math.max(now - last, 0), 64) / 1000; // a frame can be stamped before it was asked for
     last = now;
     // Backwards is quicker, and so is catching up after a fast scroll.
     const far = Math.abs(stop - time) > 3;
-    const pace = dt * (stop < time ? (far ? 4 : 2) : far ? 1.3 : 1);
+    const step = dt * (stop < time ? (far ? 4 : 2) : far ? 1.3 : 1);
     // However fast the scroll, every card gets its turn before the cards leave.
     const goal = !wide.matches && turned < 2 && time <= STRIPE ? Math.min(stop, STRIPE) : stop;
     const busy = goal !== stop;
-    time = goal > time ? Math.min(goal, time + pace) : Math.max(goal, time - pace);
+    time = goal > time ? Math.min(goal, time + step) : Math.max(goal, time - step);
     for (let i = 0; i < 4; i++) for (const a of ['x', 'y']) { // small steps keep the spring stable
       pull['v' + a] += ((pull['t' + a] - pull[a]) * 170 - pull['v' + a] * 17) * dt / 4;
       pull[a] += pull['v' + a] * dt / 4;
@@ -775,7 +795,7 @@ for commerce.</p>
     const leaning = Math.abs(pull.vx) + Math.abs(pull.vy) + Math.abs(pull.tx - pull.x) + Math.abs(pull.ty - pull.y) > .05;
     draw();
     hold();
-    running = busy || (!played && looking()) || time !== stop || turned !== card || leaning;
+    running = busy || looking() || time !== stop || turned !== card || leaning;
     if (running) requestAnimationFrame(run);
   }
 
@@ -786,10 +806,15 @@ for commerce.</p>
   function choose() {
     const top = section.getBoundingClientRect().top / innerHeight;
     const last = FIRST + (wide.matches ? 0 : 2 * EACH); // the last card's place
-    stop = top < -last - 2.3 ? ASSISTANT : top < -last - 1.1 ? BAG : top < -.4 ? STRIPE : top < .3 ? BUTTON : HIDDEN;
-    card = wide.matches ? 0 : Math.min(2, Math.max(0, Math.round((-top - FIRST) / EACH)));
+    stop = top < -last - 1.15 ? ASSISTANT : top < -last - .35 ? BAG : top < -.4 ? STRIPE : top < .3 ? BUTTON : HIDDEN;
+    card = wide.matches ? 0 : Math.min(2, Math.max(0, Math.floor((-top - FIRST) / EACH + .7))); // a short swipe is enough
+    if (reach < Infinity) { // never ahead of what is open
+      const ahead = steps().length - 1 - reach;
+      if (ahead) stop = Math.min(stop, ahead > 1 ? STRIPE : BAG);
+      if (!wide.matches) card = Math.min(card, reach);
+    }
     if (still.matches || top < -section.offsetHeight / innerHeight) { time = stop; turned = card; draw(); } // no motion, or out of sight
-    else if (time !== stop || turned !== card) wake();
+    else if (time !== stop || turned !== card || looking()) wake();
     hold();
   }
 
@@ -830,7 +855,7 @@ for commerce.</p>
   });
   ask.addEventListener('pointerleave', () => lean(0, 0));
   const show = i => {
-    if (!wide.matches) step = Math.max(step, i); // asked for by name, so no waiting
+    if (!wide.matches) reach = Math.max(reach, i); // asked for by name, so no waiting
     hold();
     scrollTo({ top: section.offsetTop + innerHeight * (FIRST + EACH * Math.min(2, Math.max(0, i))), behavior: still.matches ? 'auto' : 'smooth' });
   };
@@ -873,27 +898,63 @@ for commerce.</p>
   }
 
   // How far a sheet has come up over the screen: 0 below it, 1 covering it.
-  const cover = el => Math.min(1, Math.max(0, 1 - el.getBoundingClientRect().top / innerHeight));
-  // The dark screen's timeline, in screens of scroll: five parts to read, the whole paragraph lit, the fall, the sentence, the name.
-  const READ = 3.5, LIT = 4, LANDED = 6.4, NAME = 7.7, END = 8.9;
+  const cover = el => el.offsetHeight ? Math.min(1, Math.max(0, 1 - el.getBoundingClientRect().top / innerHeight)) : 0;
+  // The dark screen's timeline: five parts to read, the whole paragraph lit, the fall, the sentence, the name.
+  const READ = 3.5, LIT = 4, LANDED = 6.4, NAME = 7.7;
   const span = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a))), smooth = x => x * x * (3 - 2 * x);
-  let now = 0, target = 0, frame = 0;
+  // Its steps: where each is on that timeline, and how many screens of scroll down. Reading follows the scroll, the others
+  // play by themselves once the scroll heads for them. No scroll makes any of it run past.
+  const STEPS = [[3.9, 1.6], [6.9, 2.3], [8.4, 3]], CORAL = STEPS.length, STAY = 900;
+  let now = 0, target = 0, frame = 0, last = 0, onShow = -1, since = 0, timer; // the step that has fully arrived, and when
+
+  // One scroll, one step, as with the cards above: the page ends at the step on show, and the next one opens once this one
+  // has been seen and the scroll has come to rest. The coral sheet is the last step; after it the page goes on to its end.
+  let reach = Infinity;
+  const root = document.documentElement;
+  function hold() {
+    const top = -section.getBoundingClientRect().top / innerHeight, coral = cover(brands);
+    if (still.matches || scrollY <= 0 || cover(video) > 0 || (reach === Infinity && !video.offsetHeight)) reach = Infinity;
+    else if (top < 0) reach = 0;
+    else if (hand.resting()) {
+      const step = coral > .5 ? CORAL : STEPS.findIndex(([at]) => target <= at);
+      const there = step === CORAL ? coral > .99 : now === target && (step > 0 || now === STEPS[0][0]);
+      if (!there) onShow = -1;
+      else if (onShow !== step) { onShow = step; since = performance.now(); }
+      const left = STAY - (performance.now() - since), seen = there && left <= 0;
+      clearTimeout(timer);
+      if (there && !seen) timer = setTimeout(hold, left + 20);
+      reach = !seen ? step : step === CORAL ? Infinity : step + 1;
+    }
+    const dark = reach < CORAL;
+    section.style.height = dark ? `${Math.ceil((STEPS[reach][1] + 1) * innerHeight)}px` : '';
+    brands.style.height = reach === CORAL ? `${innerHeight}px` : '';
+    root.classList.toggle('wait-dark', dark);
+    root.classList.toggle('wait-coral', reach === CORAL);
+  }
+
   function read() {
     if (!section.offsetHeight) return; // held back until the shopping section has played
-    const box = section.getBoundingClientRect(), room = box.height - 2 * innerHeight; // the last screen is for the coral sheet
-    target = Math.min(END, Math.max(0, -box.top / room * END));
-    const at = Math.floor(target / READ * parts.length);
-    parts.forEach((part, i) => part.classList.toggle('now', i === at || at >= parts.length));
+    const top = -section.getBoundingClientRect().top / innerHeight, [[read, end]] = STEPS;
+    target = top <= end + .12 ? Math.max(0, Math.min(1, top / (end - .05))) * read : STEPS[top <= STEPS[1][1] + .12 ? 1 : 2][0];
+    if (reach < CORAL) target = Math.min(target, STEPS[reach][0]);
+    if (top > section.offsetHeight / innerHeight) now = target; // out of sight
     for (const [under, sheet] of [[section, brands], [brands, video]]) under.style.setProperty('--c', cover(sheet).toFixed(4));
     brands.classList.toggle('on', cover(brands) > .5);
-    frame ||= requestAnimationFrame(follow);
+    hold();
+    if (!frame) { last = performance.now(); frame = requestAnimationFrame(follow); }
   }
-  // The fall trails the scroll a little, so a wheel's steps don't show.
-  function follow() {
-    now += (target - now) * .16;
-    if (Math.abs(target - now) < .0008) now = target;
+  // The timeline trails the scroll a little, so a wheel's steps don't show, and never runs.
+  function follow(time) {
+    const dt = Math.min(Math.max(time - last, 0), 64) / 1000;
+    last = time;
+    const pace = (target < now ? 5 : now < STEPS[0][0] ? 1.1 : 1.6) * dt;
+    now += Math.max(-pace, Math.min(pace, (target - now) * (1 - Math.exp(-10 * dt))));
+    if (Math.abs(target - now) < .004) now = target;
+    const at = Math.floor(now / READ * parts.length);
+    parts.forEach((part, i) => part.classList.toggle('now', i === at || at >= parts.length));
     fall(now);
     frame = now === target ? 0 : requestAnimationFrame(follow);
+    if (!frame) hold();
   }
 
   // The dark screen's lower edge: a round drop at first, then straight sides, then curves that pinch into the point.
@@ -968,12 +1029,13 @@ for commerce.</p>
   const mode = () => {
     section.classList.toggle('reads', !still.matches);
     main.classList.toggle('flow', !still.matches);
-    if (still.matches) { section.classList.remove('falling', 'streaming', 'named'); for (const el of [section, brands, point, funnel]) el.removeAttribute('style'); for (const { el } of pieces) el.style.transform = ''; }
+    if (still.matches) { section.classList.remove('falling', 'streaming', 'named'); reach = Infinity; root.classList.remove('wait-dark', 'wait-coral'); for (const el of [section, brands, point, funnel]) el.removeAttribute('style'); for (const { el } of pieces) el.style.transform = ''; }
     else read();
   };
   mode();
   still.addEventListener('change', mode);
   addEventListener('scroll', () => { if (!still.matches) read(); }, { passive: true });
+  addEventListener('rest', () => { if (!still.matches && section.offsetHeight) hold(); });
   // A phone's address bar resizes the window all the time, but the screen this section fills keeps its size.
   addEventListener('resize', () => {
     if (point.clientWidth !== wide || point.clientHeight !== high) wide = 0;
