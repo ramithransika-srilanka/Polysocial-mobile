@@ -63,7 +63,7 @@ h1{white-space:nowrap}
 /* .dock sits under the bar and is moved down to .spot by the script. Inside it, .check is
    always a full-width stripe, clipped to the dot and the button; .shade is the button's shadow.
    Colour, white label, avatar and divider come from trust-api-prototype. */
-.dock{--h:1.52em;--face:1.04em;--inset:.24em;position:absolute;inset:var(--bar) 0 auto;z-index:1;display:grid;grid-template:100%/100%;place-items:center;height:2em;font-size:var(--big);pointer-events:none;transition:scale .35s var(--ease)}
+.dock{--h:1.6em;--face:1.1em;--inset:.25em;position:absolute;inset:var(--bar) 0 auto;z-index:1;display:grid;grid-template:100%/100%;place-items:center;height:2em;font-size:var(--big);pointer-events:none;transition:scale .35s var(--ease)}
 .dock:has(.ask:active){scale:.98;transition-duration:.1s}
 .dock>*,.check>*{grid-area:1/1}
 .shade{width:0;height:var(--h);border-radius:9em;box-shadow:0 .05em .1em -.02em rgba(122,48,30,.16),0 .24em .42em -.16em rgba(122,48,30,.34);opacity:0}
@@ -71,7 +71,7 @@ h1{white-space:nowrap}
 .check{flex:none;display:grid;place-items:center;width:max(100%,27em);height:4em;background:var(--coral);color:#fff;pointer-events:auto;transition:background-color .3s}
 .roll{white-space:pre}
 /* The avatar sits the same distance from the top, bottom and round end of the button. */
-.ask{position:relative;visibility:hidden;display:flex;align-items:center;gap:.17em;height:var(--h);padding:0 .44em 0 var(--inset);border:0;border-radius:9em;background:none;color:inherit;font:500 1em/1.12 Inter,system-ui,sans-serif;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ask{position:relative;visibility:hidden;display:flex;align-items:center;gap:.25em;height:var(--h);padding:0 .6em 0 var(--inset);border:0;border-radius:9em;background:none;color:inherit;font:500 1em/1.12 Inter,system-ui,sans-serif;letter-spacing:-.035em;word-spacing:.07em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ask::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -1.5px 0 rgba(122,48,30,.14);opacity:var(--settled,0);pointer-events:none}
 .open .ask{pointer-events:none}
 .ask:focus-visible{outline:3px solid #fff;outline-offset:-9px;border-radius:9em}
@@ -84,6 +84,7 @@ h1{white-space:nowrap}
 .rule{flex:none;width:.014em;min-width:1px;height:.62em;background:rgba(255,255,255,.5)}
 .roll{display:inline-block;overflow:hidden;padding-block:.06em .14em;margin-block:-.06em -.14em;vertical-align:top}
 .roll span{display:inline-block}
+.ask .roll{font-size:.9em}
 .tick{visibility:hidden;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* Three cards under the stripe. Phones and tablets show one at a time and flip through them. */
@@ -200,7 +201,7 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 
 /* Keeps the promise on one line from here up. */
 @media(min-width:900px){:root{--big:min(8.2vw,116px,(100vh - 108px)/5.4)}
-.dock{--h:1.76em;--face:1.24em;--inset:.26em}.ask{gap:.24em;padding-right:.6em}
+.dock{--h:1.76em;--face:1.24em;--inset:.26em}.ask{gap:.26em;padding-right:.66em}.ask .roll{font-size:1em}
 /* Room for all three cards at once. */
 .scene{height:350vh;height:350svh}.cards{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin-inline:auto;padding:24px}.card{grid-area:auto;max-width:none;max-height:600px}.dots{display:none}}
 /* Polysocial, the platform: one paragraph on a dark screen that stays put while it is read. The part being read is white, the rest grey. */
@@ -764,7 +765,7 @@ header{z-index:4}
       return { x: x - width / 2, y: y - dock.offsetTop - height / 2, size: px / tall };
     };
     // On the card the label is exactly the size of the Checkout label under it.
-    const size = parseFloat(getComputedStyle($('.go')).fontSize) / parseFloat(getComputedStyle(ask).fontSize);
+    const size = parseFloat(getComputedStyle($('.go')).fontSize) / parseFloat(getComputedStyle($('.ask .roll')).fontSize);
     inBag = { ...place(slot, 0), size, long: slot.offsetWidth / size, high: slot.offsetHeight / size };
     stops = [place($('.plus'), 26, 9), place($('.conn .end'), 26, 4), place(socket, socket.offsetHeight)];
     drop = spot.offsetTop - dock.offsetTop; // from under the bar down to the button
