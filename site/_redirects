@@ -1,2 +1,4 @@
 # truth.polysocial.cc (a domain alias of this site) shows the pages in site/truth/.
+# Netlify writes those pages' links as /truth/..., so the first rule drops that part again.
+https://truth.polysocial.cc/truth/* https://truth.polysocial.cc/:splat 301!
 https://truth.polysocial.cc/* /truth/:splat 200!
