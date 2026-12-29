@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Truth by Polysocial</title>
-<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. Then a dark screen for the Polysocial platform holds one paragraph that is read as you scroll, a coral sheet for brands slides over it with a Join the waitlist button, and a white sheet holds a row of four articles, the first tagged Must read, then a YouTube video, above the footer. The header holds a small logo mark beside a black Contact button, centred.">
+<meta name="claude:search" content="A scroll-driven landing page with the headline The trust layer for commerce, centred on light grey. A 3D product (sneaker, armchair, speaker, sofa or bottle) sits inside the headline and tumbles over into the next one, on its own and as the page scrolls. Below it, a dark full-width stripe holds a promise. Then a coral dot draws a tick, stretches into a Check the truth button with a small avatar, and the button opens into a full-width coral stripe that says This is how, which rises to sit under the header. Three white cards rise under it: Is it your taste, Did it work for your friends, and What do your taste twins say. On phones the cards flip one at a time. The stripe then shrinks back into the button and lands above Checkout on a product card, under the headline Shopping for yourself. Last, under the headline AI shopping for you, the button becomes a dot that opens an assistant's plus menu, then Connectors, and settles in the list as the Truth connector, switched on. Then a dark screen for the Polysocial platform holds one paragraph that is read as you scroll, a coral sheet for brands slides over it with a Join the waitlist button, and a white sheet with a YouTube video and the footer slides over that. The header holds a small logo mark beside a black Contact button, centred.">
 <meta name="description" content="The trust layer for commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Preview: remove noindex when truth.polysocial.cc goes live. -->
@@ -301,22 +301,9 @@ h3{font-size:clamp(24px,7.2cqw,32px);font-weight:500;line-height:1.12;letter-spa
 .panel :focus-visible{outline-color:var(--ink)}
 .field input:focus-visible{outline:0}
 
-/* Four articles on a white sheet over the coral one. Below 900px they are a row to swipe. */
-.essay{--side:max(clamp(20px,4.4vw,64px),(100% - 1312px)/2);position:relative;z-index:2;display:grid;align-content:center;min-height:100vh;min-height:100svh;padding:calc(var(--bar) + 24px) 0 56px;background:#fff}
-.flow .essay{margin-top:-100vh;margin-top:-100svh}
-.essay h2{margin-inline:var(--side);padding-bottom:18px;border-bottom:1px solid #ddd;font-size:18px;line-height:1.3;letter-spacing:-.02em;text-align:left}
-.essay ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:28px var(--side) 0;list-style:none}
-.essay a{display:block}
-.top{display:flex;align-items:center;height:32px;margin-bottom:14px;color:#6b6b6b;font-size:16px;letter-spacing:-.01em}
-.essay .label{background:var(--coral);color:#fff}
-.pic{display:grid;place-items:center;width:100%;aspect-ratio:4/5;max-height:max(180px,100vh - 378px);max-height:max(180px,100svh - 378px);border-radius:6px;background:#ededed;color:#b3b3b3;transition:background-color .3s}
-.pic svg{width:32px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.essay h3{margin-top:18px;font-size:clamp(20px,1.7vw,24px);font-weight:500;line-height:1.18;letter-spacing:-.035em;text-wrap:balance}
-.essay p{margin-top:8px;color:#6b6b6b;font-size:16px;line-height:1.45;letter-spacing:-.01em}
-@media(hover:hover){.essay a[href]:hover .pic{background:#e2e2e2}.essay a[href]:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
-@media(max-width:899px){.essay ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76vw,340px);gap:16px;padding-bottom:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none}.essay ul::-webkit-scrollbar{display:none}.essay li{scroll-snap-align:start}}
-/* One 16:9 YouTube video, never taller than the screen under the bar. */
-.video{position:relative;z-index:2;padding:24px clamp(20px,4.4vw,64px) clamp(64px,8vw,112px);background:#fff}
+/* One 16:9 YouTube video, never taller than the screen under the bar. It and the footer slide over the coral sheet. */
+.flow .video{margin-top:-100vh;margin-top:-100svh}
+.video{position:relative;z-index:2;padding:calc(var(--bar) + 24px) clamp(20px,4.4vw,64px) clamp(64px,8vw,112px);background:#fff}
 .screen{display:grid;place-items:center;width:100%;max-width:min(1312px,(100vh - var(--bar) - 48px)*16/9);max-width:min(1312px,(100svh - var(--bar) - 48px)*16/9);aspect-ratio:16/9;margin:auto;border-radius:6px;background:var(--ink);overflow:hidden}
 .screen :is(iframe,.play){width:100%;height:100%;border:0}
 .play{position:relative;display:grid;place-items:center;padding:0;background:none;cursor:pointer}
@@ -343,7 +330,7 @@ footer nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width
 .white{background:#fff}
 header{z-index:4}
 
-@media(prefers-reduced-motion:reduce){:is(.poly,.brands,.essay) *{transition:none!important;animation:none!important}.line,header{animation:none}.contact,.dock,.check,.pop,.menu,.menu *,.ring circle:last-child{transition:none!important}.lids{animation:none}}
+@media(prefers-reduced-motion:reduce){:is(.poly,.brands) *{transition:none!important;animation:none!important}.line,header{animation:none}.contact,.dock,.check,.pop,.menu,.menu *,.ring circle:last-child{transition:none!important}.lids{animation:none}}
 </style>
 </head>
 <body>
@@ -489,37 +476,6 @@ for commerce.</p>
     </div>
   </section>
 
-  <!-- Placeholders: the pictures, the short lines, and the titles and links of the last three. -->
-  <section class="essay" id="essay" aria-labelledby="ideas">
-    <h2 id="ideas">Ideas worth sharing</h2>
-    <ul>
-      <li><a href="conversation-economy.html">
-        <span class="top"><span class="label">Must read</span></span>
-        <span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.6-3.6 3 2.2 4-4.1 4.9 4.6"/></svg></span>
-        <h3>Welcome to the conversation economy</h3>
-        <p>A short line about this article goes here.</p>
-      </a></li>
-      <li><a>
-        <span class="top">Topic</span>
-        <span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.6-3.6 3 2.2 4-4.1 4.9 4.6"/></svg></span>
-        <h3>Article title goes here</h3>
-        <p>A short line about this article goes here.</p>
-      </a></li>
-      <li><a>
-        <span class="top">Topic</span>
-        <span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.6-3.6 3 2.2 4-4.1 4.9 4.6"/></svg></span>
-        <h3>Article title goes here</h3>
-        <p>A short line about this article goes here.</p>
-      </a></li>
-      <li><a>
-        <span class="top">Topic</span>
-        <span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.6-3.6 3 2.2 4-4.1 4.9 4.6"/></svg></span>
-        <h3>Article title goes here</h3>
-        <p>A short line about this article goes here.</p>
-      </a></li>
-    </ul>
-  </section>
-
   <section class="video" aria-label="Video">
     <div class="screen"><button class="play" aria-label="Play the video: We are launching Truth API for commerce."><img src="https://i.ytimg.com/vi/JJyfrgnIi6I/hqdefault.jpg" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z"/></svg></button></div>
   </section>
@@ -623,7 +579,7 @@ for commerce.</p>
 <script>
 // Give the bar the colours of the section behind it. Sheets overlap, so the last one in the page wins.
 {
-  const bar = document.querySelector('header'), looks = [['.stripe', 'over'], ['.poly', 'over'], ['.brands', 'coral'], ['.essay', 'white'], ['.video', 'white'], ['footer', 'white']].map(([q, look]) => [document.querySelector(q), look]), behind = new Set();
+  const bar = document.querySelector('header'), looks = [['.stripe', 'over'], ['.poly', 'over'], ['.brands', 'coral'], ['.video', 'white'], ['footer', 'white']].map(([q, look]) => [document.querySelector(q), look]), behind = new Set();
   let watch;
   const setup = () => {
     watch?.disconnect();
@@ -860,10 +816,10 @@ for commerce.</p>
 }
 </script>
 <script>
-// The end of the page: a paragraph read by scrolling, then two sheets that slide over it, coral for brands and white for the articles.
+// The end of the page: a paragraph read by scrolling, then two sheets that slide over it, coral for brands and white for the video.
 {
   const $ = q => document.querySelector(q);
-  const main = $('main'), section = $('.poly'), brands = $('.brands'), essay = $('.essay'), parts = [...document.querySelectorAll('.part')];
+  const main = $('main'), section = $('.poly'), brands = $('.brands'), video = $('.video'), parts = [...document.querySelectorAll('.part')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Words and pictures light up in order, so give each its number within its part.
@@ -895,7 +851,7 @@ for commerce.</p>
     target = Math.min(END, Math.max(0, -box.top / room * END));
     const at = Math.floor(target / READ * parts.length);
     parts.forEach((part, i) => part.classList.toggle('now', i === at || at >= parts.length));
-    for (const [under, sheet] of [[section, brands], [brands, essay]]) under.style.setProperty('--c', cover(sheet).toFixed(4));
+    for (const [under, sheet] of [[section, brands], [brands, video]]) under.style.setProperty('--c', cover(sheet).toFixed(4));
     brands.classList.toggle('on', cover(brands) > .5);
     frame ||= requestAnimationFrame(follow);
   }
